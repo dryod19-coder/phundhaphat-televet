@@ -56,10 +56,10 @@
     <div id="app-shell" class="max-w-lg mx-auto min-h-screen bg-slate-50 shadow-2xl relative flex flex-col border-x border-slate-200/80 transition-all duration-300">
         
         <!-- Top Connection Status Bar -->
-        <div class="bg-slate-900 text-white px-3.5 py-2 flex items-center justify-between text-xs sticky top-0 z-40">
+        <div class="bg-slate-900 text-white px-3.5 py-2 flex items-center justify-between gap-2 text-xs sticky top-0 z-40">
             <div class="flex items-center gap-2 min-w-0">
-                <span id="sync-dot" class="w-2 h-2 rounded-full bg-teal-400 shrink-0"></span>
-                <span id="sync-status-text" class="font-medium text-slate-300 truncate">Phundhaphat Tele-Vet • โหมดในเครื่อง</span>
+                <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+                <span id="sync-status-text" class="font-medium text-slate-200 truncate">กำลังเชื่อมต่อ Firebase...</span>
             </div>
             <div id="top-right-controls" class="flex items-center gap-2 shrink-0">
                 <!-- Populated dynamically based on route -->
@@ -68,17 +68,17 @@
 
         <!-- Hospital Header Banner -->
         <header class="bg-gradient-to-br from-medical-700 via-medical-600 to-emerald-600 text-white px-4 pt-4 pb-5 rounded-b-3xl shadow-md relative overflow-hidden">
-            <div class="absolute -right-6 -top-6 w-28 h-28 bg-white/10 rounded-full blur-xl"></div>
+            <div class="absolute -right-6 -top-6 w-28 h-28 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
             <div class="flex items-center gap-3.5 relative z-10">
-                <!-- Prominent Hospital Logo Card -->
-                <div class="w-28 sm:w-32 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-lg shrink-0 overflow-hidden border-2 border-white">
-                    <div data-hospital-logo="true" class="w-full flex items-center justify-center"></div>
+                <!-- Generous Hospital Logo Card (Uncramped, Never Squished) -->
+                <div class="w-32 h-20 rounded-xl bg-white p-1.5 flex items-center justify-center shadow-lg shrink-0 overflow-hidden border-2 border-white">
+                    <div data-hospital-logo="true" class="w-full h-full flex items-center justify-center"></div>
                 </div>
                 <div class="min-w-0 flex-1">
                     <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight">โรงพยาบาลสัตว์พันธพัฒน์</h1>
                     <p class="text-medical-100 text-[11px] font-medium tracking-wide">PHUNDHAPHAT PET HOSPITAL</p>
                     <div class="flex flex-wrap items-center gap-1.5 mt-2">
-                        <span class="inline-flex items-center gap-1 bg-emerald-950/40 border border-emerald-300/30 text-emerald-100 text-[11px] px-2.5 py-0.5 rounded-full">
+                        <span class="inline-flex items-center gap-1 bg-emerald-950/40 border border-emerald-300/30 text-emerald-100 text-[11px] px-2.5 py-0.5 rounded-full whitespace-nowrap">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                             เปิดทำการ 09:00 - 20:00 น.
                         </span>
@@ -88,20 +88,20 @@
 
             <!-- Quick Hospital Actions -->
             <div class="mt-3.5 pt-3 border-t border-white/15 flex items-center justify-between gap-2 text-xs relative z-10">
-                <div class="truncate text-medical-50 flex items-center gap-1">
+                <div class="truncate text-medical-50 flex items-center gap-1 min-w-0">
                     <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0 text-medical-200"></i>
-                    <span class="truncate">603 ซ.สุขุมวิท 101/1 แขวงบางจาก พระโขนง</span>
+                    <span class="truncate">603 ซ.สุขุมวิท 101/1 แขวงบางจาก พระโขนง กรุงเทพฯ</span>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                    <a href="tel:027283699" class="bg-white text-medical-700 hover:bg-medical-50 font-semibold px-2.5 py-1.5 rounded-xl flex items-center gap-1 shadow-sm transition active:scale-95">
-                        <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+                    <a href="tel:027283699" class="bg-white text-medical-700 hover:bg-medical-50 font-semibold px-2.5 py-1.5 rounded-xl flex items-center gap-1 shadow-sm transition active:scale-95 shrink-0 whitespace-nowrap">
+                        <i data-lucide="phone-call" class="w-3.5 h-3.5 shrink-0"></i>
                         <span>02-728-3699</span>
                     </a>
-                    <a id="header-line-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden bg-[#06C755] hover:bg-[#05b34c] text-white font-semibold px-2.5 py-1.5 rounded-xl flex items-center gap-1 shadow-sm transition active:scale-95" title="โทร / ทัก LINE โรงพยาบาล">
-                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                    <a id="header-line-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden bg-[#06C755] hover:bg-[#05b34c] text-white font-semibold px-2.5 py-1.5 rounded-xl flex items-center gap-1 shadow-sm transition active:scale-95 shrink-0 whitespace-nowrap" title="โทร / ทัก LINE โรงพยาบาล">
+                        <i data-lucide="message-circle" class="w-3.5 h-3.5 shrink-0"></i>
                         <span>LINE</span>
                     </a>
-                    <a href="https://maps.google.com/?q=Phundhaphat+Pet+Hospital+603+Sukhumvit+101/1+Bangkok" target="_blank" rel="noopener noreferrer" class="bg-medical-800/60 hover:bg-medical-800 text-white p-1.5 rounded-xl border border-white/20 transition" title="เปิดแผนที่ Google Maps">
+                    <a href="https://maps.google.com/?q=Phundhaphat+Pet+Hospital+603+Sukhumvit+101/1+Bangkok" target="_blank" rel="noopener noreferrer" class="bg-medical-800/60 hover:bg-medical-800 text-white p-1.5 rounded-xl border border-white/20 transition shrink-0" title="เปิดแผนที่ Google Maps">
                         <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
                     </a>
                 </div>
@@ -528,8 +528,8 @@
         <!-- ===================================================================== -->
         <main id="view-vet-login" class="hidden flex-1 px-5 py-8 flex flex-col justify-center">
             <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-xl space-y-5 text-center">
-                <div class="w-44 mx-auto rounded-2xl bg-white p-2 flex items-center justify-center border border-slate-100 shadow-sm">
-                    <div data-hospital-logo="true" class="w-full flex items-center justify-center"></div>
+                <div class="w-44 h-24 mx-auto rounded-2xl bg-white p-2 flex items-center justify-center border border-slate-100 shadow-sm">
+                    <div data-hospital-logo="true" class="w-full h-full flex items-center justify-center"></div>
                 </div>
                 <div>
                     <span class="text-[11px] font-bold uppercase tracking-wider text-medical-600 bg-medical-50 px-3 py-1 rounded-full">Veterinarian & Staff Only</span>
@@ -564,7 +564,7 @@
         <main id="view-vet" class="hidden flex-1 pb-20 px-4 pt-4 space-y-4 overflow-y-auto">
             
             <!-- Cloud Sync Warning Banner if not yet configured -->
-            <div id="vet-local-mode-alert" class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 flex items-center justify-between gap-3 text-xs">
+            <div id="vet-local-mode-alert" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 flex items-center justify-between gap-3 text-xs">
                 <div class="flex items-start gap-2.5">
                     <i data-lucide="wifi-off" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
                     <div>
@@ -665,8 +665,8 @@
                     <p class="text-[11px] text-orange-800">อัปโหลดไฟล์รูปโลโก้จริงของโรงพยาบาลสัตว์พันธพัฒน์ ระบบจะบีบอัดอย่างคมชัดและซิงก์ไปยังหน้าเว็บของเจ้าของสัตว์เลี้ยงอัตโนมัติ</p>
 
                     <div class="flex items-center gap-3 bg-white p-2.5 rounded-xl border border-orange-200">
-                        <div class="w-24 rounded-xl border border-slate-200 bg-white p-1 shrink-0 flex items-center justify-center overflow-hidden">
-                            <div data-hospital-logo="true" class="w-full"></div>
+                        <div class="w-28 h-16 rounded-xl border border-slate-200 bg-white p-1 shrink-0 flex items-center justify-center overflow-hidden">
+                            <div data-hospital-logo="true" class="w-full h-full flex items-center justify-center"></div>
                         </div>
                         <div class="flex-1 space-y-2">
                             <div class="relative inline-block">
@@ -1068,12 +1068,13 @@
         // =========================================================================
         // STORAGE KEYS & CLEAN INITIAL STATE (NO MOCK PET / NO MOCK CASES)
         // =========================================================================
-        const STORAGE_KEY_OWNER_DRAFT = 'phundhaphat_owner_draft_v5';
-        const STORAGE_KEY_CASES = 'phundhaphat_televet_cases_v5';
-        const STORAGE_KEY_SETTINGS = 'phundhaphat_clinic_settings_v5';
-        const SESSION_KEY_VET_AUTH = 'phundhaphat_vet_authenticated_v5';
+        const DEFAULT_FIREBASE_RTDB_URL = 'https://phundhaphat-televet-default-rtdb.asia-southeast1.firebasedatabase.app';
+        const STORAGE_KEY_OWNER_DRAFT = 'phundhaphat_owner_draft_v6';
+        const STORAGE_KEY_CASES = 'phundhaphat_televet_cases_v6';
+        const STORAGE_KEY_SETTINGS = 'phundhaphat_clinic_settings_v6';
+        const SESSION_KEY_VET_AUTH = 'phundhaphat_vet_authenticated_v6';
 
-        const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('phundhaphat_televet_bus_v5') : null;
+        const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('phundhaphat_televet_bus_v6') : null;
 
         let isVetRoute = false;
         let isVetAuthenticated = sessionStorage.getItem(SESSION_KEY_VET_AUTH) === 'true';
@@ -1082,6 +1083,7 @@
         let soundEnabled = true;
         let knownCaseSignatures = new Map();
         let cloudPollInterval = null;
+        let sseSource = null;
         let isSubmittingCase = false;
         let isSyncingNow = false;
 
@@ -1140,7 +1142,6 @@
         }
 
         // Parse embedded share parameters (?fb=... or legacy ?db=... and ?line=...)
-        const DEFAULT_FIREBASE_RTDB_URL = 'https://phundhaphat-televet-default-rtdb.asia-southeast1.firebasedatabase.app';
         const urlParams = new URLSearchParams(window.location.search);
         const paramFbUrl = decodeFirebaseParam(urlParams.get('fb') || urlParams.get('db') || '');
         const paramLine = (urlParams.get('line') || '').trim();
@@ -1155,23 +1156,17 @@
             hospitalLineUrl: paramLine
         });
 
+        // Always embed default Firebase RTDB URL unless explicitly overridden via ?fb= or saved settings
         if (!clinicSettings.firebaseUrl) {
             clinicSettings.firebaseUrl = DEFAULT_FIREBASE_RTDB_URL;
         }
         if (paramFbUrl && clinicSettings.firebaseUrl !== paramFbUrl) {
             clinicSettings.firebaseUrl = paramFbUrl;
-            safeSetStorage(STORAGE_KEY_SETTINGS, clinicSettings);
         }
         if (paramLine && clinicSettings.hospitalLineUrl !== paramLine) {
             clinicSettings.hospitalLineUrl = paramLine;
-            safeSetStorage(STORAGE_KEY_SETTINGS, clinicSettings);
         }
         safeSetStorage(STORAGE_KEY_SETTINGS, clinicSettings);
-        }
-        if (paramLine && clinicSettings.hospitalLineUrl !== paramLine) {
-            clinicSettings.hospitalLineUrl = paramLine;
-            safeSetStorage(STORAGE_KEY_SETTINGS, clinicSettings);
-        }
 
         // Clean Blank Owner Draft
         let ownerDraft = safeGetStorage(STORAGE_KEY_OWNER_DRAFT, {
@@ -1203,7 +1198,7 @@
         // =========================================================================
         function getDefaultHospitalLogoSvg() {
             return `
-                <svg viewBox="0 0 360 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="โรงพยาบาลสัตว์พันธพัฒน์ Phundhaphat Pet Hospital" style="display:block;max-width:100%;height:auto;">
+                <svg viewBox="0 0 360 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="โรงพยาบาลสัตว์พันธพัฒน์ Phundhaphat Pet Hospital" style="display:block;max-width:100%;max-height:100%;object-fit:contain;">
                     <g fill="none" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="122" cy="76" r="56" stroke="#F26522" stroke-width="12" />
                         <circle cx="238" cy="76" r="56" stroke="#F26522" stroke-width="12" />
@@ -1227,7 +1222,7 @@
             const uploadedLogo = clinicSettings.hospitalLogoDataUrl;
             targets.forEach(el => {
                 if (uploadedLogo) {
-                    el.innerHTML = `<img src="${uploadedLogo}" alt="โลโก้โรงพยาบาลสัตว์พันธพัฒน์" style="display:block;width:100%;height:auto;max-height:92px;object-fit:contain;">`;
+                    el.innerHTML = `<img src="${uploadedLogo}" alt="โลโก้โรงพยาบาลสัตว์พันธพัฒน์" class="w-full h-full object-contain block">`;
                 } else {
                     el.innerHTML = getDefaultHospitalLogoSvg();
                 }
@@ -1290,7 +1285,7 @@
             safeSetStorage(STORAGE_KEY_SETTINGS, clinicSettings);
             renderHospitalLogos();
             await pushClinicSharedMetaToCloud();
-            showToast('อัปเดตโลโก้โรงพยาบาลเรียบร้อยแล้ว', 'success');
+            showToast('อัปเดตโลโก้โรงพยาบาลและซิงก์เรียบร้อยแล้ว', 'success');
         }
 
         async function resetDefaultHospitalLogo() {
@@ -1336,7 +1331,7 @@
             const fb = normalizeFirebaseUrl(clinicSettings.firebaseUrl);
             if (!fb) return;
             try {
-                const res = await fetch(`${fb}/hospitalSettings.json`);
+                const res = await fetch(`${fb}/hospitalSettings.json`, { cache: 'no-store' });
                 if (!res.ok) return;
                 const meta = await res.json();
                 if (!meta || typeof meta !== 'object') return;
@@ -1372,7 +1367,7 @@
         }
 
         // =========================================================================
-        // INITIALIZATION & ROUTE HANDLING
+        // INITIALIZATION, LIVE STREAMING + POLLING & ROUTE HANDLING
         // =========================================================================
         document.addEventListener('DOMContentLoaded', async () => {
             renderHospitalLogos();
@@ -1454,21 +1449,57 @@
 
             window.addEventListener('hashchange', handleRouteChange);
             handleRouteChange();
-            updateSyncIndicator();
 
+            // Immediately start live cloud sync on page load for both Owner (/) and Vet (/#vet)
             if (normalizeFirebaseUrl(clinicSettings.firebaseUrl)) {
+                updateSyncIndicator('connecting');
                 await Promise.all([pullCasesFromCloud(false), pullClinicSharedMetaFromCloud()]);
-                startCloudPolling();
+                startRealtimeCloudSync();
+            } else {
+                updateSyncIndicator('local');
             }
         });
 
-        function startCloudPolling() {
+        function startRealtimeCloudSync() {
             if (cloudPollInterval) clearInterval(cloudPollInterval);
-            if (!normalizeFirebaseUrl(clinicSettings.firebaseUrl)) return;
+            if (sseSource) {
+                try { sseSource.close(); } catch (e) {}
+                sseSource = null;
+            }
+
+            const fb = normalizeFirebaseUrl(clinicSettings.firebaseUrl);
+            if (!fb) {
+                updateSyncIndicator('local');
+                return;
+            }
+
+            // Firebase Realtime Database Server-Sent Events (SSE) live stream
+            try {
+                if (typeof EventSource !== 'undefined') {
+                    sseSource = new EventSource(`${fb}/phundhaphat_cases_map.json`);
+                    sseSource.addEventListener('open', () => {
+                        updateSyncIndicator('connected');
+                    });
+                    sseSource.addEventListener('put', () => {
+                        pullCasesFromCloud(true);
+                    });
+                    sseSource.addEventListener('patch', () => {
+                        pullCasesFromCloud(true);
+                    });
+                    sseSource.addEventListener('error', () => {
+                        // Fallback gracefully to active polling if SSE stream closes/blocks
+                        pullCasesFromCloud(true);
+                    });
+                }
+            } catch (e) {
+                console.warn('SSE stream fallback to polling:', e);
+            }
+
+            // Continuous sync loop every 3 seconds for reliable cross-device updates
             cloudPollInterval = setInterval(() => {
                 pullCasesFromCloud(true);
                 pullClinicSharedMetaFromCloud();
-            }, 4000);
+            }, 3000);
         }
 
         function handleRouteChange() {
@@ -1558,7 +1589,7 @@
             const drawer = document.getElementById('vet-settings-drawer');
             drawer.classList.toggle('hidden');
             if (!drawer.classList.contains('hidden')) {
-                document.getElementById('setting-firebase-url').value = clinicSettings.firebaseUrl || '';
+                document.getElementById('setting-firebase-url').value = clinicSettings.firebaseUrl || DEFAULT_FIREBASE_RTDB_URL;
                 document.getElementById('setting-vet-pin').value = clinicSettings.vetPin || '1011';
                 document.getElementById('setting-bank-info').value = clinicSettings.bankInfo || '';
                 document.getElementById('setting-default-paylink').value = clinicSettings.defaultPayLink || '';
@@ -1581,6 +1612,7 @@
                 return;
             }
             document.getElementById('setting-firebase-url').value = fb;
+            updateSyncIndicator('connecting');
             showToast('กำลังทดสอบการเชื่อมต่อฐานข้อมูล...', 'info');
             try {
                 const res = await fetch(`${fb}/connection_test.json`, {
@@ -1589,12 +1621,15 @@
                     body: JSON.stringify({ ok: true, testedAt: new Date().toISOString() })
                 });
                 if (res.ok) {
-                    showToast('เชื่อมต่อฐานข้อมูลคลาวด์สำเร็จ! พร้อมซิงก์ข้ามเครื่อง', 'success');
+                    updateSyncIndicator('connected');
+                    showToast('เชื่อมต่อ Firebase สำเร็จ! พร้อมซิงก์ข้อมูลข้ามเครื่องแบบเรียลไทม์', 'success');
                 } else {
-                    showToast('เชื่อมต่อไม่สำเร็จ กรุณาตรวจสอบสิทธิ์ Rules ใน Firebase (ต้องเปิด read/write)', 'error');
+                    updateSyncIndicator('offline');
+                    showToast('เชื่อมต่อไม่สำเร็จ กรุณาตรวจสอบสิทธิ์ Rules ของ Firebase Realtime Database', 'error');
                 }
             } catch (e) {
-                showToast('ไม่สามารถเชื่อมต่อ Firebase URL นี้ได้ กรุณาตรวจสอบลิงก์อีกครั้ง', 'error');
+                updateSyncIndicator('offline');
+                showToast('ไม่สามารถเชื่อมต่อ Firebase URL นี้ได้ในขณะนี้', 'error');
             }
         }
 
@@ -1638,15 +1673,20 @@
             safeSetStorage(STORAGE_KEY_SETTINGS, clinicSettings);
 
             updateHospitalLineButtons();
-            updateSyncIndicator();
 
             if (fbUrl) {
+                updateSyncIndicator('connecting');
                 await pushClinicSharedMetaToCloud();
                 await pushCasesToCloud();
                 await pullCasesFromCloud(false);
-                startCloudPolling();
-            } else if (cloudPollInterval) {
-                clearInterval(cloudPollInterval);
+                startRealtimeCloudSync();
+            } else {
+                if (cloudPollInterval) clearInterval(cloudPollInterval);
+                if (sseSource) {
+                    try { sseSource.close(); } catch (e) {}
+                    sseSource = null;
+                }
+                updateSyncIndicator('local');
             }
 
             toggleCloudSettings();
@@ -1747,7 +1787,7 @@
             if (clinicSettings.firebaseUrl) {
                 showToast('คัดลอกลิงก์ลูกค้า (พร้อมระบบซิงก์ข้ามเครื่อง) แล้ว', 'success');
             } else {
-                showToast('คัดลอกลิงก์ลูกค้าแล้ว (แนะนำให้ใส่ Firebase URL ก่อนเพื่อซิงก์ข้ามเครื่อง)', 'warning');
+                showToast('คัดลอกลิงก์ลูกค้าแล้ว', 'info');
             }
         }
 
@@ -1770,13 +1810,13 @@
             } catch (e) {}
         }
 
-        function updateSyncIndicator(state = 'auto') {
+        function updateSyncIndicator(state = 'connected') {
             const textEl = document.getElementById('sync-status-text');
             const dotEl = document.getElementById('sync-dot');
             const localAlert = document.getElementById('vet-local-mode-alert');
             const fb = normalizeFirebaseUrl(clinicSettings.firebaseUrl);
 
-            if (!fb) {
+            if (!fb || state === 'local') {
                 textEl.textContent = 'Phundhaphat Tele-Vet • โหมดในเครื่อง';
                 dotEl.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
                 if (localAlert) localAlert.classList.remove('hidden');
@@ -1785,14 +1825,17 @@
 
             if (localAlert) localAlert.classList.add('hidden');
 
-            if (state === 'syncing') {
-                textEl.textContent = 'กำลังซิงก์ข้อมูลคลาวด์...';
+            if (state === 'connecting') {
+                textEl.textContent = 'กำลังเชื่อมต่อ Firebase...';
+                dotEl.className = 'w-2 h-2 rounded-full bg-sky-400 animate-ping shrink-0';
+            } else if (state === 'syncing') {
+                textEl.textContent = 'กำลังซิงก์ข้อมูลกับ Firebase...';
                 dotEl.className = 'w-2 h-2 rounded-full bg-sky-400 animate-ping shrink-0';
             } else if (state === 'offline') {
-                textEl.textContent = 'เชื่อมต่อคลาวด์ขัดข้อง • บันทึกในเครื่องแล้ว';
+                textEl.textContent = 'เชื่อมต่อคลาวด์ชั่วคราวขัดข้อง • บันทึกสำรองในเครื่องแล้ว';
                 dotEl.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
             } else {
-                textEl.textContent = 'เชื่อมต่อคลาวด์สำเร็จ (Real-Time)';
+                textEl.textContent = 'ซิงก์ออนไลน์ (Firebase)';
                 dotEl.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0';
             }
         }
@@ -2504,11 +2547,11 @@
             try {
                 if (normalizeFirebaseUrl(clinicSettings.firebaseUrl)) {
                     await Promise.all([pullCasesFromCloud(true), pullClinicSharedMetaFromCloud()]);
-                    showToast('อัปเดตคิวตรวจล่าสุดจากคลาวด์แล้ว', 'success');
+                    showToast('อัปเดตคิวตรวจล่าสุดจาก Firebase แล้ว', 'success');
                 } else {
                     const localCases = safeGetStorage(STORAGE_KEY_CASES, []);
                     mergeAndHandleIncomingCases(localCases, true);
-                    showToast('รีเฟรชข้อมูลในเครื่องแล้ว (กรุณาตั้งค่า Firebase หากต้องการซิงก์ข้ามเครื่อง)', 'info');
+                    showToast('รีเฟรชข้อมูลในเครื่องแล้ว', 'info');
                 }
             } finally {
                 if (icon) icon.classList.remove('animate-spin');
@@ -2655,7 +2698,7 @@
             if (!fb || isSyncingNow) return;
             isSyncingNow = true;
             try {
-                const res = await fetch(`${fb}/phundhaphat_cases_map.json`);
+                const res = await fetch(`${fb}/phundhaphat_cases_map.json`, { cache: 'no-store' });
                 if (!res.ok) {
                     updateSyncIndicator('offline');
                     return;
