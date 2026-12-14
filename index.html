@@ -57,11 +57,11 @@
         
         <!-- Top Connection Status Bar -->
         <div class="bg-slate-900 text-white px-3.5 py-2 flex items-center justify-between text-xs sticky top-0 z-40">
-            <div class="flex items-center gap-2">
-                <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span id="sync-status-text" class="font-medium text-slate-300">Phundhaphat Tele-Vet</span>
+            <div class="flex items-center gap-2 min-w-0">
+                <span id="sync-dot" class="w-2 h-2 rounded-full bg-teal-400 shrink-0"></span>
+                <span id="sync-status-text" class="font-medium text-slate-300 truncate">Phundhaphat Tele-Vet • โหมดในเครื่อง</span>
             </div>
-            <div id="top-right-controls" class="flex items-center gap-2">
+            <div id="top-right-controls" class="flex items-center gap-2 shrink-0">
                 <!-- Populated dynamically based on route -->
             </div>
         </div>
@@ -70,7 +70,7 @@
         <header class="bg-gradient-to-br from-medical-700 via-medical-600 to-emerald-600 text-white px-4 pt-4 pb-5 rounded-b-3xl shadow-md relative overflow-hidden">
             <div class="absolute -right-6 -top-6 w-28 h-28 bg-white/10 rounded-full blur-xl"></div>
             <div class="flex items-center gap-3.5 relative z-10">
-                <!-- Prominent Hospital Logo Card (Shows custom uploaded logo image or default emblem) -->
+                <!-- Prominent Hospital Logo Card -->
                 <div class="w-28 sm:w-32 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-lg shrink-0 overflow-hidden border-2 border-white">
                     <div data-hospital-logo="true" class="w-full flex items-center justify-center"></div>
                 </div>
@@ -90,7 +90,7 @@
             <div class="mt-3.5 pt-3 border-t border-white/15 flex items-center justify-between gap-2 text-xs relative z-10">
                 <div class="truncate text-medical-50 flex items-center gap-1">
                     <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0 text-medical-200"></i>
-                    <span class="truncate">603 ซ.สุขุมวิท 101/1 บางจาก พระโขนง</span>
+                    <span class="truncate">603 ซ.สุขุมวิท 101/1 แขวงบางจาก พระโขนง</span>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                     <a href="tel:027283699" class="bg-white text-medical-700 hover:bg-medical-50 font-semibold px-2.5 py-1.5 rounded-xl flex items-center gap-1 shadow-sm transition active:scale-95">
@@ -108,23 +108,23 @@
             </div>
         </header>
 
-        <!-- Custom Toast Notification -->
+        <!-- Sleek Non-Blocking Thai Toast Notification -->
         <div id="toast-box" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
-            <div class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm border border-slate-700">
+            <div id="toast-inner" class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm border border-slate-700">
                 <i id="toast-icon" data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
-                <span id="toast-message" class="font-medium">บันทึกข้อมูลสำเร็จ</span>
+                <span id="toast-message" class="font-medium leading-snug">บันทึกข้อมูลสำเร็จ</span>
             </div>
         </div>
 
-        <!-- Real-Time Incoming Case Alert Banner (Vet Mode Only) -->
+        <!-- Real-Time Incoming Case / Slip Alert Banner (Vet Mode Only) -->
         <div id="vet-incoming-banner" class="hidden mx-4 mt-3 bg-gradient-to-r from-rose-600 to-amber-600 text-white p-3.5 rounded-2xl shadow-lg border border-rose-400/50 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
                 <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0 animate-bounce">
                     <i data-lucide="bell-ring" class="w-5 h-5"></i>
                 </div>
-                <div class="text-xs">
-                    <p class="font-bold text-sm" id="vet-banner-title">มีเคสใหม่ส่งเข้ามา!</p>
-                    <p class="text-rose-100" id="vet-banner-desc">กำลังโหลดรายละเอียด...</p>
+                <div class="text-xs min-w-0">
+                    <p class="font-bold text-sm truncate" id="vet-banner-title">มีเคสใหม่ส่งเข้ามา!</p>
+                    <p class="text-rose-100 truncate" id="vet-banner-desc">กำลังโหลดรายละเอียด...</p>
                 </div>
             </div>
             <button type="button" onclick="dismissVetBanner()" class="bg-white/20 hover:bg-white/30 px-2.5 py-1.5 rounded-xl text-xs font-semibold shrink-0">รับทราบ</button>
@@ -260,8 +260,8 @@
                             <span class="font-medium text-slate-700">กินสารพิษ / ยาคน / ช็อกโกแลต</span>
                         </label>
                         <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-rose-100 cursor-pointer hover:border-rose-300 transition">
-                            <input type="checkbox" class="red-flag-cb w-4 h-4 accent-rose-600 rounded" value="เบ่งฉี่ไม่ออก / ร้องเจ็บปวด">
-                            <span class="font-medium text-slate-700">เบ่งฉี่ไม่ออก / ร้องเจ็บปวดรุนแรง</span>
+                            <input type="checkbox" class="red-flag-cb w-4 h-4 accent-rose-600 rounded" value="เบ่งฉี่ไม่ออก / ปัสสาวะไม่ออกเกิน 12 ชม.">
+                            <span class="font-medium text-slate-700">เบ่งฉี่ไม่ออก / ปัสสาวะไม่ออกเกิน 12 ชม.</span>
                         </label>
                         <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-rose-100 cursor-pointer hover:border-rose-300 transition">
                             <input type="checkbox" class="red-flag-cb w-4 h-4 accent-rose-600 rounded" value="อาเจียน / ถ่ายเป็นเลือดสดปริมาณมาก">
@@ -366,7 +366,7 @@
                     </div>
                 </div>
 
-                <!-- SECTION 4: Full-Width Standalone Card BELOW Section 3 (Photos 1-5, Medicine Delivery, Time Slot) -->
+                <!-- SECTION 4: Full-Width Standalone Card BELOW Section 3 -->
                 <div class="w-full bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm space-y-4">
                     <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
                         <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
@@ -382,12 +382,12 @@
                             <span id="owner-photo-counter" class="text-[11px] font-bold text-medical-700 bg-medical-50 px-2.5 py-0.5 rounded-full border border-medical-200 shrink-0 whitespace-nowrap">แนบแล้ว 0/5 รูป</span>
                         </div>
 
-                        <!-- Crisp 80x80px Thumbnail Previews with Individual Remove Buttons -->
+                        <!-- Thumbnail Previews with Individual Remove Buttons -->
                         <div id="owner-photo-grid" class="hidden flex flex-wrap gap-2.5 pt-1">
                             <!-- Rendered dynamically -->
                         </div>
 
-                        <!-- Dropzone with Direct Transparent File Input Overlay + Explicit Button -->
+                        <!-- Dropzone with Direct Transparent File Input Overlay -->
                         <div id="owner-photo-dropzone" class="relative w-full border-2 border-dashed border-slate-300 hover:border-medical-500 active:bg-medical-50/70 rounded-2xl p-4 flex flex-col items-center justify-center bg-slate-50/80 transition select-none">
                             <input type="file" id="symptom-photos-input" accept="image/*" multiple onchange="handleOwnerMultiPhotoUpload(event)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20" aria-label="เลือกรูปภาพอาการสูงสุด 5 รูป">
                             <div class="w-10 h-10 rounded-full bg-medical-100 text-medical-600 flex items-center justify-center mb-2 pointer-events-none">
@@ -475,7 +475,7 @@
                 </div>
             </section>
 
-            <!-- OWNER TAB B: PRIVATE HISTORY & VET SUMMARY -->
+            <!-- OWNER TAB B: PRIVATE HISTORY, VET SUMMARY & SLIP UPLOAD -->
             <section id="owner-section-consult" class="hidden space-y-4">
                 
                 <!-- Submission Confirmation Banner -->
@@ -506,10 +506,15 @@
                         <h3 class="font-bold text-sm text-slate-800">ประวัติการปรึกษา & ผลตรวจของคุณ</h3>
                         <p class="text-[11px] text-slate-500">แสดงเฉพาะข้อมูลที่ส่งจากเครื่องและเบอร์โทรของคุณเท่านั้น</p>
                     </div>
-                    <button type="button" onclick="startNewConsultation()" class="text-xs font-semibold text-medical-700 bg-medical-50 hover:bg-medical-100 border border-medical-200 px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition">
-                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                        <span>ปรึกษาเพิ่ม</span>
-                    </button>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="manualRefreshOwner()" class="text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 p-2 rounded-xl transition" title="รีเฟรชผลตรวจล่าสุด">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button type="button" onclick="startNewConsultation()" class="text-xs font-semibold text-medical-700 bg-medical-50 hover:bg-medical-100 border border-medical-200 px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            <span>ปรึกษาเพิ่ม</span>
+                        </button>
+                    </div>
                 </div>
 
                 <div id="owner-cases-list" class="space-y-3">
@@ -548,7 +553,7 @@
                     <a href="#" onclick="exitVetRoute(event)" class="text-slate-400 hover:text-slate-700">กลับหน้าเจ้าของสัตว์เลี้ยง</a>
                 </div>
                 <div id="pin-hint-box" class="hidden bg-amber-50 border border-amber-200 text-amber-800 text-xs p-2.5 rounded-xl">
-                    รหัส PIN เริ่มต้นคือ <strong>1011</strong> (สามารถเปลี่ยนรหัส อัปโหลดโลโก้ และเชื่อมต่อฐานข้อมูลข้ามเครื่องได้ในหน้าตั้งค่า)
+                    รหัส PIN เริ่มต้นคือ <strong>1011</strong> (สามารถเปลี่ยนรหัส อัปโหลดโลโก้ ตั้งค่า QR รับโอนเงิน และเชื่อมต่อฐานข้อมูลข้ามเครื่องได้ในหน้าตั้งค่า)
                 </div>
             </div>
         </main>
@@ -558,6 +563,18 @@
         <!-- ===================================================================== -->
         <main id="view-vet" class="hidden flex-1 pb-20 px-4 pt-4 space-y-4 overflow-y-auto">
             
+            <!-- Cloud Sync Warning Banner if not yet configured -->
+            <div id="vet-local-mode-alert" class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 flex items-center justify-between gap-3 text-xs">
+                <div class="flex items-start gap-2.5">
+                    <i data-lucide="wifi-off" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                    <div>
+                        <p class="font-bold text-amber-950">ขณะนี้ทำงานในโหมดเครื่องเดียว (ยังไม่ได้เชื่อมฐานข้อมูลคลาวด์)</p>
+                        <p class="text-amber-800 mt-0.5">หากต้องการให้เคสที่ลูกค้าส่งจากมือถือเด้งมาที่คอมพิวเตอร์โรงพยาบาลทันที กรุณากดตั้งค่า Firebase URL</p>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleCloudSettings()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-3 py-2 rounded-xl shrink-0">ตั้งค่าซิงก์</button>
+            </div>
+
             <!-- Vet Workstation Header -->
             <div class="bg-slate-900 text-white p-4 rounded-2xl shadow-md space-y-3">
                 <div class="flex items-start justify-between gap-2">
@@ -566,6 +583,10 @@
                         <h2 class="font-bold text-base">คิวตรวจคัดกรองออนไลน์</h2>
                     </div>
                     <div class="flex flex-wrap items-center justify-end gap-1.5">
+                        <button type="button" id="btn-vet-refresh" onclick="manualRefreshVetQueue()" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-[11px] font-semibold flex items-center gap-1 transition" title="ดึงข้อมูลเคสใหม่ล่าสุดเดี๋ยวนี้">
+                            <i id="vet-refresh-icon" data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                            <span>รีเฟรชคิว</span>
+                        </button>
                         <button type="button" onclick="openSettingsAndScrollLogo()" class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-[11px] font-semibold flex items-center gap-1 transition" title="เปลี่ยนโลโก้โรงพยาบาล">
                             <i data-lucide="image" class="w-3.5 h-3.5"></i>
                             <span>เปลี่ยนโลโก้</span>
@@ -583,17 +604,21 @@
                 </div>
 
                 <!-- Summary Counters -->
-                <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                <div class="grid grid-cols-4 gap-2 text-center text-xs">
                     <div class="bg-slate-800/90 p-2 rounded-xl border border-slate-700">
                         <span class="text-slate-400 block text-[10px]">รอตรวจ</span>
                         <strong id="stat-pending-count" class="text-base text-amber-400">0</strong>
                     </div>
                     <div class="bg-slate-800/90 p-2 rounded-xl border border-slate-700">
-                        <span class="text-slate-400 block text-[10px]">ฉุกเฉิน Red Flag</span>
+                        <span class="text-slate-400 block text-[10px]">Red Flag</span>
                         <strong id="stat-emergency-count" class="text-base text-rose-400">0</strong>
                     </div>
                     <div class="bg-slate-800/90 p-2 rounded-xl border border-slate-700">
-                        <span class="text-slate-400 block text-[10px]">ตรวจเสร็จแล้ว</span>
+                        <span class="text-slate-400 block text-[10px]">ส่งสลิปแล้ว</span>
+                        <strong id="stat-slip-count" class="text-base text-purple-400">0</strong>
+                    </div>
+                    <div class="bg-slate-800/90 p-2 rounded-xl border border-slate-700">
+                        <span class="text-slate-400 block text-[10px]">ตรวจเสร็จ</span>
                         <strong id="stat-completed-count" class="text-base text-emerald-400">0</strong>
                     </div>
                 </div>
@@ -604,20 +629,40 @@
                 <div class="flex items-center justify-between border-b border-slate-100 pb-2">
                     <h3 class="font-bold text-sm text-slate-800 flex items-center gap-1.5">
                         <i data-lucide="settings-2" class="w-4 h-4 text-medical-600"></i>
-                        <span>ตั้งค่าระบบโรงพยาบาล • โลโก้ • ชำระเงิน • Firebase</span>
+                        <span>ตั้งค่าระบบโรงพยาบาล • โลโก้ • ชำระเงิน • ซิงก์ข้ามเครื่อง</span>
                     </h3>
                     <button type="button" onclick="toggleCloudSettings()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-4 h-4"></i></button>
                 </div>
 
+                <!-- Firebase Sync Setup & Customer Share Link -->
+                <div class="bg-teal-50/80 border-2 border-medical-300 rounded-2xl p-3.5 space-y-2.5">
+                    <p class="font-bold text-medical-900 flex items-center gap-1.5">
+                        <i data-lucide="cloud" class="w-4 h-4 text-medical-600"></i>
+                        <span>เชื่อมต่อฐานข้อมูลข้ามเครื่อง (มือถือลูกค้า → คอมพิวเตอร์ รพส.)</span>
+                    </p>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Firebase Realtime Database URL</label>
+                        <input type="url" id="setting-firebase-url" placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app" class="w-full rounded-xl border border-slate-300 bg-white p-2 font-mono text-[11px] outline-none focus:border-medical-500">
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="testFirebaseConnection()" class="bg-white border border-medical-300 hover:bg-medical-100 text-medical-800 font-bold px-3 py-1.5 rounded-xl flex items-center gap-1">
+                            <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+                            <span>ทดสอบการเชื่อมต่อ</span>
+                        </button>
+                        <button type="button" onclick="copyShareableFirebaseLink()" class="bg-medical-700 hover:bg-medical-800 text-white font-bold px-3 py-1.5 rounded-xl flex items-center gap-1">
+                            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                            <span>คัดลอกลิงก์ลูกค้า (พร้อมระบบซิงก์)</span>
+                        </button>
+                    </div>
+                </div>
+
                 <!-- DEDICATED HOSPITAL LOGO UPLOAD & SYNC SECTION -->
                 <div id="settings-logo-section" class="bg-orange-50/80 border-2 border-orange-200 rounded-2xl p-3.5 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <p class="font-bold text-orange-950 flex items-center gap-1.5">
-                            <i data-lucide="image-plus" class="w-4 h-4 text-[#F26522]"></i>
-                            <span>อัปโหลดโลโก้โรงพยาบาล (แสดงทุกหน้า & ซิงก์ให้ลูกค้า)</span>
-                        </p>
-                    </div>
-                    <p class="text-[11px] text-orange-800">อัปโหลดไฟล์รูปโลโก้จริงของโรงพยาบาลสัตว์พันธพัฒน์ (เช่น Picture1.jpg) ระบบจะบีบอัดอย่างคมชัดและซิงก์ไปยังหน้าเว็บของเจ้าของสัตว์เลี้ยงอัตโนมัติ</p>
+                    <p class="font-bold text-orange-950 flex items-center gap-1.5">
+                        <i data-lucide="image-plus" class="w-4 h-4 text-[#F26522]"></i>
+                        <span>อัปโหลดโลโก้โรงพยาบาล (แสดงทุกหน้า & ซิงก์ให้ลูกค้า)</span>
+                    </p>
+                    <p class="text-[11px] text-orange-800">อัปโหลดไฟล์รูปโลโก้จริงของโรงพยาบาลสัตว์พันธพัฒน์ ระบบจะบีบอัดอย่างคมชัดและซิงก์ไปยังหน้าเว็บของเจ้าของสัตว์เลี้ยงอัตโนมัติ</p>
 
                     <div class="flex items-center gap-3 bg-white p-2.5 rounded-xl border border-orange-200">
                         <div class="w-24 rounded-xl border border-slate-200 bg-white p-1 shrink-0 flex items-center justify-center overflow-hidden">
@@ -678,35 +723,30 @@
                     <input type="text" id="setting-hospital-line" placeholder="เช่น @phundhaphat หรือ https://line.me/ti/p/@yourhospital" class="w-full rounded-xl border border-slate-300 p-2 font-mono text-[11px] outline-none focus:border-medical-500">
                 </div>
 
-                <!-- Firebase Sync -->
-                <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Firebase Realtime Database URL (สำหรับส่งข้อมูล & โลโก้ข้ามเครื่อง)</label>
-                    <input type="url" id="setting-firebase-url" placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app" class="w-full rounded-xl border border-slate-300 p-2 font-mono text-[11px] outline-none focus:border-medical-500">
-                </div>
-
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">เปลี่ยนรหัส PIN เข้าห้องตรวจสัตวแพทย์</label>
                     <input type="text" id="setting-vet-pin" maxlength="8" placeholder="เช่น 1011" class="w-full rounded-xl border border-slate-300 p-2 font-mono outline-none focus:border-medical-500">
                 </div>
 
                 <div class="flex gap-2 pt-1">
-                    <button type="button" onclick="saveClinicSettings()" class="flex-1 bg-medical-600 hover:bg-medical-700 text-white font-bold py-2.5 rounded-xl">บันทึกการตั้งค่า</button>
-                    <button type="button" onclick="copyShareableFirebaseLink()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold px-3 py-2.5 rounded-xl flex items-center gap-1" title="คัดลอกลิงก์พร้อมพารามิเตอร์สำหรับส่งให้ลูกค้า">
-                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                        <span>คัดลอกลิงก์ลูกค้า</span>
-                    </button>
+                    <button type="button" onclick="saveClinicSettings()" class="w-full bg-medical-600 hover:bg-medical-700 text-white font-bold py-2.5 rounded-xl">บันทึกการตั้งค่าทั้งหมด</button>
                 </div>
             </div>
 
             <!-- Vet Queue Tabs & Emergency Filter -->
             <div class="space-y-2">
-                <div class="grid grid-cols-2 gap-1.5 bg-slate-200/80 p-1 rounded-2xl text-xs font-medium">
-                    <button type="button" onclick="setVetTab('pending')" id="vet-tab-pending" class="py-2 px-3 rounded-xl bg-white text-medical-700 shadow-sm font-semibold transition flex items-center justify-center gap-1.5">
+                <div class="grid grid-cols-3 gap-1.5 bg-slate-200/80 p-1 rounded-2xl text-xs font-medium">
+                    <button type="button" onclick="setVetTab('pending')" id="vet-tab-pending" class="py-2 px-2 rounded-xl bg-white text-medical-700 shadow-sm font-semibold transition flex items-center justify-center gap-1">
                         <i data-lucide="clock" class="w-3.5 h-3.5"></i>
                         <span>รอตรวจ</span>
                         <span id="vet-tab-pending-count" class="bg-amber-100 text-amber-800 text-[10px] font-bold px-1.5 rounded-full">0</span>
                     </button>
-                    <button type="button" onclick="setVetTab('completed')" id="vet-tab-completed" class="py-2 px-3 rounded-xl text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5">
+                    <button type="button" onclick="setVetTab('slip')" id="vet-tab-slip" class="py-2 px-2 rounded-xl text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1">
+                        <i data-lucide="receipt" class="w-3.5 h-3.5"></i>
+                        <span>รอตรวจสลิป</span>
+                        <span id="vet-tab-slip-count" class="bg-purple-100 text-purple-800 text-[10px] font-bold px-1.5 rounded-full">0</span>
+                    </button>
+                    <button type="button" onclick="setVetTab('completed')" id="vet-tab-completed" class="py-2 px-2 rounded-xl text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1">
                         <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
                         <span>ตรวจแล้ว</span>
                         <span id="vet-tab-completed-count" class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-1.5 rounded-full">0</span>
@@ -721,7 +761,7 @@
                     </div>
                     <button type="button" id="btn-vet-emergency-only" onclick="toggleEmergencyFilter()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-rose-700 font-semibold shrink-0 flex items-center gap-1 transition">
                         <i data-lucide="siren" class="w-3.5 h-3.5"></i>
-                        <span>เฉพาะ Red Flag</span>
+                        <span>Red Flag</span>
                     </button>
                 </div>
             </div>
@@ -851,17 +891,38 @@
                         <input type="text" id="vet-lab-note" placeholder="คำอธิบายผลตรวจเพิ่มเติม (เช่น ค่าเม็ดเลือดขาวปกติ ค่าตับสูงเล็กน้อย...)" class="w-full rounded-xl border border-sky-200 bg-white p-2 outline-none focus:border-sky-500">
                     </div>
 
-                    <!-- Billing, QR Code / Payment Link & Medicine Delivery Tracking -->
+                    <!-- Billing, Customer Slip Verification, QR Code & Medicine Delivery Tracking -->
                     <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 space-y-2.5">
                         <div class="flex items-center justify-between">
                             <label class="font-bold text-amber-900 flex items-center gap-1.5">
                                 <i data-lucide="wallet" class="w-4 h-4 text-amber-600"></i>
-                                <span>แจ้งยอดค่ายา/บริการ & ช่องทางโอนเงิน</span>
+                                <span>แจ้งยอดค่ายา/บริการ & ตรวจสอบสลิปโอนเงิน</span>
                             </label>
-                            <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-800 bg-white px-2 py-1 rounded-lg border border-emerald-200 cursor-pointer">
+                            <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-800 bg-white px-2.5 py-1 rounded-lg border border-emerald-200 cursor-pointer">
                                 <input type="checkbox" id="billing-is-paid" class="accent-emerald-600">
-                                <span>ชำระเงินแล้ว (Paid)</span>
+                                <span>ยืนยันชำระเงินแล้ว (Paid)</span>
                             </label>
+                        </div>
+
+                        <!-- Customer Uploaded Payment Slip Viewer (If customer submitted slip) -->
+                        <div id="vet-customer-slip-box" class="hidden bg-purple-50 border-2 border-purple-300 rounded-xl p-3 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-purple-950 flex items-center gap-1.5">
+                                    <i data-lucide="receipt" class="w-4 h-4 text-purple-600"></i>
+                                    <span>สลิปโอนเงินที่เจ้าของส่งกลับมา</span>
+                                </span>
+                                <span id="vet-slip-time" class="text-[10px] font-semibold text-purple-700 bg-white px-2 py-0.5 rounded-full border border-purple-200">--</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <img id="vet-customer-slip-img" src="" onclick="openLightbox(this.src)" alt="สลิปโอนเงิน" class="w-24 h-28 object-cover rounded-xl border border-purple-300 bg-white cursor-zoom-in shrink-0">
+                                <div class="space-y-2 flex-1">
+                                    <p id="vet-customer-slip-note" class="text-[11px] text-purple-900 bg-white p-2 rounded-lg border border-purple-200">ไม่มีหมายเหตุเพิ่มเติม</p>
+                                    <button type="button" onclick="confirmSlipPaymentAndPrepare()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-sm">
+                                        <i data-lucide="badge-check" class="w-4 h-4"></i>
+                                        <span>ยืนยันยอดเงินถูกต้อง & เตรียมจัดยา</span>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="grid grid-cols-3 gap-2">
@@ -974,27 +1035,41 @@
 
     <script>
         // =========================================================================
+        // GLOBAL SILENT ERROR SHIELD (PREVENT UGLY RAW ERRORS ON SCREEN)
+        // =========================================================================
+        window.onerror = function(message, source, lineno, colno, error) {
+            console.warn('Handled UI error safely:', message);
+            return true;
+        };
+        window.addEventListener('unhandledrejection', function(event) {
+            console.warn('Handled async rejection safely:', event.reason);
+            event.preventDefault();
+        });
+
+        // =========================================================================
         // STORAGE KEYS & CLEAN INITIAL STATE (NO MOCK PET / NO MOCK CASES)
         // =========================================================================
-        const STORAGE_KEY_OWNER_DRAFT = 'phundhaphat_owner_draft_v4';
-        const STORAGE_KEY_CASES = 'phundhaphat_televet_cases_v4';
-        const STORAGE_KEY_SETTINGS = 'phundhaphat_clinic_settings_v4';
-        const SESSION_KEY_VET_AUTH = 'phundhaphat_vet_authenticated_v4';
+        const STORAGE_KEY_OWNER_DRAFT = 'phundhaphat_owner_draft_v5';
+        const STORAGE_KEY_CASES = 'phundhaphat_televet_cases_v5';
+        const STORAGE_KEY_SETTINGS = 'phundhaphat_clinic_settings_v5';
+        const SESSION_KEY_VET_AUTH = 'phundhaphat_vet_authenticated_v5';
 
-        const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('phundhaphat_televet_bus_v4') : null;
+        const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('phundhaphat_televet_bus_v5') : null;
 
         let isVetRoute = false;
         let isVetAuthenticated = sessionStorage.getItem(SESSION_KEY_VET_AUTH) === 'true';
         let vetActiveTab = 'pending';
         let vetEmergencyOnly = false;
         let soundEnabled = true;
-        let knownCaseIds = new Set();
+        let knownCaseSignatures = new Map();
         let cloudPollInterval = null;
         let isSubmittingCase = false;
+        let isSyncingNow = false;
 
         let selectedCategory = 'ทางเดินอาหาร';
         let ownerPhotos = []; // Array of compressed dataUrls (max 5)
         let vetLabPhotos = []; // Array of compressed dataUrls (max 5)
+        let pendingOwnerSlipByCase = {}; // { [caseId]: dataUrl }
         let activeCaseQrDataUrl = '';
         let activeSoapCaseId = null;
 
@@ -1003,30 +1078,74 @@
         let rrrSecondsLeft = 30;
         let rrrTapCount = 0;
 
-        // Clinic Settings (PIN, Hospital Logo, Payment QR, Bank Info, LINE OA & Firebase RTDB URL)
+        // Safe LocalStorage Helpers
+        function safeGetStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function safeSetStorage(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+                return true;
+            } catch (e) {
+                console.warn('Storage quota warning for', key);
+                return false;
+            }
+        }
+
+        function normalizeFirebaseUrl(rawUrl) {
+            if (!rawUrl || typeof rawUrl !== 'string') return '';
+            let clean = rawUrl.trim();
+            if (!clean) return '';
+            if (!/^https?:\/\//i.test(clean)) {
+                clean = 'https://' + clean;
+            }
+            clean = clean.replace(/\/+$/, '').replace(/\.json$/i, '').replace(/\/+$/, '');
+            return clean;
+        }
+
+        function decodeFirebaseParam(rawParam) {
+            if (!rawParam) return '';
+            try {
+                if (rawParam.startsWith('http')) return normalizeFirebaseUrl(rawParam);
+                const decoded = atob(rawParam);
+                return normalizeFirebaseUrl(decoded);
+            } catch (e) {
+                return normalizeFirebaseUrl(rawParam);
+            }
+        }
+
+        // Parse embedded share parameters (?fb=... or legacy ?db=... and ?line=...)
         const urlParams = new URLSearchParams(window.location.search);
-        const paramDbUrl = urlParams.get('db') || '';
-        const paramLine = urlParams.get('line') || '';
-        let clinicSettings = JSON.parse(localStorage.getItem(STORAGE_KEY_SETTINGS)) || {
+        const paramFbUrl = decodeFirebaseParam(urlParams.get('fb') || urlParams.get('db') || '');
+        const paramLine = (urlParams.get('line') || '').trim();
+
+        let clinicSettings = safeGetStorage(STORAGE_KEY_SETTINGS, {
             vetPin: '1011',
-            firebaseUrl: paramDbUrl,
+            firebaseUrl: paramFbUrl,
             bankInfo: '',
             defaultPayLink: '',
             defaultQrImage: '',
             hospitalLogoDataUrl: '',
             hospitalLineUrl: paramLine
-        };
-        if (paramDbUrl && clinicSettings.firebaseUrl !== paramDbUrl) {
-            clinicSettings.firebaseUrl = paramDbUrl;
-            localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(clinicSettings));
+        });
+
+        if (paramFbUrl && clinicSettings.firebaseUrl !== paramFbUrl) {
+            clinicSettings.firebaseUrl = paramFbUrl;
+            safeSetStorage(STORAGE_KEY_SETTINGS, clinicSettings);
         }
         if (paramLine && clinicSettings.hospitalLineUrl !== paramLine) {
             clinicSettings.hospitalLineUrl = paramLine;
-            localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(clinicSettings));
+            safeSetStorage(STORAGE_KEY_SETTINGS, clinicSettings);
         }
 
-        // Clean Blank Owner Draft (Generated unique ownerId per device)
-        let ownerDraft = JSON.parse(localStorage.getItem(STORAGE_KEY_OWNER_DRAFT)) || {
+        // Clean Blank Owner Draft
+        let ownerDraft = safeGetStorage(STORAGE_KEY_OWNER_DRAFT, {
             ownerId: 'OWN-' + Math.random().toString(36).substring(2, 8).toUpperCase(),
             petName: '',
             species: 'สุนัข',
@@ -1044,10 +1163,11 @@
             receiverPhone: '',
             fullAddress: '',
             deliveryNote: ''
-        };
+        });
 
         // Cases List (Starts completely empty - 0 mock cases)
-        let casesList = JSON.parse(localStorage.getItem(STORAGE_KEY_CASES)) || [];
+        let casesList = safeGetStorage(STORAGE_KEY_CASES, []);
+        if (!Array.isArray(casesList)) casesList = [];
 
         // =========================================================================
         // HOSPITAL LOGO RENDERING, UPLOAD & FIREBASE SYNC
@@ -1056,13 +1176,10 @@
             return `
                 <svg viewBox="0 0 360 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="โรงพยาบาลสัตว์พันธพัฒน์ Phundhaphat Pet Hospital" style="display:block;max-width:100%;height:auto;">
                     <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-                        <!-- Interlocking Orange Rings -->
                         <circle cx="122" cy="76" r="56" stroke="#F26522" stroke-width="12" />
                         <circle cx="238" cy="76" r="56" stroke="#F26522" stroke-width="12" />
-                        <!-- Vet Cross + Heart Emblem Left Ring -->
                         <path d="M113 54 H131 V67 H144 V85 H131 V98 H113 V85 H100 V67 H113 Z" fill="#0d9488" stroke="none" />
                         <path d="M122 82 C117 77 112 73 112 69 C112 66 114.5 64 117.5 64 C119.5 64 121 65 122 66.5 C123 65 124.5 64 126.5 64 C129.5 64 132 66 132 69 C132 73 127 77 122 82 Z" fill="#FFFFFF" stroke="none" />
-                        <!-- Paw Print Right Ring -->
                         <ellipse cx="238" cy="84" rx="13" ry="10" fill="#F26522" stroke="none" />
                         <circle cx="223" cy="68" r="5.5" fill="#F26522" stroke="none" />
                         <circle cx="233" cy="61" r="5.5" fill="#F26522" stroke="none" />
@@ -1094,93 +1211,134 @@
             }
         }
 
-        function compressLogoPreserveCrisp(file, maxDim = 500) {
+        function compressLogoPreserveCrisp(file, maxDim = 480) {
             return new Promise((resolve) => {
-                const reader = new FileReader();
-                reader.onerror = () => resolve(null);
-                reader.onload = function(e) {
-                    const img = new Image();
-                    img.onerror = () => resolve(e.target.result);
-                    img.onload = function() {
-                        try {
-                            const canvas = document.createElement('canvas');
-                            let w = img.width;
-                            let h = img.height;
-                            if (w > maxDim || h > maxDim) {
-                                if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-                                else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                try {
+                    const reader = new FileReader();
+                    reader.onerror = () => resolve(null);
+                    reader.onload = function(e) {
+                        const img = new Image();
+                        img.onerror = () => resolve(e.target.result);
+                        img.onload = function() {
+                            try {
+                                const canvas = document.createElement('canvas');
+                                let w = img.width;
+                                let h = img.height;
+                                if (w > maxDim || h > maxDim) {
+                                    if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                                    else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                                }
+                                canvas.width = w;
+                                canvas.height = h;
+                                const ctx = canvas.getContext('2d');
+                                ctx.fillStyle = '#FFFFFF';
+                                ctx.fillRect(0, 0, w, h);
+                                ctx.drawImage(img, 0, 0, w, h);
+                                resolve(canvas.toDataURL('image/png'));
+                            } catch (err) {
+                                resolve(e.target.result);
                             }
-                            canvas.width = w;
-                            canvas.height = h;
-                            const ctx = canvas.getContext('2d');
-                            ctx.fillStyle = '#FFFFFF';
-                            ctx.fillRect(0, 0, w, h);
-                            ctx.drawImage(img, 0, 0, w, h);
-                            resolve(canvas.toDataURL('image/png'));
-                        } catch (err) {
-                            resolve(e.target.result);
-                        }
+                        };
+                        img.src = e.target.result;
                     };
-                    img.src = e.target.result;
-                };
-                reader.readAsDataURL(file);
+                    reader.readAsDataURL(file);
+                } catch (e) {
+                    resolve(null);
+                }
             });
         }
 
         async function handleSettingLogoUpload(event) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
-            const logoDataUrl = await compressLogoPreserveCrisp(file, 500);
+            const logoDataUrl = await compressLogoPreserveCrisp(file, 480);
             event.target.value = '';
             if (!logoDataUrl) {
-                showToast('ไม่สามารถอ่านไฟล์รูปโลโก้นี้ได้ กรุณาลองใหม่', true);
+                showToast('ไม่สามารถอ่านไฟล์รูปโลโก้นี้ได้ กรุณาลองเลือกไฟล์ภาพอื่น', 'error');
                 return;
             }
             clinicSettings.hospitalLogoDataUrl = logoDataUrl;
-            localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(clinicSettings));
+            safeSetStorage(STORAGE_KEY_SETTINGS, clinicSettings);
             renderHospitalLogos();
-            await pushHospitalLogoToCloud(logoDataUrl);
-            showToast('อัปเดตโลโก้โรงพยาบาลเรียบร้อยแล้ว!');
+            await pushClinicSharedMetaToCloud();
+            showToast('อัปเดตโลโก้โรงพยาบาลเรียบร้อยแล้ว', 'success');
         }
 
         async function resetDefaultHospitalLogo() {
             clinicSettings.hospitalLogoDataUrl = '';
-            localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(clinicSettings));
+            safeSetStorage(STORAGE_KEY_SETTINGS, clinicSettings);
             renderHospitalLogos();
-            await pushHospitalLogoToCloud('');
-            showToast('กลับไปใช้โลโก้เริ่มต้นแล้ว');
+            await pushClinicSharedMetaToCloud();
+            showToast('กลับไปใช้โลโก้เริ่มต้นแล้ว', 'info');
         }
 
-        async function pushHospitalLogoToCloud(logoDataUrl) {
+        async function pushClinicSharedMetaToCloud() {
             if (syncChannel) {
-                syncChannel.postMessage({ type: 'LOGO_UPDATED', hospitalLogoDataUrl: logoDataUrl });
+                syncChannel.postMessage({
+                    type: 'META_UPDATED',
+                    hospitalLogoDataUrl: clinicSettings.hospitalLogoDataUrl || '',
+                    hospitalLineUrl: clinicSettings.hospitalLineUrl || '',
+                    bankInfo: clinicSettings.bankInfo || '',
+                    defaultPayLink: clinicSettings.defaultPayLink || '',
+                    defaultQrImage: clinicSettings.defaultQrImage || ''
+                });
             }
-            if (clinicSettings.firebaseUrl) {
+            const fb = normalizeFirebaseUrl(clinicSettings.firebaseUrl);
+            if (fb) {
                 try {
-                    await fetch(`${clinicSettings.firebaseUrl}/hospitalSettings/logo.json`, {
+                    await fetch(`${fb}/hospitalSettings.json`, {
                         method: 'PUT',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(logoDataUrl || '')
+                        body: JSON.stringify({
+                            logo: clinicSettings.hospitalLogoDataUrl || '',
+                            lineUrl: clinicSettings.hospitalLineUrl || '',
+                            bankInfo: clinicSettings.bankInfo || '',
+                            defaultPayLink: clinicSettings.defaultPayLink || '',
+                            defaultQrImage: clinicSettings.defaultQrImage || ''
+                        })
                     });
                 } catch (err) {
-                    console.warn('Logo cloud sync error:', err);
+                    console.warn('Meta cloud push handled safely:', err);
                 }
             }
         }
 
-        async function pullHospitalLogoFromCloud() {
-            if (!clinicSettings.firebaseUrl) return;
+        async function pullClinicSharedMetaFromCloud() {
+            const fb = normalizeFirebaseUrl(clinicSettings.firebaseUrl);
+            if (!fb) return;
             try {
-                const res = await fetch(`${clinicSettings.firebaseUrl}/hospitalSettings/logo.json`);
+                const res = await fetch(`${fb}/hospitalSettings.json`);
                 if (!res.ok) return;
-                const remoteLogo = await res.json();
-                if (typeof remoteLogo === 'string' && remoteLogo !== clinicSettings.hospitalLogoDataUrl) {
-                    clinicSettings.hospitalLogoDataUrl = remoteLogo;
-                    localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(clinicSettings));
+                const meta = await res.json();
+                if (!meta || typeof meta !== 'object') return;
+                let changed = false;
+                if (typeof meta.logo === 'string' && meta.logo !== clinicSettings.hospitalLogoDataUrl) {
+                    clinicSettings.hospitalLogoDataUrl = meta.logo;
+                    changed = true;
+                }
+                if (typeof meta.lineUrl === 'string' && meta.lineUrl !== clinicSettings.hospitalLineUrl) {
+                    clinicSettings.hospitalLineUrl = meta.lineUrl;
+                    changed = true;
+                }
+                if (typeof meta.bankInfo === 'string' && meta.bankInfo !== clinicSettings.bankInfo) {
+                    clinicSettings.bankInfo = meta.bankInfo;
+                    changed = true;
+                }
+                if (typeof meta.defaultPayLink === 'string' && meta.defaultPayLink !== clinicSettings.defaultPayLink) {
+                    clinicSettings.defaultPayLink = meta.defaultPayLink;
+                    changed = true;
+                }
+                if (typeof meta.defaultQrImage === 'string' && meta.defaultQrImage !== clinicSettings.defaultQrImage) {
+                    clinicSettings.defaultQrImage = meta.defaultQrImage;
+                    changed = true;
+                }
+                if (changed) {
+                    safeSetStorage(STORAGE_KEY_SETTINGS, clinicSettings);
                     renderHospitalLogos();
+                    updateHospitalLineButtons();
                 }
             } catch (err) {
-                console.warn('Logo pull error:', err);
+                console.warn('Meta cloud pull handled safely:', err);
             }
         }
 
@@ -1189,7 +1347,7 @@
         // =========================================================================
         document.addEventListener('DOMContentLoaded', async () => {
             renderHospitalLogos();
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
 
             const today = new Date().toISOString().split('T')[0];
             document.getElementById('booking-date').value = today;
@@ -1222,41 +1380,67 @@
             toggleDeliveryFields(false);
             updateHospitalLineButtons();
 
-            casesList.forEach(c => { if (c && c.id) knownCaseIds.add(c.id); });
+            casesList.forEach(c => {
+                if (c && c.id) knownCaseSignatures.set(c.id, getCaseAlertSignature(c));
+            });
 
             // Cross-tab realtime sync
             if (syncChannel) {
                 syncChannel.onmessage = (event) => {
-                    if (event.data && event.data.type === 'CASES_UPDATED') {
-                        handleIncomingCasesData(event.data.cases, true);
-                    } else if (event.data && event.data.type === 'LOGO_UPDATED') {
+                    if (!event.data) return;
+                    if (event.data.type === 'CASES_UPDATED') {
+                        mergeAndHandleIncomingCases(event.data.cases, true);
+                    } else if (event.data.type === 'META_UPDATED') {
                         clinicSettings.hospitalLogoDataUrl = event.data.hospitalLogoDataUrl || '';
-                        localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(clinicSettings));
+                        clinicSettings.hospitalLineUrl = event.data.hospitalLineUrl || '';
+                        clinicSettings.bankInfo = event.data.bankInfo || '';
+                        clinicSettings.defaultPayLink = event.data.defaultPayLink || '';
+                        clinicSettings.defaultQrImage = event.data.defaultQrImage || '';
+                        safeSetStorage(STORAGE_KEY_SETTINGS, clinicSettings);
                         renderHospitalLogos();
+                        updateHospitalLineButtons();
                     }
                 };
             }
             window.addEventListener('storage', (e) => {
                 if (e.key === STORAGE_KEY_CASES && e.newValue) {
-                    handleIncomingCasesData(JSON.parse(e.newValue), true);
+                    try {
+                        mergeAndHandleIncomingCases(JSON.parse(e.newValue), true);
+                    } catch (err) {}
                 } else if (e.key === STORAGE_KEY_SETTINGS && e.newValue) {
-                    clinicSettings = JSON.parse(e.newValue);
-                    renderHospitalLogos();
+                    try {
+                        clinicSettings = JSON.parse(e.newValue);
+                        renderHospitalLogos();
+                        updateHospitalLineButtons();
+                    } catch (err) {}
+                }
+            });
+
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && normalizeFirebaseUrl(clinicSettings.firebaseUrl)) {
+                    pullCasesFromCloud(true);
+                    pullClinicSharedMetaFromCloud();
                 }
             });
 
             window.addEventListener('hashchange', handleRouteChange);
             handleRouteChange();
+            updateSyncIndicator();
 
-            if (clinicSettings.firebaseUrl) {
-                updateSyncIndicator();
-                await Promise.all([pullCasesFromCloud(false), pullHospitalLogoFromCloud()]);
-                cloudPollInterval = setInterval(() => {
-                    pullCasesFromCloud(true);
-                    pullHospitalLogoFromCloud();
-                }, 4000);
+            if (normalizeFirebaseUrl(clinicSettings.firebaseUrl)) {
+                await Promise.all([pullCasesFromCloud(false), pullClinicSharedMetaFromCloud()]);
+                startCloudPolling();
             }
         });
+
+        function startCloudPolling() {
+            if (cloudPollInterval) clearInterval(cloudPollInterval);
+            if (!normalizeFirebaseUrl(clinicSettings.firebaseUrl)) return;
+            cloudPollInterval = setInterval(() => {
+                pullCasesFromCloud(true);
+                pullClinicSharedMetaFromCloud();
+            }, 4000);
+        }
 
         function handleRouteChange() {
             const hash = window.location.hash.toLowerCase();
@@ -1292,7 +1476,7 @@
                     updateVetBadges();
                 }
             }
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         function enterVetRoute(event) {
@@ -1311,21 +1495,21 @@
             const expected = clinicSettings.vetPin || '1011';
             if (entered === expected) {
                 isVetAuthenticated = true;
-                sessionStorage.setItem(SESSION_KEY_VET_AUTH, 'true');
+                try { sessionStorage.setItem(SESSION_KEY_VET_AUTH, 'true'); } catch (e) {}
                 document.getElementById('vet-pin-input').value = '';
                 playNotificationBeep(true);
                 handleRouteChange();
-                showToast('เข้าสู่ระบบห้องตรวจสัตวแพทย์สำเร็จ');
+                showToast('เข้าสู่ระบบห้องตรวจสัตวแพทย์สำเร็จ', 'success');
             } else {
-                showToast('รหัส PIN ไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง', true);
+                showToast('รหัส PIN ไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง', 'error');
             }
         }
 
         function logoutVet() {
             isVetAuthenticated = false;
-            sessionStorage.removeItem(SESSION_KEY_VET_AUTH);
+            try { sessionStorage.removeItem(SESSION_KEY_VET_AUTH); } catch (e) {}
             exitVetRoute();
-            showToast('ออกจากระบบสัตวแพทย์แล้ว');
+            showToast('ออกจากระบบสัตวแพทย์แล้ว', 'info');
         }
 
         function togglePinHint() {
@@ -1360,19 +1544,44 @@
             }
         }
 
+        async function testFirebaseConnection() {
+            const rawUrl = document.getElementById('setting-firebase-url').value;
+            const fb = normalizeFirebaseUrl(rawUrl);
+            if (!fb) {
+                showToast('กรุณากรอก Firebase Realtime Database URL ก่อนทดสอบ', 'warning');
+                return;
+            }
+            document.getElementById('setting-firebase-url').value = fb;
+            showToast('กำลังทดสอบการเชื่อมต่อฐานข้อมูล...', 'info');
+            try {
+                const res = await fetch(`${fb}/connection_test.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ok: true, testedAt: new Date().toISOString() })
+                });
+                if (res.ok) {
+                    showToast('เชื่อมต่อฐานข้อมูลคลาวด์สำเร็จ! พร้อมซิงก์ข้ามเครื่อง', 'success');
+                } else {
+                    showToast('เชื่อมต่อไม่สำเร็จ กรุณาตรวจสอบสิทธิ์ Rules ใน Firebase (ต้องเปิด read/write)', 'error');
+                }
+            } catch (e) {
+                showToast('ไม่สามารถเชื่อมต่อ Firebase URL นี้ได้ กรุณาตรวจสอบลิงก์อีกครั้ง', 'error');
+            }
+        }
+
         async function handleSettingQrUpload(event) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
             const dataUrl = await compressImageFile(file, 520, 0.8);
             event.target.value = '';
             if (!dataUrl) {
-                showToast('ไม่สามารถอ่านไฟล์ QR นี้ได้ กรุณาลองใหม่', true);
+                showToast('ไม่สามารถอ่านไฟล์รูป QR นี้ได้ กรุณาลองเลือกไฟล์ภาพอื่น', 'error');
                 return;
             }
             clinicSettings.defaultQrImage = dataUrl;
             document.getElementById('setting-qr-preview').src = dataUrl;
             document.getElementById('setting-qr-preview-wrap').classList.remove('hidden');
-            showToast('อัปโหลดรูป QR ร้านเรียบร้อย (กดบันทึกการตั้งค่าเพื่อยืนยัน)');
+            showToast('อัปโหลดรูป QR ร้านเรียบร้อย (กดบันทึกการตั้งค่าเพื่อยืนยัน)', 'success');
         }
 
         function clearSettingQr() {
@@ -1383,37 +1592,36 @@
         }
 
         async function saveClinicSettings() {
-            const fbUrl = document.getElementById('setting-firebase-url').value.trim().replace(/\/$/, '');
+            const fbUrl = normalizeFirebaseUrl(document.getElementById('setting-firebase-url').value);
             const newPin = document.getElementById('setting-vet-pin').value.trim();
 
             if (newPin && newPin.length >= 4) {
                 clinicSettings.vetPin = newPin;
+            } else if (newPin && newPin.length < 4) {
+                showToast('รหัส PIN ควรมีความยาวอย่างน้อย 4 หลัก', 'warning');
+                return;
             }
+
             clinicSettings.firebaseUrl = fbUrl;
             clinicSettings.bankInfo = document.getElementById('setting-bank-info').value.trim();
             clinicSettings.defaultPayLink = document.getElementById('setting-default-paylink').value.trim();
             clinicSettings.hospitalLineUrl = document.getElementById('setting-hospital-line').value.trim();
-            localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(clinicSettings));
+            safeSetStorage(STORAGE_KEY_SETTINGS, clinicSettings);
 
             updateHospitalLineButtons();
+            updateSyncIndicator();
 
-            if (cloudPollInterval) clearInterval(cloudPollInterval);
-            if (clinicSettings.firebaseUrl) {
-                if (clinicSettings.hospitalLogoDataUrl) {
-                    await pushHospitalLogoToCloud(clinicSettings.hospitalLogoDataUrl);
-                } else {
-                    await pullHospitalLogoFromCloud();
-                }
+            if (fbUrl) {
+                await pushClinicSharedMetaToCloud();
+                await pushCasesToCloud();
                 await pullCasesFromCloud(false);
-                cloudPollInterval = setInterval(() => {
-                    pullCasesFromCloud(true);
-                    pullHospitalLogoFromCloud();
-                }, 4000);
+                startCloudPolling();
+            } else if (cloudPollInterval) {
+                clearInterval(cloudPollInterval);
             }
 
-            updateSyncIndicator();
             toggleCloudSettings();
-            showToast('บันทึกการตั้งค่าระบบเรียบร้อย');
+            showToast('บันทึกการตั้งค่าระบบเรียบร้อย', 'success');
         }
 
         function buildHospitalLineUrl(rawLine) {
@@ -1435,15 +1643,32 @@
         }
 
         function copyShareableFirebaseLink() {
+            const currentInputFb = normalizeFirebaseUrl(document.getElementById('setting-firebase-url')?.value || clinicSettings.firebaseUrl);
+            if (currentInputFb && currentInputFb !== clinicSettings.firebaseUrl) {
+                clinicSettings.firebaseUrl = currentInputFb;
+                safeSetStorage(STORAGE_KEY_SETTINGS, clinicSettings);
+            }
             const baseUrl = window.location.origin + window.location.pathname;
             const params = new URLSearchParams();
-            if (clinicSettings.firebaseUrl) params.set('db', clinicSettings.firebaseUrl);
-            if (clinicSettings.hospitalLineUrl) params.set('line', clinicSettings.hospitalLineUrl);
+            if (clinicSettings.firebaseUrl) {
+                try {
+                    params.set('fb', btoa(clinicSettings.firebaseUrl));
+                } catch (e) {
+                    params.set('fb', clinicSettings.firebaseUrl);
+                }
+            }
+            const currentLine = (document.getElementById('setting-hospital-line')?.value || clinicSettings.hospitalLineUrl || '').trim();
+            if (currentLine) params.set('line', currentLine);
+
             const queryStr = params.toString();
             const shareUrl = queryStr ? `${baseUrl}?${queryStr}` : baseUrl;
             
             copyTextToClipboard(shareUrl);
-            showToast('คัดลอกลิงก์สำหรับส่งให้เจ้าของสัตว์เลี้ยงแล้ว');
+            if (clinicSettings.firebaseUrl) {
+                showToast('คัดลอกลิงก์ลูกค้า (พร้อมระบบซิงก์ข้ามเครื่อง) แล้ว', 'success');
+            } else {
+                showToast('คัดลอกลิงก์ลูกค้าแล้ว (แนะนำให้ใส่ Firebase URL ก่อนเพื่อซิงก์ข้ามเครื่อง)', 'warning');
+            }
         }
 
         function copyTextToClipboard(text) {
@@ -1455,23 +1680,40 @@
         }
 
         function fallbackCopy(text) {
-            const temp = document.createElement('textarea');
-            temp.value = text;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
+            try {
+                const temp = document.createElement('textarea');
+                temp.value = text;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+            } catch (e) {}
         }
 
-        function updateSyncIndicator() {
+        function updateSyncIndicator(state = 'auto') {
             const textEl = document.getElementById('sync-status-text');
             const dotEl = document.getElementById('sync-dot');
-            if (clinicSettings.firebaseUrl) {
-                textEl.textContent = 'Cloud Sync เชื่อมต่อแล้ว';
-                dotEl.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+            const localAlert = document.getElementById('vet-local-mode-alert');
+            const fb = normalizeFirebaseUrl(clinicSettings.firebaseUrl);
+
+            if (!fb) {
+                textEl.textContent = 'Phundhaphat Tele-Vet • โหมดในเครื่อง';
+                dotEl.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
+                if (localAlert) localAlert.classList.remove('hidden');
+                return;
+            }
+
+            if (localAlert) localAlert.classList.add('hidden');
+
+            if (state === 'syncing') {
+                textEl.textContent = 'กำลังซิงก์ข้อมูลคลาวด์...';
+                dotEl.className = 'w-2 h-2 rounded-full bg-sky-400 animate-ping shrink-0';
+            } else if (state === 'offline') {
+                textEl.textContent = 'เชื่อมต่อคลาวด์ขัดข้อง • บันทึกในเครื่องแล้ว';
+                dotEl.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
             } else {
-                textEl.textContent = 'Phundhaphat Tele-Vet';
-                dotEl.className = 'w-2 h-2 rounded-full bg-teal-400';
+                textEl.textContent = 'เชื่อมต่อคลาวด์สำเร็จ (Real-Time)';
+                dotEl.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0';
             }
         }
 
@@ -1503,6 +1745,17 @@
             document.getElementById('submit-success-banner').classList.add('hidden');
             switchOwnerTab('triage');
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function manualRefreshOwner() {
+            if (normalizeFirebaseUrl(clinicSettings.firebaseUrl)) {
+                showToast('กำลังตรวจสอบผลตรวจล่าสุดจากสัตวแพทย์...', 'info');
+                await pullCasesFromCloud(true);
+                renderOwnerCases();
+            } else {
+                renderOwnerCases();
+                showToast('อัปเดตข้อมูลล่าสุดเรียบร้อย', 'info');
+            }
         }
 
         function selectCategory(btn, categoryName) {
@@ -1545,7 +1798,7 @@
                     if (bpm > 30) {
                         document.getElementById('rrr-warning-msg').classList.remove('hidden');
                     }
-                    showToast(`วัดอัตราการหายใจได้ ${bpm} ครั้ง/นาที`);
+                    showToast(`วัดอัตราการหายใจได้ ${bpm} ครั้ง/นาที`, 'success');
                 }
             }, 1000);
         }
@@ -1594,7 +1847,7 @@
             ownerDraft.fullAddress = document.getElementById('delivery-full-address').value.trim();
             ownerDraft.deliveryNote = document.getElementById('delivery-note').value.trim();
 
-            localStorage.setItem(STORAGE_KEY_OWNER_DRAFT, JSON.stringify(ownerDraft));
+            safeSetStorage(STORAGE_KEY_OWNER_DRAFT, ownerDraft);
             renderOwnerCases();
         }
 
@@ -1619,7 +1872,7 @@
             document.getElementById('delivery-receiver-name').value = document.getElementById('owner-name-input').value.trim();
             document.getElementById('delivery-receiver-phone').value = document.getElementById('owner-phone-input').value.trim();
             persistProfileDraft();
-            showToast('คัดลอกชื่อและเบอร์โทรเจ้าของเรียบร้อย');
+            showToast('คัดลอกชื่อและเบอร์โทรเจ้าของเรียบร้อย', 'success');
         }
 
         function isMyCase(c) {
@@ -1630,34 +1883,38 @@
             return myPhone.length >= 9 && myPhone === casePhone;
         }
 
-        function compressImageFile(file, maxDim = 700, quality = 0.72) {
+        function compressImageFile(file, maxDim = 750, quality = 0.72) {
             return new Promise((resolve) => {
-                const reader = new FileReader();
-                reader.onerror = () => resolve(null);
-                reader.onload = function(e) {
-                    const rawDataUrl = e.target.result;
-                    const img = new Image();
-                    img.onerror = () => resolve(rawDataUrl);
-                    img.onload = function() {
-                        try {
-                            const canvas = document.createElement('canvas');
-                            let w = img.width;
-                            let h = img.height;
-                            if (w > maxDim || h > maxDim) {
-                                if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-                                else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                try {
+                    const reader = new FileReader();
+                    reader.onerror = () => resolve(null);
+                    reader.onload = function(e) {
+                        const rawDataUrl = e.target.result;
+                        const img = new Image();
+                        img.onerror = () => resolve(rawDataUrl);
+                        img.onload = function() {
+                            try {
+                                const canvas = document.createElement('canvas');
+                                let w = img.width;
+                                let h = img.height;
+                                if (w > maxDim || h > maxDim) {
+                                    if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                                    else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                                }
+                                canvas.width = w;
+                                canvas.height = h;
+                                canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                                resolve(canvas.toDataURL('image/jpeg', quality));
+                            } catch (err) {
+                                resolve(rawDataUrl);
                             }
-                            canvas.width = w;
-                            canvas.height = h;
-                            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                            resolve(canvas.toDataURL('image/jpeg', quality));
-                        } catch (err) {
-                            resolve(rawDataUrl);
-                        }
+                        };
+                        img.src = rawDataUrl;
                     };
-                    img.src = rawDataUrl;
-                };
-                reader.readAsDataURL(file);
+                    reader.readAsDataURL(file);
+                } catch (e) {
+                    resolve(null);
+                }
             });
         }
 
@@ -1672,19 +1929,19 @@
 
             const remainingSlots = 5 - ownerPhotos.length;
             if (remainingSlots <= 0) {
-                showToast('แนบรูปภาพได้สูงสุด 5 รูปเท่านั้น', true);
+                showToast('แนบรูปภาพได้สูงสุด 5 รูปเท่านั้น', 'warning');
                 event.target.value = '';
                 return;
             }
 
             const selectedFiles = files.slice(0, remainingSlots);
             if (files.length > remainingSlots) {
-                showToast(`เลือกเพิ่มได้อีก ${remainingSlots} รูป (สูงสุดไม่เกิน 5 รูป)`, true);
+                showToast(`เลือกเพิ่มได้อีก ${remainingSlots} รูป (สูงสุดไม่เกิน 5 รูป)`, 'warning');
             }
 
             let addedCount = 0;
             for (const file of selectedFiles) {
-                const compressed = await compressImageFile(file, 700, 0.72);
+                const compressed = await compressImageFile(file, 750, 0.72);
                 if (compressed) {
                     ownerPhotos.push(compressed);
                     addedCount++;
@@ -1694,9 +1951,9 @@
             event.target.value = '';
             renderOwnerPhotoGrid();
             if (addedCount > 0) {
-                showToast(`แนบรูปภาพสำเร็จ (${ownerPhotos.length}/5 รูป)`);
+                showToast(`แนบรูปภาพสำเร็จ (${ownerPhotos.length}/5 รูป)`, 'success');
             } else {
-                showToast('ไม่สามารถอ่านไฟล์รูปภาพนี้ได้ กรุณาลองเลือกรูปใหม่', true);
+                showToast('ไม่สามารถอ่านไฟล์รูปภาพนี้ได้ กรุณาลองเลือกรูปใหม่', 'error');
             }
         }
 
@@ -1735,7 +1992,7 @@
             } else {
                 dropzone.classList.remove('hidden');
             }
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         async function submitTriageCase() {
@@ -1744,24 +2001,24 @@
             persistProfileDraft();
 
             if (!ownerDraft.petName) {
-                showToast('กรุณากรอกชื่อสัตว์เลี้ยงก่อนส่งข้อมูล', true);
+                showToast('กรุณากรอกชื่อสัตว์เลี้ยงก่อนส่งข้อมูล', 'warning');
                 document.getElementById('pet-name-input').focus();
                 return;
             }
             if (!ownerDraft.ownerName || !ownerDraft.ownerPhone) {
-                showToast('กรุณากรอกชื่อและเบอร์โทรเจ้าของสัตว์เลี้ยงก่อนส่ง', true);
+                showToast('กรุณากรอกชื่อและเบอร์โทรเจ้าของสัตว์เลี้ยงก่อนส่ง', 'warning');
                 document.getElementById('owner-name-input').focus();
                 return;
             }
             if (ownerDraft.deliveryMethod === 'delivery' && (!ownerDraft.receiverName || !ownerDraft.receiverPhone || !ownerDraft.fullAddress)) {
-                showToast('กรุณากรอกชื่อ เบอร์โทร และที่อยู่จัดส่งยาให้ครบถ้วน', true);
+                showToast('กรุณากรอกชื่อ เบอร์โทร และที่อยู่จัดส่งยาให้ครบถ้วน', 'warning');
                 document.getElementById('delivery-full-address').focus();
                 return;
             }
 
             const notes = document.getElementById('triage-notes').value.trim();
             if (!notes) {
-                showToast('กรุณาอธิบายอาการและระยะเวลาที่เป็น', true);
+                showToast('กรุณาอธิบายอาการและระยะเวลาที่เป็น', 'warning');
                 document.getElementById('triage-notes').focus();
                 return;
             }
@@ -1775,7 +2032,7 @@
             submitIcon.setAttribute('data-lucide', 'loader-2');
             submitIcon.classList.add('animate-spin');
             submitText.textContent = 'กำลังส่งข้อมูล...';
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
 
             try {
                 const redFlags = Array.from(document.querySelectorAll('.red-flag-cb:checked')).map(cb => cb.value);
@@ -1793,6 +2050,7 @@
 
                 const newCase = {
                     id: caseCode,
+                    updatedAt: Date.now(),
                     ownerId: ownerDraft.ownerId,
                     ownerName: ownerDraft.ownerName,
                     ownerPhone: ownerDraft.ownerPhone,
@@ -1827,9 +2085,9 @@
                     billing: null
                 };
 
-                knownCaseIds.add(newCase.id);
                 casesList.unshift(newCase);
-                await pushCasesToCloud();
+                knownCaseSignatures.set(newCase.id, getCaseAlertSignature(newCase));
+                await pushCasesToCloud(newCase);
 
                 // Reset symptom fields & photos cleanly
                 document.getElementById('triage-notes').value = '';
@@ -1856,14 +2114,66 @@
                 document.getElementById('submit-success-banner').classList.remove('hidden');
                 switchOwnerTab('consult');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
+                showToast('ส่งข้อมูลปรึกษาสัตวแพทย์สำเร็จ', 'success');
             } finally {
                 isSubmittingCase = false;
                 submitBtn.disabled = false;
                 submitIcon.setAttribute('data-lucide', 'send');
                 submitIcon.classList.remove('animate-spin');
                 submitText.textContent = 'ส่งข้อมูลคัดกรองให้สัตวแพทย์ทันที';
-                lucide.createIcons();
+                if (window.lucide) lucide.createIcons();
             }
+        }
+
+        // =========================================================================
+        // OWNER PAYMENT SLIP UPLOAD & SUBMISSION BACK TO VET
+        // =========================================================================
+        async function handleOwnerSlipSelect(event, caseId) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const compressed = await compressImageFile(file, 750, 0.75);
+            event.target.value = '';
+            if (!compressed) {
+                showToast('ไม่สามารถอ่านไฟล์สลิปนี้ได้ กรุณาลองเลือกภาพสลิปใหม่', 'error');
+                return;
+            }
+            pendingOwnerSlipByCase[caseId] = compressed;
+            renderOwnerCases();
+            showToast('เลือกรูปสลิปเรียบร้อย กดปุ่มยืนยันส่งสลิปด้านล่าง', 'info');
+        }
+
+        function clearPendingOwnerSlip(caseId) {
+            delete pendingOwnerSlipByCase[caseId];
+            renderOwnerCases();
+        }
+
+        async function submitOwnerPaymentSlip(caseId) {
+            const idx = casesList.findIndex(c => c.id === caseId);
+            if (idx === -1) return;
+            const slipImg = pendingOwnerSlipByCase[caseId];
+            if (!slipImg) {
+                showToast('กรุณาเลือกรูปภาพสลิปการโอนเงินก่อนส่ง', 'warning');
+                return;
+            }
+            const noteInput = document.getElementById(`owner-slip-note-${caseId}`);
+            const noteVal = noteInput ? noteInput.value.trim() : '';
+
+            const now = new Date();
+            const hhmm = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')} น.`;
+
+            if (!casesList[idx].billing) {
+                casesList[idx].billing = {};
+            }
+            casesList[idx].billing.slipImage = slipImg;
+            casesList[idx].billing.slipNote = noteVal;
+            casesList[idx].billing.slipSubmittedAt = hhmm;
+            casesList[idx].updatedAt = Date.now();
+
+            delete pendingOwnerSlipByCase[caseId];
+            knownCaseSignatures.set(casesList[idx].id, getCaseAlertSignature(casesList[idx]));
+            await pushCasesToCloud(casesList[idx]);
+            renderOwnerCases();
+            showToast('ส่งสลิปการโอนเงินให้โรงพยาบาลเรียบร้อยแล้ว', 'success');
         }
 
         // =========================================================================
@@ -1893,7 +2203,7 @@
                         <p class="font-semibold text-slate-600 text-sm">ยังไม่มีประวัติการส่งปรึกษาของคุณ</p>
                         <p>เมื่อกรอกข้อมูลและส่งอาการจากแท็บ "ส่งข้อมูลปรึกษา" รายการและใบสรุปผลจากสัตวแพทย์จะแสดงที่นี่</p>
                     </div>`;
-                lucide.createIcons();
+                if (window.lucide) lucide.createIcons();
                 return;
             }
 
@@ -1930,20 +2240,80 @@
 
                 const b = c.billing;
                 const hasBilling = b && (Number(b.amount) > 0 || b.items || b.qrImage || b.payLink || (b.deliveryStatus && b.deliveryStatus !== 'none'));
+                const pendingSlip = pendingOwnerSlipByCase[c.id];
+
+                let paymentStatusPill = '';
+                if (b) {
+                    if (b.isPaid) {
+                        paymentStatusPill = `<span class="bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">✓ ชำระเงินแล้ว</span>`;
+                    } else if (b.slipImage) {
+                        paymentStatusPill = `<span class="bg-purple-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">ส่งสลิปแล้ว • รอตรวจสอบ</span>`;
+                    } else {
+                        paymentStatusPill = `<span class="bg-rose-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">รอชำระเงิน</span>`;
+                    }
+                }
+
+                const slipSectionHtml = (b && !b.isPaid) ? `
+                    <div class="pt-2.5 border-t border-amber-200 space-y-2">
+                        <p class="font-bold text-slate-800 flex items-center gap-1.5">
+                            <i data-lucide="receipt" class="w-4 h-4 text-medical-600"></i>
+                            <span>แนบสลิปการโอนเงินกลับให้ รพส.</span>
+                        </p>
+                        ${b.slipImage && !pendingSlip ? `
+                            <div class="bg-purple-50 border border-purple-200 rounded-xl p-2.5 flex items-center gap-3">
+                                <img src="${b.slipImage}" onclick="openLightbox('${b.slipImage}')" class="w-16 h-20 object-cover rounded-lg border border-purple-300 bg-white cursor-zoom-in shrink-0">
+                                <div class="text-[11px] space-y-1 flex-1">
+                                    <p class="font-bold text-purple-900">ส่งสลิปเรียบร้อยแล้ว (${b.slipSubmittedAt || ''})</p>
+                                    ${b.slipNote ? `<p class="text-purple-800">หมายเหตุ: ${b.slipNote}</p>` : ''}
+                                    <div class="relative inline-block pt-1">
+                                        <input type="file" accept="image/*" onchange="handleOwnerSlipSelect(event, '${c.id}')" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20">
+                                        <span class="text-medical-700 underline font-semibold cursor-pointer">เปลี่ยนรูปสลิปใหม่</span>
+                                    </div>
+                                </div>
+                            </div>
+                        ` : ''}
+                        ${pendingSlip ? `
+                            <div class="bg-white border border-medical-300 rounded-xl p-2.5 space-y-2">
+                                <div class="flex items-start gap-2.5">
+                                    <img src="${pendingSlip}" onclick="openLightbox('${pendingSlip}')" class="w-20 h-24 object-cover rounded-lg border border-slate-300 cursor-zoom-in shrink-0">
+                                    <div class="flex-1 space-y-1.5">
+                                        <input type="text" id="owner-slip-note-${c.id}" placeholder="เวลาโอน / หมายเหตุเพิ่มเติม (ถ้ามี)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-[11px] outline-none focus:border-medical-500">
+                                        <div class="flex gap-1.5">
+                                            <button type="button" onclick="submitOwnerPaymentSlip('${c.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-2.5 rounded-xl text-[11px] flex items-center justify-center gap-1">
+                                                <i data-lucide="send" class="w-3.5 h-3.5"></i> ยืนยันส่งสลิป
+                                            </button>
+                                            <button type="button" onclick="clearPendingOwnerSlip('${c.id}')" class="bg-slate-100 text-slate-600 px-2.5 py-2 rounded-xl text-[11px]">ยกเลิก</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        ` : (!b.slipImage ? `
+                            <div class="relative w-full border border-dashed border-medical-400 hover:bg-medical-50/70 rounded-xl p-3 bg-white text-center cursor-pointer transition">
+                                <input type="file" accept="image/*" onchange="handleOwnerSlipSelect(event, '${c.id}')" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20">
+                                <span class="text-medical-800 font-bold flex items-center justify-center gap-1.5 pointer-events-none">
+                                    <i data-lucide="image-plus" class="w-4 h-4 text-medical-600"></i>
+                                    <span>แตะเพื่อเลือกรูปสลิปการโอนเงิน</span>
+                                </span>
+                            </div>
+                        ` : '')}
+                    </div>
+                ` : '';
+
                 const billingHtml = hasBilling ? `
                     <div class="bg-amber-50 border border-amber-300 rounded-xl p-3 space-y-2.5">
                         <div class="flex items-center justify-between">
                             <strong class="text-amber-900 flex items-center gap-1.5">
                                 <i data-lucide="wallet" class="w-4 h-4 text-amber-600"></i> สรุปค่าบริการ / ค่ายา
                             </strong>
-                            ${b.isPaid
-                                ? `<span class="bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">✓ ชำระเงินแล้ว</span>`
-                                : `<span class="bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">รอชำระเงิน</span>`
-                            }
+                            ${paymentStatusPill}
                         </div>
                         ${b.items ? `<p class="text-slate-700">${b.items}</p>` : ''}
                         ${Number(b.amount) > 0 ? `<p class="text-base font-bold text-slate-900">ยอดชำระทั้งสิ้น: <span class="text-medical-700">${Number(b.amount).toLocaleString()} บาท</span></p>` : ''}
-                        ${b.bankInfo ? `<p class="text-[11px] bg-white p-2 rounded-lg border border-amber-200 text-slate-700"><strong>บัญชีโอนเงิน:</strong> ${b.bankInfo}</p>` : ''}
+                        ${b.bankInfo ? `
+                            <div class="text-[11px] bg-white p-2.5 rounded-lg border border-amber-200 text-slate-700 flex items-center justify-between gap-2">
+                                <span><strong>บัญชีโอนเงิน:</strong> ${b.bankInfo}</span>
+                                <button type="button" onclick="copyTextToClipboard('${b.bankInfo.replace(/'/g, "\\'")}'); showToast('คัดลอกข้อมูลบัญชีแล้ว', 'success')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold px-2 py-1 rounded shrink-0">คัดลอก</button>
+                            </div>` : ''}
                         ${b.qrImage ? `
                             <div class="bg-white p-2.5 rounded-xl border border-amber-200 text-center space-y-1.5">
                                 <img src="${b.qrImage}" onclick="openLightbox('${b.qrImage}')" class="max-h-44 mx-auto rounded-lg object-contain cursor-zoom-in">
@@ -1965,6 +2335,7 @@
                                 ${b.tracking ? `<span class="block mt-0.5 text-slate-600">เลขพัสดุ / ข้อมูลขนส่ง: <strong>${b.tracking}</strong></span>` : ''}
                             </div>
                         ` : ''}
+                        ${slipSectionHtml}
                     </div>` : '';
 
                 const soapSection = isDone ? `
@@ -2013,27 +2384,54 @@
                     </div>
                 `;
             }).join('');
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         // =========================================================================
         // VETERINARIAN PORTAL: QUEUE, SOUND ALERTS, LINE CALL BACK, SOAP & BILLING
         // =========================================================================
+        function getCaseAlertSignature(c) {
+            if (!c) return '';
+            const hasSlip = Boolean(c.billing && c.billing.slipImage && !c.billing.isPaid);
+            return `${c.status}|${hasSlip ? 'slip' : 'noslip'}`;
+        }
+
         function updateVetBadges() {
             const pendingCount = casesList.filter(c => c.status === 'pending').length;
             const emergencyCount = casesList.filter(c => c.status === 'pending' && c.urgency === 'emergency').length;
+            const slipCount = casesList.filter(c => c.billing && c.billing.slipImage && !c.billing.isPaid).length;
             const completedCount = casesList.filter(c => c.status === 'completed').length;
 
             document.getElementById('stat-pending-count').textContent = pendingCount;
             document.getElementById('stat-emergency-count').textContent = emergencyCount;
+            document.getElementById('stat-slip-count').textContent = slipCount;
             document.getElementById('stat-completed-count').textContent = completedCount;
             document.getElementById('vet-tab-pending-count').textContent = pendingCount;
+            document.getElementById('vet-tab-slip-count').textContent = slipCount;
             document.getElementById('vet-tab-completed-count').textContent = completedCount;
 
             if (isVetRoute && isVetAuthenticated) {
-                document.title = pendingCount > 0
-                    ? `(${pendingCount} รอตรวจ) Phundhaphat Vet Portal`
+                const totalAttention = pendingCount + slipCount;
+                document.title = totalAttention > 0
+                    ? `(${totalAttention} รอดำเนินการ) Phundhaphat Vet Portal`
                     : 'Phundhaphat Vet Portal | ห้องตรวจสัตวแพทย์';
+            }
+        }
+
+        async function manualRefreshVetQueue() {
+            const icon = document.getElementById('vet-refresh-icon');
+            if (icon) icon.classList.add('animate-spin');
+            try {
+                if (normalizeFirebaseUrl(clinicSettings.firebaseUrl)) {
+                    await Promise.all([pullCasesFromCloud(true), pullClinicSharedMetaFromCloud()]);
+                    showToast('อัปเดตคิวตรวจล่าสุดจากคลาวด์แล้ว', 'success');
+                } else {
+                    const localCases = safeGetStorage(STORAGE_KEY_CASES, []);
+                    mergeAndHandleIncomingCases(localCases, true);
+                    showToast('รีเฟรชข้อมูลในเครื่องแล้ว (กรุณาตั้งค่า Firebase หากต้องการซิงก์ข้ามเครื่อง)', 'info');
+                }
+            } finally {
+                if (icon) icon.classList.remove('animate-spin');
             }
         }
 
@@ -2045,13 +2443,13 @@
                 icon.setAttribute('data-lucide', 'volume-2');
                 btn.className = 'p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-slate-700';
                 playNotificationBeep(false);
-                showToast('เปิดเสียงแจ้งเตือนเคสใหม่แล้ว');
+                showToast('เปิดเสียงแจ้งเตือนเคสใหม่แล้ว', 'success');
             } else {
                 icon.setAttribute('data-lucide', 'volume-x');
                 btn.className = 'p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-500 border border-slate-700';
-                showToast('ปิดเสียงแจ้งเตือนชั่วคราว');
+                showToast('ปิดเสียงแจ้งเตือนชั่วคราว', 'info');
             }
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         function playNotificationBeep(silentWarmup = false) {
@@ -2075,21 +2473,27 @@
             } catch (e) {}
         }
 
-        function triggerNewCaseAlert(newCase) {
+        function triggerNewCaseAlert(c, alertType = 'new_case') {
             if (!isVetRoute || !isVetAuthenticated) return;
             playNotificationBeep(false);
             const banner = document.getElementById('vet-incoming-banner');
             const title = document.getElementById('vet-banner-title');
             const desc = document.getElementById('vet-banner-desc');
 
-            const isEmergency = newCase.urgency === 'emergency';
-            title.textContent = isEmergency
-                ? `🚨 เคสฉุกเฉิน RED FLAG: ${newCase.pet.name}!`
-                : `🔔 มีเคสปรึกษาใหม่: ${newCase.pet.name}`;
-            desc.textContent = `เจ้าของ: ${newCase.ownerName} (${newCase.ownerPhone}) • ${newCase.category}`;
+            if (alertType === 'new_slip') {
+                title.textContent = `🧾 ลูกค้าส่งสลิปโอนเงินแล้ว: ${c.pet.name} (${c.id})`;
+                desc.textContent = `เจ้าของ: ${c.ownerName} • กดที่แท็บ "รอตรวจสลิป" เพื่อตรวจสอบยอดเงิน`;
+                banner.classList.remove('animate-pulse');
+            } else {
+                const isEmergency = c.urgency === 'emergency';
+                title.textContent = isEmergency
+                    ? `🚨 เคสฉุกเฉิน RED FLAG: ${c.pet.name}!`
+                    : `🔔 มีเคสปรึกษาใหม่: ${c.pet.name}`;
+                desc.textContent = `เจ้าของ: ${c.ownerName} (${c.ownerPhone}) • ${c.category}`;
+                if (isEmergency) banner.classList.add('animate-pulse');
+                else banner.classList.remove('animate-pulse');
+            }
             banner.classList.remove('hidden');
-            if (isEmergency) banner.classList.add('animate-pulse');
-            else banner.classList.remove('animate-pulse');
         }
 
         function dismissVetBanner() {
@@ -2098,65 +2502,131 @@
             banner.classList.remove('animate-pulse');
         }
 
-        async function pushCasesToCloud() {
-            localStorage.setItem(STORAGE_KEY_CASES, JSON.stringify(casesList));
+        function normalizeCasesCollection(raw) {
+            if (Array.isArray(raw)) return raw.filter(item => item && item.id);
+            if (raw && typeof raw === 'object') {
+                return Object.values(raw).filter(item => item && item.id);
+            }
+            return [];
+        }
+
+        function mergeCasesByUpdatedAt(localArr, remoteArr) {
+            const mergedMap = new Map();
+            localArr.forEach(c => { if (c && c.id) mergedMap.set(c.id, c); });
+            remoteArr.forEach(rc => {
+                if (!rc || !rc.id) return;
+                const existing = mergedMap.get(rc.id);
+                if (!existing) {
+                    mergedMap.set(rc.id, rc);
+                } else {
+                    const localTs = Number(existing.updatedAt || 0);
+                    const remoteTs = Number(rc.updatedAt || 0);
+                    if (remoteTs >= localTs) {
+                        mergedMap.set(rc.id, rc);
+                    }
+                }
+            });
+            return Array.from(mergedMap.values()).sort((a, b) => Number(b.updatedAt || 0) - Number(a.updatedAt || 0));
+        }
+
+        async function pushCasesToCloud(changedSingleCase = null) {
+            safeSetStorage(STORAGE_KEY_CASES, casesList);
             if (syncChannel) {
                 syncChannel.postMessage({ type: 'CASES_UPDATED', cases: casesList });
             }
-            if (clinicSettings.firebaseUrl) {
-                try {
-                    await fetch(`${clinicSettings.firebaseUrl}/phundhaphat_cases.json`, {
+            const fb = normalizeFirebaseUrl(clinicSettings.firebaseUrl);
+            if (!fb) return;
+
+            updateSyncIndicator('syncing');
+            try {
+                if (changedSingleCase && changedSingleCase.id) {
+                    const safeKey = changedSingleCase.id.replace(/[^a-zA-Z0-9_-]/g, '');
+                    const res = await fetch(`${fb}/phundhaphat_cases_map/${safeKey}.json`, {
                         method: 'PUT',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(casesList)
+                        body: JSON.stringify(changedSingleCase)
                     });
-                } catch (err) {
-                    console.warn('Cloud push error:', err);
+                    if (res.ok) {
+                        updateSyncIndicator('connected');
+                        return;
+                    }
                 }
+                const mapPayload = {};
+                casesList.forEach(c => {
+                    if (c && c.id) {
+                        const safeKey = c.id.replace(/[^a-zA-Z0-9_-]/g, '');
+                        mapPayload[safeKey] = c;
+                    }
+                });
+                const resAll = await fetch(`${fb}/phundhaphat_cases_map.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(mapPayload)
+                });
+                updateSyncIndicator(resAll.ok ? 'connected' : 'offline');
+            } catch (err) {
+                console.warn('Cloud push handled safely:', err);
+                updateSyncIndicator('offline');
             }
         }
 
         async function pullCasesFromCloud(notifyOnNew = true) {
-            if (!clinicSettings.firebaseUrl) return;
+            const fb = normalizeFirebaseUrl(clinicSettings.firebaseUrl);
+            if (!fb || isSyncingNow) return;
+            isSyncingNow = true;
             try {
-                const res = await fetch(`${clinicSettings.firebaseUrl}/phundhaphat_cases.json`);
-                if (!res.ok) return;
-                const data = await res.json();
-                if (Array.isArray(data)) {
-                    handleIncomingCasesData(data, notifyOnNew);
-                } else if (data && typeof data === 'object') {
-                    handleIncomingCasesData(Object.values(data), notifyOnNew);
+                const res = await fetch(`${fb}/phundhaphat_cases_map.json`);
+                if (!res.ok) {
+                    updateSyncIndicator('offline');
+                    return;
                 }
+                const data = await res.json();
+                updateSyncIndicator('connected');
+                const remoteList = normalizeCasesCollection(data);
+                mergeAndHandleIncomingCases(remoteList, notifyOnNew);
             } catch (err) {
-                console.warn('Cloud pull error:', err);
+                console.warn('Cloud pull handled safely:', err);
+                updateSyncIndicator('offline');
+            } finally {
+                isSyncingNow = false;
             }
         }
 
-        function handleIncomingCasesData(incomingList, notifyOnNew) {
-            if (!Array.isArray(incomingList)) return;
+        function mergeAndHandleIncomingCases(incomingRawList, notifyOnNew) {
+            const incomingList = normalizeCasesCollection(incomingRawList);
+            const merged = mergeCasesByUpdatedAt(casesList, incomingList);
 
             if (notifyOnNew) {
-                incomingList.forEach(c => {
-                    if (c && c.id && !knownCaseIds.has(c.id)) {
-                        knownCaseIds.add(c.id);
+                merged.forEach(c => {
+                    const newSig = getCaseAlertSignature(c);
+                    const oldSig = knownCaseSignatures.get(c.id);
+                    if (!oldSig) {
+                        knownCaseSignatures.set(c.id, newSig);
                         if (c.status === 'pending') {
-                            triggerNewCaseAlert(c);
+                            triggerNewCaseAlert(c, 'new_case');
+                        } else if (c.billing && c.billing.slipImage && !c.billing.isPaid) {
+                            triggerNewCaseAlert(c, 'new_slip');
+                        }
+                    } else if (oldSig !== newSig) {
+                        knownCaseSignatures.set(c.id, newSig);
+                        if (newSig.endsWith('|slip')) {
+                            triggerNewCaseAlert(c, 'new_slip');
                         }
                     }
                 });
             } else {
-                incomingList.forEach(c => { if (c && c.id) knownCaseIds.add(c.id); });
+                merged.forEach(c => knownCaseSignatures.set(c.id, getCaseAlertSignature(c)));
             }
 
             const myPrevCompleted = casesList.filter(c => isMyCase(c) && c.status === 'completed').length;
-            const myNewCompleted = incomingList.filter(c => isMyCase(c) && c.status === 'completed').length;
+            const myNewCompleted = merged.filter(c => isMyCase(c) && c.status === 'completed').length;
             if (!isVetRoute && myNewCompleted > myPrevCompleted) {
                 document.getElementById('owner-summary-dot').classList.remove('hidden');
-                showToast('สัตวแพทย์ส่งคำแนะนำและผลตรวจของสัตว์เลี้ยงคุณแล้ว!');
+                showToast('สัตวแพทย์ส่งคำแนะนำและผลตรวจของสัตว์เลี้ยงคุณแล้ว!', 'success');
             }
 
-            casesList = incomingList;
-            localStorage.setItem(STORAGE_KEY_CASES, JSON.stringify(casesList));
+            casesList = merged;
+            safeSetStorage(STORAGE_KEY_CASES, casesList);
             
             if (isVetRoute && isVetAuthenticated) {
                 renderVetQueue();
@@ -2166,15 +2636,31 @@
             }
         }
 
-        function showToast(msg, isError = false) {
+        function showToast(msg, type = 'success') {
             const box = document.getElementById('toast-box');
+            const inner = document.getElementById('toast-inner');
             const text = document.getElementById('toast-message');
             const icon = document.getElementById('toast-icon');
             
             text.textContent = msg;
-            icon.setAttribute('data-lucide', isError ? 'alert-circle' : 'check-circle-2');
-            icon.className = isError ? 'w-5 h-5 text-rose-400 shrink-0' : 'w-5 h-5 text-emerald-400 shrink-0';
-            lucide.createIcons();
+            if (type === 'error' || type === true) {
+                icon.setAttribute('data-lucide', 'alert-circle');
+                icon.className = 'w-5 h-5 text-rose-400 shrink-0';
+                inner.className = 'bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm border border-rose-500/60';
+            } else if (type === 'warning') {
+                icon.setAttribute('data-lucide', 'alert-triangle');
+                icon.className = 'w-5 h-5 text-amber-400 shrink-0';
+                inner.className = 'bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm border border-amber-500/60';
+            } else if (type === 'info') {
+                icon.setAttribute('data-lucide', 'info');
+                icon.className = 'w-5 h-5 text-sky-400 shrink-0';
+                inner.className = 'bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm border border-slate-700';
+            } else {
+                icon.setAttribute('data-lucide', 'check-circle-2');
+                icon.className = 'w-5 h-5 text-emerald-400 shrink-0';
+                inner.className = 'bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm border border-emerald-500/50';
+            }
+            if (window.lucide) lucide.createIcons();
 
             box.classList.remove('opacity-0', '-translate-y-2');
             box.classList.add('opacity-100', 'translate-y-0');
@@ -2182,17 +2668,18 @@
             setTimeout(() => {
                 box.classList.remove('opacity-100', 'translate-y-0');
                 box.classList.add('opacity-0', '-translate-y-2');
-            }, 3200);
+            }, 3400);
         }
 
         function setVetTab(tab) {
             vetActiveTab = tab;
-            ['pending', 'completed'].forEach(t => {
+            ['pending', 'slip', 'completed'].forEach(t => {
                 const btn = document.getElementById(`vet-tab-${t}`);
+                if (!btn) return;
                 if (t === tab) {
-                    btn.className = 'py-2 px-3 rounded-xl bg-white text-medical-700 shadow-sm font-semibold transition flex items-center justify-center gap-1.5';
+                    btn.className = 'py-2 px-2 rounded-xl bg-white text-medical-700 shadow-sm font-semibold transition flex items-center justify-center gap-1';
                 } else {
-                    btn.className = 'py-2 px-3 rounded-xl text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5';
+                    btn.className = 'py-2 px-2 rounded-xl text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1';
                 }
             });
             renderVetQueue();
@@ -2253,7 +2740,7 @@
             copyTextToClipboard(val);
             document.getElementById('line-helper-copied-val').textContent = val;
             document.getElementById('line-helper-modal').classList.remove('hidden');
-            showToast(`คัดลอก "${val}" แล้ว`);
+            showToast(`คัดลอก "${val}" แล้ว`, 'success');
         }
 
         function closeLineHelperModal() {
@@ -2266,20 +2753,27 @@
             const now = new Date();
             const hhmm = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
             casesList[idx].lineCallLoggedAt = hhmm;
-            await pushCasesToCloud();
+            casesList[idx].updatedAt = Date.now();
+            await pushCasesToCloud(casesList[idx]);
             updateVetBadges();
             renderVetQueue();
             if (activeSoapCaseId === caseId) {
                 openSoapEditor(caseId);
             }
-            showToast(`บันทึกสถานะ "โทร LINE แจ้งผลแล้ว เวลา ${hhmm}"`);
+            showToast(`บันทึกสถานะ "โทร LINE แจ้งผลแล้ว เวลา ${hhmm}"`, 'success');
         }
 
         function renderVetQueue() {
             const container = document.getElementById('vet-queue-container');
             const query = (document.getElementById('vet-search-input')?.value || '').trim().toLowerCase();
 
-            let filtered = casesList.filter(c => c.status === vetActiveTab);
+            let filtered = [];
+            if (vetActiveTab === 'slip') {
+                filtered = casesList.filter(c => c.billing && c.billing.slipImage && !c.billing.isPaid);
+            } else {
+                filtered = casesList.filter(c => c.status === vetActiveTab);
+            }
+
             if (vetEmergencyOnly) {
                 filtered = filtered.filter(c => c.urgency === 'emergency');
             }
@@ -2294,10 +2788,13 @@
             }
 
             if (filtered.length === 0) {
+                const emptyText = vetActiveTab === 'pending'
+                    ? 'ยังไม่มีเคสรอตรวจในขณะนี้'
+                    : (vetActiveTab === 'slip' ? 'ยังไม่มีสลิปโอนเงินรอตรวจสอบ' : 'ยังไม่มีประวัติเคสที่ตรวจแล้ว');
                 container.innerHTML = `
                     <div class="text-center py-10 px-4 text-xs text-slate-400 bg-white rounded-2xl border border-slate-200 space-y-1.5">
-                        <p class="font-semibold text-slate-600 text-sm">${vetActiveTab === 'pending' ? 'ยังไม่มีเคสรอตรวจในขณะนี้' : 'ยังไม่มีประวัติเคสที่ตรวจแล้ว'}</p>
-                        <p>เมื่อเจ้าของสัตว์เลี้ยงส่งข้อมูลเข้ามา รายการจะปรากฏที่นี่โดยอัตโนมัติ</p>
+                        <p class="font-semibold text-slate-600 text-sm">${emptyText}</p>
+                        <p>เมื่อเจ้าของสัตว์เลี้ยงส่งข้อมูลหรือสลิปเข้ามา รายการจะปรากฏที่นี่โดยอัตโนมัติ</p>
                     </div>`;
                 return;
             }
@@ -2314,17 +2811,18 @@
 
                 const cPhotos = Array.isArray(c.photos) ? c.photos : (c.photo ? [c.photo] : []);
                 const lineCalledTag = c.lineCallLoggedAt
-                    ? `<span class="bg-[#06C755]/15 text-[#047857] border border-[#06C755]/30 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1"><i data-lucide="phone-forwarded" class="w-3 h-3"></i> โทร LINE แจ้งผลแล้ว เวลา ${c.lineCallLoggedAt}</span>`
+                    ? `<span class="bg-[#06C755]/15 text-[#047857] border border-[#06C755]/30 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1"><i data-lucide="phone-forwarded" class="w-3 h-3"></i> โทร LINE แล้ว ${c.lineCallLoggedAt}</span>`
                     : '';
                 const deliveryBadge = (c.delivery && c.delivery.method === 'delivery')
                     ? `<span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded-md font-semibold">📦 จัดส่งยาถึงบ้าน</span>`
                     : `<span class="bg-slate-100 px-2 py-0.5 rounded-md">🏥 รับยาเอง</span>`;
-                const paidBadge = (c.billing && c.billing.isPaid)
-                    ? `<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-md font-semibold">💰 ชำระแล้ว</span>`
-                    : '';
+                const hasUnverifiedSlip = c.billing && c.billing.slipImage && !c.billing.isPaid;
+                const paymentBadge = (c.billing && c.billing.isPaid)
+                    ? `<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-md font-semibold">💰 ชำระเงินแล้ว</span>`
+                    : (hasUnverifiedSlip ? `<span class="bg-purple-600 text-white px-2 py-0.5 rounded-md font-bold animate-pulse">🧾 ส่งสลิปแล้ว • รอตรวจสอบ</span>` : '');
 
                 return `
-                    <div class="bg-white border ${c.urgency === 'emergency' && c.status === 'pending' ? 'border-rose-400 ring-2 ring-rose-100' : 'border-slate-200'} rounded-2xl p-4 shadow-sm space-y-2.5">
+                    <div class="bg-white border ${hasUnverifiedSlip ? 'border-purple-400 ring-2 ring-purple-100' : (c.urgency === 'emergency' && c.status === 'pending' ? 'border-rose-400 ring-2 ring-rose-100' : 'border-slate-200')} rounded-2xl p-4 shadow-sm space-y-2.5">
                         <div class="flex flex-wrap items-center justify-between gap-1.5">
                             <div class="flex items-center gap-2">
                                 ${urgencyTag}
@@ -2347,16 +2845,16 @@
                             <span class="bg-slate-100 px-2 py-0.5 rounded-md">RRR: ${c.rrr} ครั้ง/นาที</span>
                             ${cPhotos.length > 0 ? `<span class="bg-medical-50 text-medical-700 px-2 py-0.5 rounded-md font-medium">📎 รูปอาการ ${cPhotos.length} รูป</span>` : ''}
                             ${deliveryBadge}
-                            ${paidBadge}
+                            ${paymentBadge}
                         </div>
-                        <button type="button" onclick="openSoapEditor('${c.id}')" class="w-full bg-medical-600 hover:bg-medical-700 text-white font-semibold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+                        <button type="button" onclick="openSoapEditor('${c.id}')" class="w-full ${hasUnverifiedSlip ? 'bg-purple-700 hover:bg-purple-800' : 'bg-medical-600 hover:bg-medical-700'} text-white font-semibold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
                             <i data-lucide="clipboard-edit" class="w-4 h-4"></i>
-                            <span>${c.status === 'completed' ? 'ดู/แก้ไขผลตรวจ • โทร LINE กลับ & ยอดชำระเงิน' : 'เปิดตรวจ • โทร LINE กลับ & บันทึก SOAP Note'}</span>
+                            <span>${hasUnverifiedSlip ? 'เปิดตรวจสอบสลิปโอนเงิน & อัปเดตการจัดส่ง' : (c.status === 'completed' ? 'ดู/แก้ไขผลตรวจ • โทร LINE กลับ & ยอดชำระเงิน' : 'เปิดตรวจ • โทร LINE กลับ & บันทึก SOAP Note')}</span>
                         </button>
                     </div>
                 `;
             }).join('');
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         function openSoapEditor(caseId) {
@@ -2478,12 +2976,32 @@
             activeCaseQrDataUrl = b.qrImage || clinicSettings.defaultQrImage || '';
             updateBillingQrPreview();
 
+            // Customer Uploaded Slip Viewer
+            const slipBox = document.getElementById('vet-customer-slip-box');
+            if (b.slipImage) {
+                slipBox.classList.remove('hidden');
+                document.getElementById('vet-customer-slip-img').src = b.slipImage;
+                document.getElementById('vet-slip-time').textContent = b.slipSubmittedAt ? `ส่งเมื่อ ${b.slipSubmittedAt}` : 'ส่งสลิปแล้ว';
+                document.getElementById('vet-customer-slip-note').textContent = b.slipNote ? `หมายเหตุจากเจ้าของ: ${b.slipNote}` : 'เจ้าของไม่ได้ระบุหมายเหตุเพิ่มเติม';
+            } else {
+                slipBox.classList.add('hidden');
+            }
+
             const defaultDelStatus = (target.delivery && target.delivery.method === 'delivery') ? 'awaiting_payment' : 'none';
             document.getElementById('billing-delivery-status').value = b.deliveryStatus || defaultDelStatus;
             document.getElementById('billing-tracking').value = b.tracking || '';
 
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
             card.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function confirmSlipPaymentAndPrepare() {
+            document.getElementById('billing-is-paid').checked = true;
+            const currentDel = document.getElementById('billing-delivery-status').value;
+            if (currentDel === 'awaiting_payment') {
+                document.getElementById('billing-delivery-status').value = 'preparing';
+            }
+            showToast('ติ๊กยืนยันรับยอดชำระเงินแล้ว (กดปุ่มบันทึกด้านล่างเพื่อส่งสถานะกลับให้เจ้าของ)', 'success');
         }
 
         // Vet Lab Photos (Up to 5 images)
@@ -2492,7 +3010,7 @@
             if (!files.length) return;
             const remaining = 5 - vetLabPhotos.length;
             if (remaining <= 0) {
-                showToast('แนบรูปผลตรวจได้สูงสุด 5 รูปเท่านั้น', true);
+                showToast('แนบรูปผลตรวจได้สูงสุด 5 รูปเท่านั้น', 'warning');
                 event.target.value = '';
                 return;
             }
@@ -2534,18 +3052,18 @@
 
             if (vetLabPhotos.length >= 5) dropzone.classList.add('hidden');
             else dropzone.classList.remove('hidden');
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         // Billing QR Helpers
         function useHospitalDefaultQr() {
             if (!clinicSettings.defaultQrImage) {
-                showToast('ยังไม่ได้ตั้งค่ารูป QR ร้านเริ่มต้นในเมนูตั้งค่า (Settings)', true);
+                showToast('ยังไม่ได้ตั้งค่ารูป QR ร้านเริ่มต้นในเมนูตั้งค่า (Settings)', 'warning');
                 return;
             }
             activeCaseQrDataUrl = clinicSettings.defaultQrImage;
             updateBillingQrPreview();
-            showToast('ใช้รูป QR Code มาตรฐานของโรงพยาบาลแล้ว');
+            showToast('ใช้รูป QR Code มาตรฐานของโรงพยาบาลแล้ว', 'success');
         }
 
         async function handleBillingCaseQrUpload(event) {
@@ -2600,14 +3118,17 @@
             const plan = document.getElementById('soap-p').value.trim();
 
             if (!assessment || !plan) {
-                showToast('กรุณากรอก Assessment (A) และ Plan (P) ให้ครบถ้วน', true);
+                showToast('กรุณากรอก Assessment (A) และ Plan (P) ให้ครบถ้วน', 'warning');
                 return;
             }
 
             const idx = casesList.findIndex(c => c.id === activeSoapCaseId);
             if (idx === -1) return;
 
+            const prevBilling = casesList[idx].billing || {};
+
             casesList[idx].status = 'completed';
+            casesList[idx].updatedAt = Date.now();
             casesList[idx].soap = {
                 subjective: document.getElementById('soap-s').value.trim(),
                 mm: document.getElementById('soap-mm').value,
@@ -2622,6 +3143,7 @@
             };
 
             casesList[idx].billing = {
+                ...prevBilling,
                 isPaid: document.getElementById('billing-is-paid').checked,
                 items: document.getElementById('billing-items').value.trim(),
                 amount: document.getElementById('billing-amount').value.trim(),
@@ -2632,11 +3154,12 @@
                 tracking: document.getElementById('billing-tracking').value.trim()
             };
 
-            await pushCasesToCloud();
+            knownCaseSignatures.set(casesList[idx].id, getCaseAlertSignature(casesList[idx]));
+            await pushCasesToCloud(casesList[idx]);
             updateVetBadges();
             renderVetQueue();
             closeSoapEditor();
-            showToast('บันทึกและส่งผลตรวจ / ใบแจ้งยอดให้เจ้าของเรียบร้อย!');
+            showToast('บันทึกและส่งผลตรวจ / ใบแจ้งยอดให้เจ้าของเรียบร้อย!', 'success');
         }
     </script>
 </body>
