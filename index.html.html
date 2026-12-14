@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Phundhaphat Tele-Vet | โรงพยาบาลสัตว์พันธพัฒน์ ปรึกษาออนไลน์</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Sarabun for clean Thai Medical UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Sarabun', 'sans-serif'],
+                        body: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        medical: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f1f5f9;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Hide scrollbar for clean mobile container */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+        .animate-pulse-ring {
+            animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-medical-200 selection:text-medical-900">
+
+    <!-- Mobile App Wrapper (Centered on Desktop, Full Width on Mobile) -->
+    <div id="app-shell" class="max-w-md mx-auto min-h-screen bg-slate-50 shadow-2xl relative flex flex-col border-x border-slate-200/80">
+        
+        <!-- Top Role Switcher Bar (Demo & Dual-Portal Toggle) -->
+        <div class="bg-slate-900 text-white px-3 py-2 flex items-center justify-between text-xs sticky top-0 z-50">
+            <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="font-medium text-slate-300">Tele-Vet System</span>
+            </div>
+            <div class="flex bg-slate-800 p-0.5 rounded-lg border border-slate-700">
+                <button onclick="switchRole('owner')" id="btn-role-owner" class="px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1 bg-medical-600 text-white shadow-sm">
+                    <i data-lucide="heart-handshake" class="w-3.5 h-3.5"></i>
+                    <span>เจ้าของสัตว์เลี้ยง</span>
+                </button>
+                <button onclick="switchRole('vet')" id="btn-role-vet" class="px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1 text-slate-300 hover:text-white relative">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5"></i>
+                    <span>สัตวแพทย์ (Vet)</span>
+                    <span id="vet-badge-count" class="ml-0.5 bg-rose-500 text-white text-[10px] font-bold px-1.5 rounded-full">1</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Hospital Header Banner -->
+        <header class="bg-gradient-to-br from-medical-700 via-medical-600 to-emerald-600 text-white px-4 pt-4 pb-5 rounded-b-3xl shadow-md relative overflow-hidden">
+            <div class="absolute -right-6 -top-6 w-28 h-28 bg-white/10 rounded-full blur-xl"></div>
+            <div class="flex items-start justify-between relative z-10">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-medical-700 flex items-center justify-center shadow-inner shrink-0 font-bold text-xl">
+                        <i data-lucide="cross" class="w-7 h-7 text-medical-600 stroke-[2.5]"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-base leading-tight tracking-tight">โรงพยาบาลสัตว์พันธพัฒน์</h1>
+                        <p class="text-medical-100 text-xs font-light">Phundhaphat Pet Hospital • Tele-Care</p>
+                        <div class="flex items-center gap-2 mt-1.5">
+                            <span id="clinic-status-badge" class="inline-flex items-center gap-1 bg-emerald-950/40 border border-emerald-300/30 text-emerald-100 text-[11px] px-2 py-0.5 rounded-full">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                เปิดทำการ 09:00 - 20:00 น.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Hospital Actions -->
+            <div class="mt-3.5 pt-3 border-t border-white/15 flex items-center justify-between gap-2 text-xs relative z-10">
+                <div class="truncate text-medical-50 flex items-center gap-1">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0 text-medical-200"></i>
+                    <span class="truncate">603 ซ.สุขุมวิท 101/1 บางจาก พระโขนง</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <a href="tel:027283699" class="bg-white text-medical-700 hover:bg-medical-50 font-semibold px-2.5 py-1.5 rounded-xl flex items-center gap-1 shadow-sm transition active:scale-95">
+                        <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+                        <span>02-728-3699</span>
+                    </a>
+                    <a href="https://maps.google.com/?q=Phundhaphat+Pet+Hospital+603+Sukhumvit+101/1+Bangkok" target="_blank" rel="noopener noreferrer" class="bg-medical-800/60 hover:bg-medical-800 text-white p-1.5 rounded-xl border border-white/20 transition" title="เปิดแผนที่ Google Maps">
+                        <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Custom Toast Notification -->
+        <div id="toast-box" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+            <div id="toast-content" class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm border border-slate-700">
+                <i id="toast-icon" data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                <span id="toast-message" class="font-medium">บันทึกข้อมูลสำเร็จ</span>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- VIEW 1: PET OWNER PORTAL                                              -->
+        <!-- ===================================================================== -->
+        <main id="view-owner" class="flex-1 pb-24 px-4 pt-4 space-y-5 overflow-y-auto">
+            
+            <!-- Sub-tab Navigation for Pet Owner -->
+            <div class="grid grid-cols-3 gap-1.5 bg-slate-200/80 p-1 rounded-2xl text-xs font-medium">
+                <button onclick="switchOwnerTab('triage')" id="owner-tab-triage" class="py-2 px-2 rounded-xl bg-white text-medical-700 shadow-sm font-semibold transition flex items-center justify-center gap-1">
+                    <i data-lucide="clipboard-plus" class="w-3.5 h-3.5"></i>
+                    <span>คัดกรอง/นัดตรวจ</span>
+                </button>
+                <button onclick="switchOwnerTab('consult')" id="owner-tab-consult" class="py-2 px-2 rounded-xl text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1 relative">
+                    <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                    <span>ห้องตรวจ & ผล</span>
+                    <span id="owner-summary-dot" class="hidden w-2 h-2 rounded-full bg-rose-500"></span>
+                </button>
+                <button onclick="switchOwnerTab('pet')" id="owner-tab-pet" class="py-2 px-2 rounded-xl text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1">
+                    <i data-lucide="paw-print" class="w-3.5 h-3.5"></i>
+                    <span>ข้อมูลสัตว์เลี้ยง</span>
+                </button>
+            </div>
+
+            <!-- OWNER TAB A: CLINICAL TRIAGE & BOOKING -->
+            <section id="owner-section-triage" class="space-y-4">
+                
+                <!-- Active Pet Mini Card -->
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div id="active-pet-avatar" class="w-11 h-11 rounded-2xl bg-medical-50 border border-medical-200 flex items-center justify-center text-2xl">
+                            🐶
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span id="display-pet-name" class="font-bold text-slate-800 text-sm">น้องถุงทอง</span>
+                                <span id="display-pet-species" class="text-[11px] bg-medical-100 text-medical-800 px-2 py-0.5 rounded-full font-medium">สุนัข</span>
+                            </div>
+                            <p id="display-pet-meta" class="text-xs text-slate-500 mt-0.5">โกลเด้น รีทรีฟเวอร์ • อายุ 3 ปี • 26.5 กก.</p>
+                        </div>
+                    </div>
+                    <button onclick="switchOwnerTab('pet')" class="text-xs text-medical-600 font-semibold bg-medical-50 hover:bg-medical-100 px-2.5 py-1.5 rounded-xl transition">
+                        แก้ไข
+                    </button>
+                </div>
+
+                <!-- Step 1: Red Flag Emergency Checklist -->
+                <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center gap-2 text-rose-700">
+                        <i data-lucide="siren" class="w-5 h-5 shrink-0 animate-bounce"></i>
+                        <div>
+                            <h2 class="font-bold text-sm">1. เช็กอาการฉุกเฉินวิกฤต (Red Flags)</h2>
+                            <p class="text-[11px] text-rose-600">หากมีอาการข้อใดข้อหนึ่ง กรุณาติ๊กเลือกทันที</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-2 text-xs" id="red-flag-list">
+                        <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-rose-100 cursor-pointer hover:border-rose-300 transition">
+                            <input type="checkbox" class="red-flag-cb w-4 h-4 accent-rose-600 rounded" value="เหงือกซีดขาว ม่วงคล้ำ หรือเหลือง">
+                            <span class="font-medium text-slate-700">เหงือกซีดขาว / ม่วงคล้ำ / ตัวเหลือง</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-rose-100 cursor-pointer hover:border-rose-300 transition">
+                            <input type="checkbox" class="red-flag-cb w-4 h-4 accent-rose-600 rounded" value="หายใจอ้าปาก หอบหนัก ท้องกระเพื่อมแรง">
+                            <span class="font-medium text-slate-700">หายใจอ้าปาก หอบหนัก หรือท้องกระเพื่อมแรง</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-rose-100 cursor-pointer hover:border-rose-300 transition">
+                            <input type="checkbox" class="red-flag-cb w-4 h-4 accent-rose-600 rounded" value="ชักเกร็ง หมดสติ หรือเดินเซรุนแรง">
+                            <span class="font-medium text-slate-700">ชักเกร็ง หมดสติ หรือล้มพับ</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-rose-100 cursor-pointer hover:border-rose-300 transition">
+                            <input type="checkbox" class="red-flag-cb w-4 h-4 accent-rose-600 rounded" value="กินสารพิษ ยาคน ช็อกโกแลต หรือสิ่งแปลกปลอม">
+                            <span class="font-medium text-slate-700">กินสารพิษ ยาคน หรือสิ่งแปลกปลอม</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-rose-100 cursor-pointer hover:border-rose-300 transition">
+                            <input type="checkbox" class="red-flag-cb w-4 h-4 accent-rose-600 rounded" value="เบ่งฉี่ไม่ออกเกิน 24 ชม. หรืออาเจียนเป็นเลือด">
+                            <span class="font-medium text-slate-700">เบ่งฉี่ไม่ออกเกิน 24 ชม. / อาเจียนเป็นเลือด</span>
+                        </label>
+                    </div>
+
+                    <!-- Dynamic Emergency Alert Banner -->
+                    <div id="emergency-alert-banner" class="hidden bg-rose-600 text-white p-3.5 rounded-xl shadow-lg space-y-2.5">
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="alert-octagon" class="w-6 h-6 shrink-0 mt-0.5"></i>
+                            <div>
+                                <h3 class="font-bold text-sm">คำเตือนฉุกเฉิน! ไม่แนะนำให้รอตรวจออนไลน์</h3>
+                                <p class="text-xs text-rose-100 mt-1 leading-relaxed">
+                                    อาการดังกล่าวอาจเป็นอันตรายถึงชีวิต กรุณารีบพาสัตว์เลี้ยงมาพบสัตวแพทย์ที่ <strong>รพส.พันธพัฒน์ (สุขุมวิท 101/1)</strong> โดยด่วนที่สุด
+                                </p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <a href="tel:027283699" class="bg-white text-rose-700 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow">
+                                <i data-lucide="phone-call" class="w-4 h-4"></i>
+                                <span>โทรฉุกเฉินทันที</span>
+                            </a>
+                            <a href="https://maps.google.com/?q=Phundhaphat+Pet+Hospital+603+Sukhumvit+101/1+Bangkok" target="_blank" class="bg-rose-800 text-white font-semibold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 border border-rose-400/40">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                <span>นำทางไป รพส.</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Symptom Category & Details -->
+                <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm space-y-3.5">
+                    <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-medical-600 text-white text-xs flex items-center justify-center">2</span>
+                        <span>เลือกกลุ่มอาการหลัก</span>
+                    </h2>
+
+                    <div class="grid grid-cols-2 gap-2 text-xs" id="symptom-categories">
+                        <button type="button" onclick="selectCategory(this, 'ทางเดินอาหาร (อาเจียน/ท้องเสีย)')" class="cat-btn active p-2.5 rounded-xl border-2 border-medical-600 bg-medical-50 text-medical-800 font-semibold flex items-center gap-2 text-left transition">
+                            <span class="text-base">🤢</span>
+                            <span>ทางเดินอาหาร / อาเจียน</span>
+                        </button>
+                        <button type="button" onclick="selectCategory(this, 'ผิวหนัง (คัน/ผื่น/แผล/ขนร่วง)')" class="cat-btn p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-medium flex items-center gap-2 text-left transition">
+                            <span class="text-base">🩹</span>
+                            <span>ผิวหนัง / คัน / แผล</span>
+                        </button>
+                        <button type="button" onclick="selectCategory(this, 'ทางเดินหายใจ (ไอ/จาม/มีน้ำมูก)')" class="cat-btn p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-medium flex items-center gap-2 text-left transition">
+                            <span class="text-base">🤧</span>
+                            <span>ทางเดินหายใจ / ไอจาม</span>
+                        </button>
+                        <button type="button" onclick="selectCategory(this, 'ตาและหู (ตาแดง/ขี้ตา/เกาหู)')" class="cat-btn p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-medium flex items-center gap-2 text-left transition">
+                            <span class="text-base">👁️</span>
+                            <span>ตาและหู / เกาหู</span>
+                        </button>
+                        <button type="button" onclick="selectCategory(this, 'ระบบขับถ่าย (ฉี่บ่อย/ฉี่กะปริบกะปรอย)')" class="cat-btn p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-medium flex items-center gap-2 text-left transition">
+                            <span class="text-base">💧</span>
+                            <span>ระบบขับถ่าย / ปัสสาวะ</span>
+                        </button>
+                        <button type="button" onclick="selectCategory(this, 'กระดูกและข้อ (เดินกะเผลก/เจ็บขา)')" class="cat-btn p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-medium flex items-center gap-2 text-left transition">
+                            <span class="text-base">🦴</span>
+                            <span>เดินกะเผลก / ปวดข้อ</span>
+                        </button>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">รายละเอียดอาการและระยะเวลาที่เป็น *</label>
+                        <textarea id="triage-notes" rows="3" placeholder="เช่น เริ่มซึมและอาเจียนเป็นฟองสีขาว 2 ครั้งตั้งแต่เมื่อเช้า ยังไม่ยอมกินอาหารเม็ด..." class="w-full text-sm rounded-xl border border-slate-300 p-3 focus:ring-2 focus:ring-medical-500 focus:border-medical-500 outline-none"></textarea>
+                    </div>
+                </div>
+
+                <!-- Step 3: Home Clinical Observations & RRR Timer -->
+                <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm space-y-3.5">
+                    <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-medical-600 text-white text-xs flex items-center justify-center">3</span>
+                        <span>ค่าสังเกตอาการเบื้องต้นที่บ้าน</span>
+                    </h2>
+
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div>
+                            <label class="block font-semibold text-slate-600 mb-1">ความอยากอาหาร</label>
+                            <select id="obs-appetite" class="w-full rounded-xl border border-slate-300 p-2.5 bg-white font-medium text-slate-700 outline-none focus:border-medical-500">
+                                <option value="กินได้ปกติ">กินได้ปกติ</option>
+                                <option value="กินได้น้อยลง (50%)">กินได้น้อยลง (50%)</option>
+                                <option value="ไม่ยอมกินอาหารเลย">ไม่ยอมกินอาหารเลย</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-600 mb-1">การกินน้ำ</label>
+                            <select id="obs-water" class="w-full rounded-xl border border-slate-300 p-2.5 bg-white font-medium text-slate-700 outline-none focus:border-medical-500">
+                                <option value="กินน้ำปกติ">กินน้ำปกติ</option>
+                                <option value="กินน้ำเยอะผิดปกติ">กินน้ำเยอะผิดปกติ</option>
+                                <option value="ไม่กินน้ำ / กินแล้วอ้วก">ไม่กินน้ำ / กินแล้วอ้วก</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">ลักษณะอุจจาระ / ปัสสาวะ</label>
+                        <select id="obs-stool" class="w-full text-xs rounded-xl border border-slate-300 p-2.5 bg-white font-medium text-slate-700 outline-none focus:border-medical-500">
+                            <option value="ขับถ่ายปกติ เป็นก้อนดี">ขับถ่ายปกติ เป็นก้อนดี</option>
+                            <option value="ถ่ายเหลว / ท้องเสีย (ไม่มีเลือด)">ถ่ายเหลว / ท้องเสีย (ไม่มีเลือด)</option>
+                            <option value="ถ่ายเหลวปนมูกเลือด">ถ่ายเหลวปนมูกเลือด</option>
+                            <option value="ท้องผูก / ไม่ถ่ายเกิน 2 วัน">ท้องผูก / ไม่ถ่ายเกิน 2 วัน</option>
+                            <option value="ปัสสาวะบ่อย / สีเข้มผิดปกติ">ปัสสาวะบ่อย / สีเข้มผิดปกติ</option>
+                        </select>
+                    </div>
+
+                    <!-- Interactive 30-Second Resting Respiratory Rate (RRR) Counter -->
+                    <div class="bg-medical-50/80 border border-medical-200 rounded-xl p-3 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-bold text-medical-900 flex items-center gap-1">
+                                    <i data-lucide="wind" class="w-3.5 h-3.5 text-medical-600"></i>
+                                    อัตราการหายใจขณะหลับ (RRR)
+                                </span>
+                                <p class="text-[11px] text-medical-700">ค่าปกติสุนัข/แมวขณะหลับ: &lt; 30 ครั้ง/นาที</p>
+                            </div>
+                            <div class="text-right">
+                                <span id="rrr-bpm-display" class="text-lg font-bold text-medical-700">--</span>
+                                <span class="text-[10px] text-medical-600 block">ครั้ง/นาที</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="btn-rrr-timer" onclick="toggleRRRTimer()" class="flex-1 bg-medical-600 hover:bg-medical-700 text-white text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition shadow-sm">
+                                <i data-lucide="timer" class="w-4 h-4"></i>
+                                <span id="rrr-timer-label">จับเวลา 30 วิ (นับอกขยับขึ้น-ลง)</span>
+                            </button>
+                            <button type="button" id="btn-rrr-tap" onclick="incrementRRRTap()" disabled class="bg-white border border-medical-300 text-medical-800 disabled:opacity-40 font-bold text-xs py-2 px-3 rounded-xl shadow-sm active:scale-95 transition">
+                                +1 ครั้ง (<span id="rrr-raw-count">0</span>)
+                            </button>
+                        </div>
+                        <input type="hidden" id="obs-rrr" value="">
+                    </div>
+                </div>
+
+                <!-- Step 4: Upload Photo & Schedule -->
+                <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm space-y-3.5">
+                    <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-medical-600 text-white text-xs flex items-center justify-center">4</span>
+                        <span>แนบรูปภาพอาการ & เลือกเวลานัดปรึกษา</span>
+                    </h2>
+
+                    <!-- Image Upload Box -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">รูปถ่ายรอยโรค / ลักษณะอึ / ใบหน้าสัตว์เลี้ยง (ถ้ามี)</label>
+                        <label for="symptom-photo-input" class="border-2 border-dashed border-slate-300 hover:border-medical-500 rounded-xl p-3 flex flex-col items-center justify-center cursor-pointer bg-slate-50/70 transition">
+                            <div id="photo-placeholder" class="text-center py-2">
+                                <i data-lucide="camera" class="w-6 h-6 text-medical-600 mx-auto mb-1"></i>
+                                <span class="text-xs font-medium text-slate-700 block">แตะเพื่อถ่ายรูปหรือเลือกรูปจากอัลบั้ม</span>
+                                <span class="text-[10px] text-slate-400">รองรับ JPG, PNG</span>
+                            </div>
+                            <img id="photo-preview" src="" alt="ตัวอย่างรูปอาการ" class="hidden max-h-40 rounded-lg object-contain shadow-sm">
+                        </label>
+                        <input type="file" id="symptom-photo-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                    </div>
+
+                    <!-- Appointment Date & Slot -->
+                    <div class="grid grid-cols-2 gap-2.5 text-xs">
+                        <div>
+                            <label class="block font-semibold text-slate-600 mb-1">วันที่ต้องการปรึกษา</label>
+                            <input type="date" id="booking-date" class="w-full rounded-xl border border-slate-300 p-2.5 bg-white font-medium text-slate-700 outline-none focus:border-medical-500">
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-600 mb-1">ช่วงเวลา (09:00-20:00)</label>
+                            <select id="booking-slot" class="w-full rounded-xl border border-slate-300 p-2.5 bg-white font-medium text-slate-700 outline-none focus:border-medical-500">
+                                <option value="คิวด่วนถัดไป (ภายใน 15 นาที)">คิวด่วนถัดไป (~15 นาที)</option>
+                                <option value="10:00 - 11:00 น.">10:00 - 11:00 น.</option>
+                                <option value="13:00 - 14:00 น.">13:00 - 14:00 น.</option>
+                                <option value="15:30 - 16:30 น.">15:30 - 16:30 น.</option>
+                                <option value="18:00 - 19:30 น.">18:00 - 19:30 น.</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="button" onclick="submitTriageCase()" class="w-full bg-gradient-to-r from-medical-600 to-emerald-600 hover:from-medical-700 hover:to-emerald-700 text-white font-bold text-sm py-3.5 px-4 rounded-2xl shadow-lg shadow-medical-600/25 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>ส่งข้อมูลคัดกรองให้สัตวแพทย์ทันที</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- OWNER TAB B: TELE-CONSULTATION ROOM & VET SUMMARY -->
+            <section id="owner-section-consult" class="hidden space-y-4">
+                
+                <!-- Simulated Live Video Call Room -->
+                <div class="bg-slate-900 rounded-3xl overflow-hidden shadow-lg border border-slate-800 text-white">
+                    <div class="px-4 py-2.5 bg-slate-800/90 flex items-center justify-between text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            <span class="font-semibold">ห้องตรวจออนไลน์ รพส.พันธพัฒน์</span>
+                        </div>
+                        <span id="call-timer" class="font-mono text-emerald-400 bg-slate-950 px-2 py-0.5 rounded-md">00:00</span>
+                    </div>
+
+                    <!-- Video Stage -->
+                    <div class="relative h-56 bg-gradient-to-b from-slate-800 to-slate-950 flex flex-col items-center justify-center p-4 text-center">
+                        <!-- Vet Avatar -->
+                        <div id="vet-video-avatar" class="w-20 h-20 rounded-full bg-medical-600/20 border-2 border-medical-400 flex items-center justify-center mb-2 relative">
+                            <i data-lucide="user-round-check" class="w-10 h-10 text-medical-300"></i>
+                            <span class="absolute bottom-0 right-0 w-4 h-4 bg-emerald-500 border-2 border-slate-900 rounded-full"></span>
+                        </div>
+                        <h3 class="font-bold text-sm">น.สพ. พันธพัฒน์ (ทีมสัตวแพทย์เวร)</h3>
+                        <p id="video-status-text" class="text-xs text-slate-400 mt-0.5">พร้อมให้คำปรึกษาผ่านวิดีโอคอล</p>
+
+                        <!-- PiP Owner Cam -->
+                        <div id="owner-pip-cam" class="absolute bottom-3 right-3 w-20 h-24 rounded-xl bg-slate-800 border border-slate-600 flex flex-col items-center justify-center overflow-hidden shadow-md">
+                            <span class="text-2xl">🐶</span>
+                            <span class="text-[9px] text-slate-300 mt-1">กล้องของคุณ</span>
+                        </div>
+                    </div>
+
+                    <!-- Call Controls -->
+                    <div class="p-3 bg-slate-900 border-t border-slate-800 flex items-center justify-center gap-4">
+                        <button onclick="toggleMic()" id="btn-mic" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-white transition" title="เปิด/ปิดไมค์">
+                            <i data-lucide="mic" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="toggleCam()" id="btn-cam" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-white transition" title="เปิด/ปิดกล้อง">
+                            <i data-lucide="video" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="toggleCallSession()" id="btn-call-toggle" class="px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-lg transition">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                            <span id="btn-call-label">เริ่มวิดีโอคอลกับหมอ</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Live Chat inside Room -->
+                    <div class="bg-slate-950/60 p-3 border-t border-slate-800/80 space-y-2">
+                        <div id="consult-chat-box" class="max-h-28 overflow-y-auto space-y-1.5 text-xs pr-1">
+                            <div class="bg-slate-800/90 text-slate-200 p-2 rounded-xl rounded-tl-none max-w-[85%]">
+                                <span class="text-[10px] text-medical-400 font-semibold block">สัตวแพทย์ รพส.พันธพัฒน์</span>
+                                สวัสดีครับ คุณหมอได้รับข้อมูลอาการเบื้องต้นแล้ว สามารถเปิดกล้องให้หมอดูสีเหงือกหรือลักษณะอาการน้องได้เลยครับ
+                            </div>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <input type="text" id="chat-input" placeholder="พิมพ์ข้อความถึงคุณหมอ..." class="flex-1 bg-slate-800 text-white text-xs rounded-xl px-3 py-2 border border-slate-700 outline-none focus:border-medical-500">
+                            <button onclick="sendChatMessage()" class="bg-medical-600 hover:bg-medical-500 text-white px-3 py-2 rounded-xl text-xs font-semibold">ส่ง</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Status & Vet Summary Cards List -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-sm text-slate-800">ประวัติการปรึกษา & ใบสรุปผลตรวจ</h3>
+                        <span class="text-[11px] text-slate-500">อัปเดตเรียลไทม์</span>
+                    </div>
+                    <div id="owner-cases-list" class="space-y-3">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- OWNER TAB C: PET PROFILE MANAGEMENT -->
+            <section id="owner-section-pet" class="hidden space-y-4">
+                <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm space-y-3.5">
+                    <div class="flex items-center gap-2 border-b border-slate-100 pb-3">
+                        <div class="w-9 h-9 rounded-xl bg-medical-100 text-medical-700 flex items-center justify-center">
+                            <i data-lucide="paw-print" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-sm text-slate-800">เวชระเบียนสัตว์เลี้ยง (Pet Profile)</h2>
+                            <p class="text-[11px] text-slate-500">ข้อมูลนี้จะถูกแนบไปให้สัตวแพทย์ทุกครั้งที่ปรึกษา</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 text-xs">
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">ชื่อสัตว์เลี้ยง *</label>
+                            <input type="text" id="pet-name-input" value="น้องถุงทอง" class="w-full rounded-xl border border-slate-300 p-2.5 text-sm font-medium outline-none focus:border-medical-500">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">ชนิดสัตว์</label>
+                                <select id="pet-species-input" class="w-full rounded-xl border border-slate-300 p-2.5 bg-white font-medium outline-none focus:border-medical-500">
+                                    <option value="สุนัข">สุนัข (Dog)</option>
+                                    <option value="แมว">แมว (Cat)</option>
+                                    <option value="สัตว์เลี้ยงพิเศษ (Exotic)">สัตว์พิเศษ (Exotic)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">สายพันธุ์</label>
+                                <input type="text" id="pet-breed-input" value="โกลเด้น รีทรีฟเวอร์" class="w-full rounded-xl border border-slate-300 p-2.5 font-medium outline-none focus:border-medical-500">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">อายุ</label>
+                                <input type="text" id="pet-age-input" value="3 ปี" class="w-full rounded-xl border border-slate-300 p-2.5 font-medium outline-none focus:border-medical-500">
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">น้ำหนัก (กก.)</label>
+                                <input type="number" step="0.1" id="pet-weight-input" value="26.5" class="w-full rounded-xl border border-slate-300 p-2.5 font-medium outline-none focus:border-medical-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">โรคประจำตัว / ประวัติแพ้ยา / วัคซีนล่าสุด</label>
+                            <textarea id="pet-history-input" rows="2" class="w-full rounded-xl border border-slate-300 p-2.5 outline-none focus:border-medical-500">ทำวัคซีนรวมประจำปีครบแล้ว ไม่มีประวัติแพ้ยา</textarea>
+                        </div>
+
+                        <button type="button" onclick="savePetProfile()" class="w-full bg-medical-600 hover:bg-medical-700 text-white font-bold py-3 rounded-xl shadow transition">
+                            บันทึกข้อมูลสัตว์เลี้ยง
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ===================================================================== -->
+        <!-- VIEW 2: VETERINARIAN CLINICAL PORTAL (SOAP & TRIAGE QUEUE)            -->
+        <!-- ===================================================================== -->
+        <main id="view-vet" class="hidden flex-1 pb-24 px-4 pt-4 space-y-4 overflow-y-auto">
+            
+            <!-- Vet Dashboard Stats -->
+            <div class="bg-slate-900 text-white p-4 rounded-2xl shadow-md flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] text-medical-300 font-semibold uppercase tracking-wider">Vet Clinical Workstation</span>
+                    <h2 class="font-bold text-base mt-0.5">คิวตรวจผู้ป่วยออนไลน์วันนี้</h2>
+                    <p class="text-xs text-slate-400">รพส.พันธพัฒน์ (สุขุมวิท 101/1)</p>
+                </div>
+                <div class="flex gap-2 text-center">
+                    <div class="bg-slate-800 px-3 py-2 rounded-xl border border-slate-700">
+                        <span id="stat-pending" class="text-lg font-bold text-amber-400 block leading-none">1</span>
+                        <span class="text-[10px] text-slate-400">รอตรวจ</span>
+                    </div>
+                    <div class="bg-slate-800 px-3 py-2 rounded-xl border border-slate-700">
+                        <span id="stat-completed" class="text-lg font-bold text-emerald-400 block leading-none">0</span>
+                        <span class="text-[10px] text-slate-400">เสร็จสิ้น</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Triage Queue List -->
+            <div id="vet-queue-container" class="space-y-3">
+                <!-- Rendered via JS -->
+            </div>
+
+            <!-- SOAP Clinical Note Editor Modal / Drawer -->
+            <div id="soap-editor-card" class="hidden bg-white border-2 border-medical-600 rounded-2xl p-4 shadow-xl space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div>
+                        <span class="text-[10px] font-bold bg-medical-100 text-medical-800 px-2 py-0.5 rounded-full">SOAP CLINICAL RECORD</span>
+                        <h3 id="soap-patient-title" class="font-bold text-base text-slate-800 mt-1">บันทึกการตรวจ: น้องถุงทอง</h3>
+                    </div>
+                    <button onclick="closeSoapEditor()" class="p-1.5 rounded-lg bg-slate-100 text-slate-500 hover:text-slate-800">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Owner Submitted Summary Box for Vet Reference -->
+                <div id="soap-owner-ref" class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-1.5 text-slate-700">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <!-- SOAP Form Inputs -->
+                <div class="space-y-3 text-xs">
+                    <!-- S: Subjective -->
+                    <div>
+                        <label class="font-bold text-medical-800 flex items-center gap-1.5 mb-1">
+                            <span class="w-5 h-5 rounded bg-medical-600 text-white flex items-center justify-center font-bold">S</span>
+                            <span>Subjective (ประวัติและอาการสำคัญเพิ่มเติม)</span>
+                        </label>
+                        <textarea id="soap-s" rows="2" class="w-full rounded-xl border border-slate-300 p-2.5 outline-none focus:border-medical-500"></textarea>
+                    </div>
+
+                    <!-- O: Objective (Visual Tele-Exam) -->
+                    <div class="space-y-2">
+                        <label class="font-bold text-medical-800 flex items-center gap-1.5">
+                            <span class="w-5 h-5 rounded bg-medical-600 text-white flex items-center justify-center font-bold">O</span>
+                            <span>Objective (การตรวจประเมินผ่านวิดีโอ)</span>
+                        </label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <span class="text-[11px] text-slate-500 block mb-0.5">BCS (1-9)</span>
+                                <select id="soap-bcs" class="w-full rounded-xl border border-slate-300 p-2 bg-white font-medium">
+                                    <option value="4/9 (สมส่วนค่อนข้างผอม)">4/9 (ค่อนข้างผอม)</option>
+                                    <option value="5/9 (สมส่วนมาตรฐาน)" selected>5/9 (สมส่วนมาตรฐาน)</option>
+                                    <option value="6/9 (เริ่มท้วม)">6/9 (เริ่มท้วม)</option>
+                                    <option value="7/9 (อ้วน)">7/9 (อ้วน)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <span class="text-[11px] text-slate-500 block mb-0.5">สีเยื่อเมือก (MM)</span>
+                                <select id="soap-mm" class="w-full rounded-xl border border-slate-300 p-2 bg-white font-medium">
+                                    <option value="ชมพูสดใส (Pink - ปกติ)" selected>ชมพูสดใส (ปกติ)</option>
+                                    <option value="ชมพูซีด (Pale Pink)">ชมพูซีด (Pale Pink)</option>
+                                    <option value="แดงเข้ม (Injected)">แดงเข้ม (Injected)</option>
+                                    <option value="ซีดขาว/ม่วง (ส่งฉุกเฉิน)">ซีดขาว/ม่วง (วิกฤต)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <input type="text" id="soap-o-notes" placeholder="สิ่งที่พบจากการดูผ่านกล้อง เช่น ร่าเริงดี ตอบสนองไว ไม่มีอาการปวดเกร็งช่องท้อง..." class="w-full rounded-xl border border-slate-300 p-2.5 outline-none focus:border-medical-500">
+                    </div>
+
+                    <!-- A: Assessment -->
+                    <div>
+                        <label class="font-bold text-medical-800 flex items-center gap-1.5 mb-1">
+                            <span class="w-5 h-5 rounded bg-medical-600 text-white flex items-center justify-center font-bold">A</span>
+                            <span>Assessment (การวินิจฉัยแยกโรคเบื้องต้น)</span>
+                        </label>
+                        <input type="text" id="soap-a" placeholder="เช่น Acute Gastritis / Dietary Indiscretion (กระเพาะอาหารอักเสบเฉียบพลัน)" class="w-full rounded-xl border border-slate-300 p-2.5 outline-none focus:border-medical-500">
+                    </div>
+
+                    <!-- P: Plan & Follow-up -->
+                    <div class="space-y-2">
+                        <label class="font-bold text-medical-800 flex items-center gap-1.5">
+                            <span class="w-5 h-5 rounded bg-medical-600 text-white flex items-center justify-center font-bold">P</span>
+                            <span>Plan & Home Care (แผนการรักษาและคำแนะนำ)</span>
+                        </label>
+                        <textarea id="soap-p" rows="3" placeholder="1. งดอาหาร 6-8 ชม. จิบน้ำเกลือแร่ทีละน้อย&#10;2. ป้อนยาเคลือบกระเพาะ/โปรไบโอติก..." class="w-full rounded-xl border border-slate-300 p-2.5 outline-none focus:border-medical-500"></textarea>
+                        
+                        <div>
+                            <span class="text-[11px] font-semibold text-slate-600 block mb-1">คำแนะนำการนัดหมายต่อเนื่อง</span>
+                            <select id="soap-followup" class="w-full rounded-xl border border-slate-300 p-2.5 bg-medical-50 text-medical-900 font-semibold">
+                                <option value="นัดติดตามอาการออนไลน์ (Tele-Follow up) ใน 48 ชม.">นัดติดตามอาการออนไลน์ใน 48 ชม.</option>
+                                <option value="แนะนำเข้ามาตรวจเลือด / X-Ray / Ultrasound ที่ รพส.พันธพัฒน์">แนะนำเข้ามาตรวจเลือด / X-Ray ที่ รพส.พันธพัฒน์</option>
+                                <option value="อาการไม่รุนแรง ดูแลต่อที่บ้านและสังเกตอาการ">อาการไม่รุนแรง ดูแลต่อที่บ้านได้</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="saveAndSendSoap()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 rounded-xl shadow-lg flex items-center justify-center gap-2 transition">
+                        <i data-lucide="check-circle" class="w-4 h-4"></i>
+                        <span>บันทึก SOAP และส่งใบสรุปผลให้เจ้าของ</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Sticky Bar -->
+        <footer class="bg-white border-t border-slate-200 px-4 py-2.5 text-center text-[11px] text-slate-400">
+            © 2026 โรงพยาบาลสัตว์พันธพัฒน์ (Phundhaphat Pet Hospital) • สุขุมวิท 101/1
+        </footer>
+    </div>
+
+    <script>
+        // =========================================================================
+        // STATE MANAGEMENT & INITIAL MOCK DATA
+        // =========================================================================
+        const STORAGE_KEY_PET = 'phundhaphat_pet_profile_v1';
+        const STORAGE_KEY_CASES = 'phundhaphat_televet_cases_v1';
+
+        let currentRole = 'owner';
+        let selectedCategory = 'ทางเดินอาหาร (อาเจียน/ท้องเสีย)';
+        let uploadedPhotoDataUrl = '';
+        let activeSoapCaseId = null;
+
+        // RRR 30-sec Timer State
+        let rrrInterval = null;
+        let rrrSecondsLeft = 30;
+        let rrrTapCount = 0;
+
+        // Video Call Timer State
+        let callActive = false;
+        let callInterval = null;
+        let callSeconds = 0;
+        let micMuted = false;
+        let camOff = false;
+
+        // Default Pet Profile
+        let petProfile = JSON.parse(localStorage.getItem(STORAGE_KEY_PET)) || {
+            name: 'น้องถุงทอง',
+            species: 'สุนัข',
+            breed: 'โกลเด้น รีทรีฟเวอร์',
+            age: '3 ปี',
+            weight: '26.5',
+            history: 'ทำวัคซีนรวมประจำปีครบแล้ว ไม่มีประวัติแพ้ยา'
+        };
+
+        // Default Initial Sample Case so both Owner and Vet portals work immediately
+        let casesList = JSON.parse(localStorage.getItem(STORAGE_KEY_CASES)) || [
+            {
+                id: 'CASE-101',
+                createdAt: 'วันนี้ 10:15 น.',
+                pet: { ...petProfile },
+                urgency: 'urgent', // emergency | urgent | routine
+                redFlags: [],
+                category: 'ทางเดินอาหาร (อาเจียน/ท้องเสีย)',
+                notes: 'อาเจียนเป็นฟองสีเหลือง 2 ครั้งเมื่อเช้า ซึมลงเล็กน้อย ไม่ยอมกินอาหารเม็ดมื้อเช้า',
+                appetite: 'ไม่ยอมกินอาหารเลย',
+                water: 'กินน้ำปกติ',
+                stool: 'ถ่ายเหลว / ท้องเสีย (ไม่มีเลือด)',
+                rrr: '24',
+                photo: '',
+                slot: 'คิวด่วนถัดไป (ภายใน 15 นาที)',
+                status: 'pending', // pending | completed
+                soap: null
+            }
+        ];
+
+        // =========================================================================
+        // INITIALIZATION
+        // =========================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            
+            // Set default booking date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('booking-date').value = today;
+
+            // Load Pet Profile into UI
+            syncPetProfileUI();
+
+            // Setup Red Flag listeners
+            document.querySelectorAll('.red-flag-cb').forEach(cb => {
+                cb.addEventListener('change', checkRedFlags);
+            });
+
+            renderOwnerCases();
+            renderVetQueue();
+            updateBadges();
+        });
+
+        function showToast(msg, isError = false) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-message');
+            const icon = document.getElementById('toast-icon');
+            
+            text.textContent = msg;
+            icon.setAttribute('data-lucide', isError ? 'alert-circle' : 'check-circle-2');
+            icon.className = isError ? 'w-5 h-5 text-rose-400 shrink-0' : 'w-5 h-5 text-emerald-400 shrink-0';
+            lucide.createIcons();
+
+            box.classList.remove('opacity-0', '-translate-y-2');
+            box.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', '-translate-y-2');
+            }, 3000);
+        }
+
+        // =========================================================================
+        // NAVIGATION & ROLE SWITCHING
+        // =========================================================================
+        function switchRole(role) {
+            currentRole = role;
+            const ownerView = document.getElementById('view-owner');
+            const vetView = document.getElementById('view-vet');
+            const btnOwner = document.getElementById('btn-role-owner');
+            const btnVet = document.getElementById('btn-role-vet');
+
+            if (role === 'owner') {
+                ownerView.classList.remove('hidden');
+                vetView.classList.add('hidden');
+                btnOwner.className = 'px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1 bg-medical-600 text-white shadow-sm';
+                btnVet.className = 'px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1 text-slate-300 hover:text-white relative';
+                renderOwnerCases();
+            } else {
+                ownerView.classList.add('hidden');
+                vetView.classList.remove('hidden');
+                btnVet.className = 'px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1 bg-medical-600 text-white shadow-sm relative';
+                btnOwner.className = 'px-2.5 py-1 rounded-md font-medium transition-all flex items-center gap-1 text-slate-300 hover:text-white';
+                renderVetQueue();
+            }
+            lucide.createIcons();
+        }
+
+        function switchOwnerTab(tab) {
+            const tabs = ['triage', 'consult', 'pet'];
+            tabs.forEach(t => {
+                const section = document.getElementById(`owner-section-${t}`);
+                const btn = document.getElementById(`owner-tab-${t}`);
+                if (t === tab) {
+                    section.classList.remove('hidden');
+                    btn.className = 'py-2 px-2 rounded-xl bg-white text-medical-700 shadow-sm font-semibold transition flex items-center justify-center gap-1 relative';
+                } else {
+                    section.classList.add('hidden');
+                    btn.className = 'py-2 px-2 rounded-xl text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1 relative';
+                }
+            });
+            if (tab === 'consult') {
+                document.getElementById('owner-summary-dot').classList.add('hidden');
+                renderOwnerCases();
+            }
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // PET PROFILE LOGIC
+        // =========================================================================
+        function syncPetProfileUI() {
+            document.getElementById('pet-name-input').value = petProfile.name;
+            document.getElementById('pet-species-input').value = petProfile.species;
+            document.getElementById('pet-breed-input').value = petProfile.breed;
+            document.getElementById('pet-age-input').value = petProfile.age;
+            document.getElementById('pet-weight-input').value = petProfile.weight;
+            document.getElementById('pet-history-input').value = petProfile.history;
+
+            document.getElementById('display-pet-name').textContent = petProfile.name;
+            document.getElementById('display-pet-species').textContent = petProfile.species;
+            document.getElementById('display-pet-meta').textContent = `${petProfile.breed} • อายุ ${petProfile.age} • ${petProfile.weight} กก.`;
+
+            const avatar = document.getElementById('active-pet-avatar');
+            if (petProfile.species === 'แมว') avatar.textContent = '🐱';
+            else if (petProfile.species.includes('Exotic')) avatar.textContent = '🐰';
+            else avatar.textContent = '🐶';
+        }
+
+        function savePetProfile() {
+            const name = document.getElementById('pet-name-input').value.trim();
+            if (!name) {
+                showToast('กรุณาระบุชื่อสัตว์เลี้ยง', true);
+                return;
+            }
+            petProfile = {
+                name,
+                species: document.getElementById('pet-species-input').value,
+                breed: document.getElementById('pet-breed-input').value.trim() || 'ไม่ระบุสายพันธุ์',
+                age: document.getElementById('pet-age-input').value.trim() || '-',
+                weight: document.getElementById('pet-weight-input').value.trim() || '-',
+                history: document.getElementById('pet-history-input').value.trim() || 'ไม่มี'
+            };
+            localStorage.setItem(STORAGE_KEY_PET, JSON.stringify(petProfile));
+            syncPetProfileUI();
+            showToast('บันทึกข้อมูลสัตว์เลี้ยงเรียบร้อย');
+            switchOwnerTab('triage');
+        }
+
+        // =========================================================================
+        // TRIAGE & RRR TIMER LOGIC
+        // =========================================================================
+        function checkRedFlags() {
+            const checked = Array.from(document.querySelectorAll('.red-flag-cb:checked')).map(cb => cb.value);
+            const banner = document.getElementById('emergency-alert-banner');
+            if (checked.length > 0) {
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        function selectCategory(btn, catName) {
+            selectedCategory = catName;
+            document.querySelectorAll('.cat-btn').forEach(b => {
+                b.className = 'cat-btn p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-medium flex items-center gap-2 text-left transition';
+            });
+            btn.className = 'cat-btn active p-2.5 rounded-xl border-2 border-medical-600 bg-medical-50 text-medical-800 font-semibold flex items-center gap-2 text-left transition';
+        }
+
+        function toggleRRRTimer() {
+            const btnTimer = document.getElementById('btn-rrr-timer');
+            const btnTap = document.getElementById('btn-rrr-tap');
+            const label = document.getElementById('rrr-timer-label');
+
+            if (rrrInterval) {
+                clearInterval(rrrInterval);
+                rrrInterval = null;
+                btnTap.disabled = true;
+                label.textContent = 'เริ่มจับเวลา 30 วิใหม่';
+                return;
+            }
+
+            // Start 30s countdown
+            rrrSecondsLeft = 30;
+            rrrTapCount = 0;
+            document.getElementById('rrr-raw-count').textContent = '0';
+            document.getElementById('rrr-bpm-display').textContent = '...';
+            btnTap.disabled = false;
+            btnTimer.classList.replace('bg-medical-600', 'bg-amber-600');
+            label.textContent = `เหลือ ${rrrSecondsLeft} วินาที...`;
+
+            rrrInterval = setInterval(() => {
+                rrrSecondsLeft--;
+                if (rrrSecondsLeft > 0) {
+                    label.textContent = `เหลือ ${rrrSecondsLeft} วินาที...`;
+                } else {
+                    clearInterval(rrrInterval);
+                    rrrInterval = null;
+                    btnTap.disabled = true;
+                    btnTimer.classList.replace('bg-amber-600', 'bg-medical-600');
+                    label.textContent = 'จับเวลาอีกครั้ง (30 วิ)';
+                    
+                    const bpm = rrrTapCount * 2;
+                    document.getElementById('rrr-bpm-display').textContent = bpm;
+                    document.getElementById('obs-rrr').value = bpm;
+                    showToast(`วัดอัตราการหายใจได้ ${bpm} ครั้ง/นาที`);
+                }
+            }, 1000);
+        }
+
+        function incrementRRRTap() {
+            rrrTapCount++;
+            document.getElementById('rrr-raw-count').textContent = rrrTapCount;
+            document.getElementById('rrr-bpm-display').textContent = rrrTapCount * 2;
+            document.getElementById('obs-rrr').value = rrrTapCount * 2;
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedPhotoDataUrl = e.target.result;
+                const preview = document.getElementById('photo-preview');
+                const placeholder = document.getElementById('photo-placeholder');
+                preview.src = uploadedPhotoDataUrl;
+                preview.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function submitTriageCase() {
+            const notes = document.getElementById('triage-notes').value.trim();
+            if (!notes) {
+                showToast('กรุณาระบุรายละเอียดอาการเบื้องต้น', true);
+                document.getElementById('triage-notes').focus();
+                return;
+            }
+
+            const redFlags = Array.from(document.querySelectorAll('.red-flag-cb:checked')).map(cb => cb.value);
+            const appetite = document.getElementById('obs-appetite').value;
+            const water = document.getElementById('obs-water').value;
+            const stool = document.getElementById('obs-stool').value;
+            const rrr = document.getElementById('obs-rrr').value || 'ไม่ได้วัด';
+            const date = document.getElementById('booking-date').value;
+            const slot = document.getElementById('booking-slot').value;
+
+            // Determine Clinical Triage Level
+            let urgency = 'routine';
+            if (redFlags.length > 0) urgency = 'emergency';
+            else if (appetite === 'ไม่ยอมกินอาหารเลย' || stool.includes('มูกเลือด') || (parseInt(rrr) > 35)) urgency = 'urgent';
+
+            const now = new Date();
+            const timeStr = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')} น.`;
+
+            const newCase = {
+                id: 'CASE-' + Math.floor(100 + Math.random() * 900),
+                createdAt: `${date} เวลา ${timeStr}`,
+                pet: { ...petProfile },
+                urgency,
+                redFlags,
+                category: selectedCategory,
+                notes,
+                appetite,
+                water,
+                stool,
+                rrr,
+                photo: uploadedPhotoDataUrl,
+                slot,
+                status: 'pending',
+                soap: null
+            };
+
+            casesList.unshift(newCase);
+            saveCases();
+            updateBadges();
+
+            // Reset form fields
+            document.getElementById('triage-notes').value = '';
+            document.querySelectorAll('.red-flag-cb').forEach(cb => cb.checked = false);
+            checkRedFlags();
+            uploadedPhotoDataUrl = '';
+            document.getElementById('photo-preview').classList.add('hidden');
+            document.getElementById('photo-placeholder').classList.remove('hidden');
+
+            showToast('ส่งข้อมูลคัดกรองให้สัตวแพทย์สำเร็จ!');
+            switchOwnerTab('consult');
+        }
+
+        function saveCases() {
+            localStorage.setItem(STORAGE_KEY_CASES, JSON.stringify(casesList));
+        }
+
+        function updateBadges() {
+            const pendingCount = casesList.filter(c => c.status === 'pending').length;
+            const completedCount = casesList.filter(c => c.status === 'completed').length;
+            
+            const vetBadge = document.getElementById('vet-badge-count');
+            vetBadge.textContent = pendingCount;
+            vetBadge.style.display = pendingCount > 0 ? 'inline-block' : 'none';
+
+            document.getElementById('stat-pending').textContent = pendingCount;
+            document.getElementById('stat-completed').textContent = completedCount;
+        }
+
+        // =========================================================================
+        // VIDEO CONSULTATION ROOM SIMULATION
+        // =========================================================================
+        function toggleCallSession() {
+            const btn = document.getElementById('btn-call-toggle');
+            const label = document.getElementById('btn-call-label');
+            const statusText = document.getElementById('video-status-text');
+            const timerEl = document.getElementById('call-timer');
+
+            if (!callActive) {
+                callActive = true;
+                callSeconds = 0;
+                btn.classList.replace('bg-emerald-600', 'bg-rose-600');
+                btn.classList.replace('hover:bg-emerald-500', 'hover:bg-rose-500');
+                label.textContent = 'วางสายการตรวจ';
+                statusText.textContent = 'กำลังเชื่อมต่อวิดีโอคอลกับ น.สพ.พันธพัฒน์...';
+                statusText.className = 'text-xs text-emerald-400 mt-0.5 font-medium';
+
+                callInterval = setInterval(() => {
+                    callSeconds++;
+                    const m = Math.floor(callSeconds / 60).toString().padStart(2, '0');
+                    const s = (callSeconds % 60).toString().padStart(2, '0');
+                    timerEl.textContent = `${m}:${s}`;
+                }, 1000);
+                showToast('เริ่มห้องตรวจวิดีโอคอลแล้ว');
+            } else {
+                callActive = false;
+                clearInterval(callInterval);
+                btn.classList.replace('bg-rose-600', 'bg-emerald-600');
+                btn.classList.replace('hover:bg-rose-500', 'hover:bg-emerald-500');
+                label.textContent = 'เริ่มวิดีโอคอลกับหมอ';
+                statusText.textContent = 'สิ้นสุดการสนทนา • รอรับใบสรุปผลตรวจ';
+                statusText.className = 'text-xs text-slate-400 mt-0.5';
+                timerEl.textContent = '00:00';
+            }
+        }
+
+        function toggleMic() {
+            micMuted = !micMuted;
+            const btn = document.getElementById('btn-mic');
+            btn.className = micMuted 
+                ? 'w-10 h-10 rounded-full bg-rose-600 text-white flex items-center justify-center transition'
+                : 'w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center transition';
+            showToast(micMuted ? 'ปิดไมโครโฟนแล้ว' : 'เปิดไมโครโฟนแล้ว');
+        }
+
+        function toggleCam() {
+            camOff = !camOff;
+            const btn = document.getElementById('btn-cam');
+            const pip = document.getElementById('owner-pip-cam');
+            btn.className = camOff 
+                ? 'w-10 h-10 rounded-full bg-rose-600 text-white flex items-center justify-center transition'
+                : 'w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center transition';
+            pip.style.opacity = camOff ? '0.25' : '1';
+            showToast(camOff ? 'ปิดกล้องแล้ว' : 'เปิดกล้องแล้ว');
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const msg = input.value.trim();
+            if (!msg) return;
+            const box = document.getElementById('consult-chat-box');
+            const bubble = document.createElement('div');
+            bubble.className = 'bg-medical-700 text-white p-2 rounded-xl rounded-tr-none max-w-[85%] ml-auto';
+            bubble.textContent = msg;
+            box.appendChild(bubble);
+            box.scrollTop = box.scrollHeight;
+            input.value = '';
+        }
+
+        // =========================================================================
+        // RENDER OWNER CASES & VET SUMMARY REPORT
+        // =========================================================================
+        function renderOwnerCases() {
+            const container = document.getElementById('owner-cases-list');
+            if (casesList.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400 bg-white rounded-2xl border border-slate-200">ยังไม่มีประวัติการส่งเคสปรึกษา</div>`;
+                return;
+            }
+
+            container.innerHTML = casesList.map(c => {
+                const isDone = c.status === 'completed' && c.soap;
+                const statusBadge = isDone
+                    ? `<span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1"><i data-lucide="check-circle" class="w-3 h-3"></i> คุณหมอสรุปผลตรวจแล้ว</span>`
+                    : `<span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> รอสัตวแพทย์ตรวจประเมิน</span>`;
+
+                const soapSection = isDone ? `
+                    <div class="mt-3 pt-3 border-t border-emerald-200 bg-emerald-50/70 -mx-4 -mb-4 p-4 rounded-b-2xl space-y-2.5 text-xs">
+                        <div class="flex items-center justify-between text-emerald-900 font-bold">
+                            <span class="flex items-center gap-1.5"><i data-lucide="file-check-2" class="w-4 h-4 text-emerald-600"></i> ใบสรุปผลตรวจและแผนการดูแลที่บ้าน</span>
+                            <span class="text-[10px] font-normal text-emerald-700">รพส.พันธพัฒน์</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-emerald-200/80 space-y-2 text-slate-700">
+                            <p><strong class="text-slate-900">การประเมินเบื้องต้น:</strong> ${c.soap.assessment}</p>
+                            <p><strong class="text-slate-900">ผลตรวจทางสายตา:</strong> BCS ${c.soap.bcs} | เยื่อเมือก: ${c.soap.mm}</p>
+                            <div>
+                                <strong class="text-slate-900 block mb-0.5">คำแนะนำการดูแล & ยาเบื้องต้น:</strong>
+                                <p class="whitespace-pre-line text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-100">${c.soap.plan}</p>
+                            </div>
+                            <div class="bg-medical-50 text-medical-900 p-2 rounded-lg font-semibold flex items-center gap-1.5 border border-medical-200">
+                                <i data-lucide="calendar-check" class="w-4 h-4 text-medical-600 shrink-0"></i>
+                                <span>นัดหมาย: ${c.soap.followup}</span>
+                            </div>
+                        </div>
+                    </div>
+                ` : `
+                    <div class="mt-2.5 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                        <span>เวลานัด: ${c.slot}</span>
+                        <button onclick="switchRole('vet')" class="text-medical-600 font-semibold underline">สลับไปโหมดหมอเพื่อตรวจเคสนี้ →</button>
+                    </div>
+                `;
+
+                return `
+                    <div class="bg-white border ${isDone ? 'border-emerald-300' : 'border-slate-200'} rounded-2xl p-4 shadow-sm">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="font-bold text-xs text-slate-500">${c.id} • ${c.createdAt}</span>
+                            ${statusBadge}
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-800">${c.pet.name} (${c.category})</h4>
+                        <p class="text-xs text-slate-600 mt-1 line-clamp-2">${c.notes}</p>
+                        ${soapSection}
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // VETERINARIAN PORTAL: TRIAGE QUEUE & SOAP NOTE RECORDING
+        // =========================================================================
+        function renderVetQueue() {
+            const container = document.getElementById('vet-queue-container');
+            container.innerHTML = casesList.map(c => {
+                let urgencyTag = '';
+                if (c.urgency === 'emergency') {
+                    urgencyTag = `<span class="bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">EMERGENCY</span>`;
+                } else if (c.urgency === 'urgent') {
+                    urgencyTag = `<span class="bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">URGENT</span>`;
+                } else {
+                    urgencyTag = `<span class="bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">ROUTINE</span>`;
+                }
+
+                const statusText = c.status === 'completed'
+                    ? `<span class="text-emerald-600 font-bold text-xs flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> ส่งผลแล้ว</span>`
+                    : `<span class="text-amber-600 font-bold text-xs">รอตรวจ</span>`;
+
+                return `
+                    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                ${urgencyTag}
+                                <span class="text-xs font-bold text-slate-500">${c.id}</span>
+                            </div>
+                            ${statusText}
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm text-slate-800">${c.pet.name} (${c.pet.species} • ${c.pet.breed}, ${c.pet.weight} กก.)</h3>
+                            <p class="text-xs font-medium text-medical-700 mt-0.5">${c.category}</p>
+                            <p class="text-xs text-slate-600 mt-1 bg-slate-50 p-2 rounded-lg border border-slate-100">"${c.notes}"</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 text-[11px] text-slate-600">
+                            <span class="bg-slate-100 px-2 py-0.5 rounded-md">อาหาร: ${c.appetite}</span>
+                            <span class="bg-slate-100 px-2 py-0.5 rounded-md">RRR: ${c.rrr} bpm</span>
+                            <span class="bg-slate-100 px-2 py-0.5 rounded-md">ขับถ่าย: ${c.stool}</span>
+                        </div>
+                        <button onclick="openSoapEditor('${c.id}')" class="w-full bg-medical-600 hover:bg-medical-700 text-white font-semibold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="clipboard-edit" class="w-4 h-4"></i>
+                            <span>${c.status === 'completed' ? 'แก้ไขบันทึก SOAP Note' : 'เปิดห้องตรวจ & บันทึก SOAP Note'}</span>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function openSoapEditor(caseId) {
+            const target = casesList.find(c => c.id === caseId);
+            if (!target) return;
+            activeSoapCaseId = caseId;
+
+            const card = document.getElementById('soap-editor-card');
+            card.classList.remove('hidden');
+            document.getElementById('soap-patient-title').textContent = `บันทึก SOAP: ${target.pet.name} (${target.id})`;
+
+            const photoHtml = target.photo 
+                ? `<div class="mt-2"><span class="font-semibold block mb-1">รูปภาพจากเจ้าของ:</span><img src="${target.photo}" class="max-h-36 rounded-lg border border-slate-300"></div>` 
+                : '';
+
+            const redFlagHtml = target.redFlags.length > 0
+                ? `<div class="bg-rose-100 text-rose-800 p-2 rounded-lg font-bold">⚠️ Red Flags: ${target.redFlags.join(', ')}</div>`
+                : '';
+
+            document.getElementById('soap-owner-ref').innerHTML = `
+                ${redFlagHtml}
+                <p><strong>สัตว์ป่วย:</strong> ${target.pet.name} (${target.pet.species}, ${target.pet.breed}, อายุ ${target.pet.age}, นน. ${target.pet.weight} กก.)</p>
+                <p><strong>ประวัติวัคซีน/แพ้ยา:</strong> ${target.pet.history}</p>
+                <p><strong>อาการสำคัญ:</strong> ${target.notes}</p>
+                <p><strong>ค่าสังเกต:</strong> อาหาร (${target.appetite}) | น้ำ (${target.water}) | ขับถ่าย (${target.stool}) | RRR: ${target.rrr} ครั้ง/นาที</p>
+                ${photoHtml}
+            `;
+
+            // Pre-fill existing SOAP or smart clinical template
+            if (target.soap) {
+                document.getElementById('soap-s').value = target.soap.subjective;
+                document.getElementById('soap-bcs').value = target.soap.bcs;
+                document.getElementById('soap-mm').value = target.soap.mm;
+                document.getElementById('soap-o-notes').value = target.soap.objectiveNotes;
+                document.getElementById('soap-a').value = target.soap.assessment;
+                document.getElementById('soap-p').value = target.soap.plan;
+                document.getElementById('soap-followup').value = target.soap.followup;
+            } else {
+                document.getElementById('soap-s').value = `${target.category}: ${target.notes}`;
+                document.getElementById('soap-o-notes').value = 'ตรวจประเมินผ่านวิดีโอคอล สัตว์ป่วยรู้สึกตัวดี ตอบสนองต่อเจ้าของ';
+                document.getElementById('soap-a').value = '';
+                document.getElementById('soap-p').value = '1. สังเกตอาการอาเจียน/ถ่ายเหลว และความอยากอาหารอย่างใกล้ชิด\n2. จัดเตรียมน้ำสะอาดให้จิบทีละน้อย\n3. หากมีอาการซึมลงหรืออาเจียนซ้ำ ให้พามาตรวจที่ รพส.พันธพัฒน์ ทันที';
+            }
+
+            card.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeSoapEditor() {
+            document.getElementById('soap-editor-card').classList.add('hidden');
+            activeSoapCaseId = null;
+        }
+
+        function saveAndSendSoap() {
+            if (!activeSoapCaseId) return;
+            const assessment = document.getElementById('soap-a').value.trim();
+            const plan = document.getElementById('soap-p').value.trim();
+
+            if (!assessment || !plan) {
+                showToast('กรุณากรอก Assessment (A) และ Plan (P) ให้ครบถ้วน', true);
+                return;
+            }
+
+            const idx = casesList.findIndex(c => c.id === activeSoapCaseId);
+            if (idx === -1) return;
+
+            casesList[idx].status = 'completed';
+            casesList[idx].soap = {
+                subjective: document.getElementById('soap-s').value.trim(),
+                bcs: document.getElementById('soap-bcs').value,
+                mm: document.getElementById('soap-mm').value,
+                objectiveNotes: document.getElementById('soap-o-notes').value.trim(),
+                assessment,
+                plan,
+                followup: document.getElementById('soap-followup').value
+            };
+
+            saveCases();
+            updateBadges();
+            renderVetQueue();
+            closeSoapEditor();
+            document.getElementById('owner-summary-dot').classList.remove('hidden');
+            showToast('บันทึก SOAP และส่งใบสรุปผลให้เจ้าของแล้ว!');
+        }
+    </script>
+</body>
+</html>
