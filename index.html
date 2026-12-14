@@ -71,8 +71,8 @@
             <div class="absolute -right-6 -top-6 w-28 h-28 bg-white/10 rounded-full blur-xl"></div>
             <div class="flex items-start justify-between relative z-10">
                 <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-2xl bg-white text-medical-700 flex items-center justify-center shadow-inner shrink-0 font-bold text-xl">
-                        <i data-lucide="cross" class="w-7 h-7 text-medical-600 stroke-[2.5]"></i>
+                    <div class="w-24 sm:w-28 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-md shrink-0 overflow-hidden border border-white/80">
+                        <div data-hospital-logo="true" class="w-full flex items-center justify-center"></div>
                     </div>
                     <div>
                         <h1 class="font-bold text-base leading-tight tracking-tight">โรงพยาบาลสัตว์พันธพัฒน์</h1>
@@ -319,49 +319,93 @@
                         </button>
                         <button type="button" onclick="selectCategory(this, 'ตา/ช่องปาก')" class="cat-btn p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-medium flex items-center gap-2 text-left transition">
                             <span class="text-base">👁️</span>
-                <!-- Section 4: Multi-Photo Attachment (1-5), Delivery Address & Appointment Time -->
-                <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm space-y-4">
-                    <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
-                        <span class="w-5 h-5 rounded-full bg-medical-600 text-white text-xs flex items-center justify-center">4</span>
-                        <span>แนบรูปภาพ (1–5 รูป) • การรับยา • เวลานัด</span>
-                    </h2>
+                            <span>ตา / ช่องปาก</span>
+                        </button>
+                    </div>
 
-                    <!-- Multi-Image Upload (Up to 5 Photos) -->
+                    <!-- Symptom Details Textarea -->
                     <div>
-                        <div class="flex items-center justify-between mb-1.5">
-                            <label class="text-xs font-semibold text-slate-700">รูปภาพอาการ / รอยโรค / ลักษณะอึ (สูงสุด 5 รูป)</label>
-                            <span id="owner-photo-counter" class="text-[11px] font-bold text-medical-700 bg-medical-50 px-2 py-0.5 rounded-full border border-medical-200">แนบแล้ว 0/5 รูป</span>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">อธิบายอาการและระยะเวลาที่เป็น <span class="text-rose-500">*</span></label>
+                        <textarea id="triage-notes" rows="3" placeholder="เช่น อาเจียน 2 ครั้งหลังกินอาหารเช้า ยังกินน้ำได้ ไม่มีไข้..." class="w-full rounded-xl border border-slate-300 p-3 text-xs outline-none focus:border-medical-500"></textarea>
+                    </div>
+
+                    <!-- 30-Second Resting Respiratory Rate (RRR) Timer & Counter -->
+                    <div class="bg-medical-50/70 border border-medical-200 rounded-xl p-3 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <p class="text-xs font-bold text-medical-900 flex items-center gap-1.5">
+                                    <i data-lucide="wind" class="w-4 h-4 text-medical-600"></i>
+                                    <span>ตัวช่วยวัดอัตราการหายใจขณะหลับ (RRR)</span>
+                                </p>
+                                <p id="rrr-timer-label" class="text-[11px] text-medical-700 mt-0.5">จับเวลา 30 วิ (นับอกขยับขึ้น-ลง)</p>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span id="rrr-bpm-display" class="text-lg font-bold text-medical-800">--</span>
+                                <span class="text-[11px] text-medical-600 block">ครั้ง/นาที</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="btn-rrr-start" onclick="startRrrTimer()" class="bg-medical-600 hover:bg-medical-700 text-white font-semibold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+                                <i data-lucide="timer" class="w-4 h-4"></i>
+                                <span>เริ่มจับเวลา 30 วิ</span>
+                            </button>
+                            <button type="button" id="btn-rrr-tap" onclick="tapRrrBreath()" disabled class="bg-white border-2 border-medical-500 disabled:border-slate-300 disabled:text-slate-400 text-medical-800 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-95">
+                                <span>นับหายใจ (+1)</span>
+                                <span id="rrr-raw-count" class="bg-medical-100 text-medical-900 px-1.5 py-0.5 rounded-md">0</span>
+                            </button>
+                        </div>
+                        <input type="hidden" id="obs-rrr" value="">
+                        <p id="rrr-warning-msg" class="hidden text-[11px] font-semibold text-rose-700 bg-rose-100 p-2 rounded-lg border border-rose-200">
+                            ⚠️ อัตราการหายใจขณะหลับสูงกว่าปกติ (&gt; 30 ครั้ง/นาที) แนะนำให้ปรึกษาสัตวแพทย์โดยเร็ว
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Section 4: Multi-Photo Attachment (1-5), Delivery Address & Appointment Time -->
+                <div class="w-full block bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                        <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-medical-600 text-white text-xs flex items-center justify-center shrink-0">4</span>
+                            <span>แนบรูปภาพ (1–5 รูป) • การรับยา • เวลานัด</span>
+                        </h2>
+                    </div>
+
+                    <!-- Multi-Image Upload (Up to 5 Photos - Clean Full-Width Stacked Layout) -->
+                    <div class="w-full space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="symptom-photos-input" class="text-xs font-semibold text-slate-700">รูปภาพอาการ / รอยโรค / ลักษณะอึ (สูงสุด 5 รูป)</label>
+                            <span id="owner-photo-counter" class="text-[11px] font-bold text-medical-700 bg-medical-50 px-2.5 py-0.5 rounded-full border border-medical-200 shrink-0 whitespace-nowrap">แนบแล้ว 0/5 รูป</span>
                         </div>
                         
                         <!-- Thumbnail Grid -->
-                        <div id="owner-photo-grid" class="grid grid-cols-3 gap-2 mb-2 hidden">
+                        <div id="owner-photo-grid" class="grid grid-cols-3 gap-2.5 hidden">
                             <!-- Rendered dynamically -->
                         </div>
 
-                        <label id="owner-photo-dropzone" for="symptom-photo-input" class="border-2 border-dashed border-slate-300 hover:border-medical-500 rounded-xl p-3 flex flex-col items-center justify-center cursor-pointer bg-slate-50/70 transition">
-                            <div class="text-center py-1.5">
-                                <i data-lucide="images" class="w-6 h-6 text-medical-600 mx-auto mb-1"></i>
-                                <span class="text-xs font-medium text-slate-700 block">แตะเพื่อเลือกรูปภาพ (เลือกพร้อมกันได้สูงสุด 5 รูป)</span>
-                                <span class="text-[10px] text-slate-400">ระบบย่อขนาดภาพอัตโนมัติเพื่อให้ส่งรวดเร็ว</span>
+                        <label id="owner-photo-dropzone" for="symptom-photos-input" class="w-full border-2 border-dashed border-slate-300 hover:border-medical-500 active:bg-medical-50/60 rounded-2xl p-4 flex flex-col items-center justify-center cursor-pointer bg-slate-50/80 transition select-none">
+                            <div class="w-10 h-10 rounded-full bg-medical-100 text-medical-600 flex items-center justify-center mb-2">
+                                <i data-lucide="camera" class="w-5 h-5"></i>
                             </div>
+                            <span class="text-xs font-bold text-slate-800 text-center">แตะที่นี่เพื่อเลือกรูปภาพ หรือถ่ายรูป (สูงสุด 5 รูป)</span>
+                            <span class="text-[11px] text-slate-500 text-center mt-0.5">เลือกพร้อมกันหลายรูป หรือกดเพิ่มทีละรูปได้ • ย่อขนาดภาพอัตโนมัติ</span>
                         </label>
-                        <input type="file" id="symptom-photo-input" accept="image/*" multiple class="hidden" onchange="handleOwnerMultiPhotoUpload(event)">
+                        <input type="file" id="symptom-photos-input" accept="image/*" multiple class="hidden" onchange="handleOwnerMultiPhotoUpload(event)">
                     </div>
 
                     <!-- Medicine Delivery Option & Address -->
-                    <div class="pt-3 border-t border-slate-100 space-y-2.5 text-xs">
+                    <div class="w-full pt-3 border-t border-slate-100 space-y-2.5 text-xs">
                         <label class="block font-bold text-slate-800 flex items-center gap-1.5">
-                            <i data-lucide="package" class="w-4 h-4 text-medical-600"></i>
+                            <i data-lucide="package" class="w-4 h-4 text-medical-600 shrink-0"></i>
                             <span>หากสัตวแพทย์สั่งจ่ายยา ต้องการรับยาช่องทางใด?</span>
                         </label>
-                        <div class="grid grid-cols-2 gap-2">
-                            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer has-[:checked]:border-medical-600 has-[:checked]:bg-medical-50 transition">
-                                <input type="radio" name="delivery-method" value="pickup" checked onchange="toggleDeliveryFields()" class="accent-medical-600">
-                                <span class="font-semibold text-slate-700">รับยาเองที่ รพส.</span>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer has-[:checked]:border-medical-600 has-[:checked]:bg-medical-50 transition">
+                                <input type="radio" name="delivery-method" value="pickup" checked onchange="toggleDeliveryFields()" class="accent-medical-600 shrink-0">
+                                <span class="font-semibold text-slate-700 leading-snug">รับยาเองที่ รพส.</span>
                             </label>
-                            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer has-[:checked]:border-medical-600 has-[:checked]:bg-medical-50 transition">
-                                <input type="radio" name="delivery-method" value="delivery" onchange="toggleDeliveryFields()" class="accent-medical-600">
-                                <span class="font-semibold text-slate-700">จัดส่งยาถึงบ้าน</span>
+                            <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer has-[:checked]:border-medical-600 has-[:checked]:bg-medical-50 transition">
+                                <input type="radio" name="delivery-method" value="delivery" onchange="toggleDeliveryFields()" class="accent-medical-600 shrink-0">
+                                <span class="font-semibold text-slate-700 leading-snug">จัดส่งยาถึงบ้าน</span>
                             </label>
                         </div>
 
@@ -395,7 +439,7 @@
                     </div>
 
                     <!-- Appointment Date & Time Slot -->
-                    <div class="grid grid-cols-2 gap-2.5 text-xs pt-2 border-t border-slate-100">
+                    <div class="w-full grid grid-cols-2 gap-2.5 text-xs pt-2 border-t border-slate-100">
                         <div>
                             <label class="block font-semibold text-slate-600 mb-1">วันที่ต้องการปรึกษา</label>
                             <input type="date" id="booking-date" class="w-full rounded-xl border border-slate-300 p-2.5 bg-white font-medium text-slate-700 outline-none focus:border-medical-500">
@@ -469,8 +513,8 @@
         <!-- ===================================================================== -->
         <main id="view-vet-login" class="hidden flex-1 px-5 py-8 flex flex-col justify-center">
             <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-xl space-y-5 text-center">
-                <div class="w-16 h-16 rounded-2xl bg-medical-100 text-medical-700 flex items-center justify-center mx-auto shadow-inner">
-                    <i data-lucide="shield-check" class="w-9 h-9"></i>
+                <div class="w-40 mx-auto rounded-2xl bg-white p-2 flex items-center justify-center">
+                    <div data-hospital-logo="true" class="w-full flex items-center justify-center"></div>
                 </div>
                 <div>
                     <span class="text-[11px] font-bold uppercase tracking-wider text-medical-600 bg-medical-50 px-3 py-1 rounded-full">Veterinarian & Staff Only</span>
@@ -543,6 +587,24 @@
                             <div id="setting-qr-preview-wrap" class="hidden flex items-center gap-2">
                                 <img id="setting-qr-preview" src="" alt="QR Preview" class="w-12 h-12 rounded-lg border border-slate-300 object-contain bg-white">
                                 <button type="button" onclick="clearSettingQr()" class="text-rose-600 underline text-[11px]">ลบรูป QR</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Optional Custom Hospital Logo Override -->
+                    <div class="pt-2 border-t border-emerald-200/70">
+                        <label class="block font-semibold text-slate-700 mb-1">รูปโลโก้โรงพยาบาล (ค่าเริ่มต้นแสดงโลโก้ทางการอัตโนมัติ หรือเลือกไฟล์รูปทับได้)</label>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <label for="setting-logo-upload" class="bg-white border border-emerald-300 hover:bg-emerald-100 text-emerald-800 font-semibold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shrink-0 text-[11px]">
+                                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                                <span>อัปโหลดไฟล์โลโก้เอง</span>
+                            </label>
+                            <input type="file" id="setting-logo-upload" accept="image/*" class="hidden" onchange="handleSettingLogoUpload(event)">
+                            <button type="button" id="btn-reset-default-logo" onclick="resetDefaultHospitalLogo()" class="hidden bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold px-2.5 py-1.5 rounded-xl text-[11px]">
+                                กลับไปใช้โลโก้เริ่มต้น
+                            </button>
+                            <div id="setting-logo-preview-wrap" class="hidden flex items-center gap-2">
+                                <img id="setting-logo-preview" src="" alt="Custom Logo Preview" class="h-10 rounded-lg border border-slate-300 object-contain bg-white px-1">
                             </div>
                         </div>
                     </div>
@@ -886,6 +948,7 @@
             bankInfo: '',
             defaultPayLink: '',
             defaultQrImage: '',
+            customLogoImage: '',
             hospitalLineUrl: ''
         };
         if (paramDbUrl && clinicSettings.firebaseUrl !== paramDbUrl) {
@@ -893,39 +956,234 @@
             localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(clinicSettings));
         }
 
-        // Private Owner Draft (Starts completely blank on a fresh device)
-        let ownerDraft = JSON.parse(localStorage.getItem(STORAGE_KEY_OWNER_DRAFT)) || {
-            ownerId: 'OWN-' + Math.random().toString(36).substring(2, 8).toUpperCase(),
-            petName: '',
-            species: 'สุนัข',
-            breed: '',
-            age: '',
-            weight: '',
-            ownerName: '',
-            ownerPhone: '',
-            ownerLineId: '',
-            contactPref: 'โทร LINE / แชท LINE',
-            history: '',
-            deliveryMethod: 'pickup',
-            receiverName: '',
-            receiverPhone: '',
-            fullAddress: '',
-            deliveryNote: ''
-        };
-        localStorage.setItem(STORAGE_KEY_OWNER_DRAFT, JSON.stringify(ownerDraft));
+        function getOfficialHospitalLogoMarkup() {
+            // Exact official Phundhaphat Pet Hospital emblem & typography (#F26522)
+            return `
+                <svg viewBox="0 0 420 275" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="โลโก้โรงพยาบาลสัตว์พันธพัฒน์ Phundhaphat Pet Hospital" style="display:block;max-width:100%;height:auto;">
+                    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Two overlapping orange rings (#F26522) -->
+                        <circle cx="136" cy="96" r="78" stroke="#F26522" stroke-width="15" />
+                        <circle cx="284" cy="96" r="78" stroke="#F26522" stroke-width="15" />
+                        <!-- Mask/clean ring overlap seam on inner junction -->
+                        <path d="M 197 38 A 78 78 0 0 1 214 53" stroke="#F26522" stroke-width="15" />
+                        <path d="M 223 154 A 78 78 0 0 1 206 139" stroke="#F26522" stroke-width="15" />
 
-        // Cases Database (Starts completely empty: 0 cases)
-        let casesList = JSON.parse(localStorage.getItem(STORAGE_KEY_CASES)) || [];
+                        <!-- Left Veterinarian (Female vet with orange bow tie, syringe & capsule) -->
+                        <g stroke="#111827" stroke-width="3.2">
+                            <!-- Hair -->
+                            <path d="M 78 66 Q 82 42 106 42 Q 128 42 134 64" fill="#FFFFFF" />
+                            <path d="M 80 54 L 84 62 L 88 52 L 93 62 L 98 51 L 103 62 L 108 51 L 113 62 L 118 52 L 123 62 L 128 53 L 132 63" />
+                            <!-- Face -->
+                            <path d="M 81 63 Q 80 92 106 94 Q 130 92 129 63" fill="#FFFFFF" />
+                            <!-- Eyes & smile -->
+                            <path d="M 90 73 Q 95 68 100 73" />
+                            <path d="M 111 73 Q 116 68 121 73" />
+                            <path d="M 103 79 Q 105 82 107 79" />
+                            <path d="M 97 84 Q 105 90 113 84" />
+                            <!-- Coat & shoulders -->
+                            <path d="M 86 91 L 68 112 L 73 156 L 124 156 L 126 112 L 118 93" fill="#FFFFFF" />
+                            <path d="M 93 93 L 105 108 L 117 93" />
+                            <!-- Orange bow tie -->
+                            <path d="M 97 96 L 105 100 L 97 104 Z M 113 96 L 105 100 L 113 104 Z" fill="#F26522" stroke="#F26522" stroke-width="2" />
+                            <circle cx="105" cy="100" r="2.2" fill="#F26522" stroke="none" />
+                            <!-- Left arm & syringe -->
+                            <path d="M 119 107 L 102 128 L 109 135 L 126 118" fill="#FFFFFF" />
+                            <rect x="93" y="128" width="10" height="22" rx="1.5" transform="rotate(35 98 139)" fill="#FFFFFF" />
+                            <line x1="91" y1="147" x2="85" y2="156" />
+                            <line x1="103" y1="128" x2="108" y2="121" />
+                            <!-- Capsule held in left hand -->
+                            <g transform="translate(97, 152) rotate(-25)">
+                                <rect x="0" y="0" width="18" height="9" rx="4.5" fill="#FFFFFF" />
+                                <path d="M 9 0 L 13.5 0 A 4.5 4.5 0 0 1 13.5 9 L 9 9 Z" fill="#111827" />
+                            </g>
+                        </g>
+
+                        <!-- Right Veterinarian (Male vet with stethoscope, bone & orange-white capsule) -->
+                        <g stroke="#111827" stroke-width="3.2">
+                            <!-- Spiky hair -->
+                            <path d="M 122 46 L 126 32 L 134 40 L 140 25 L 147 38 L 156 26 L 161 39 L 170 30 L 172 44 L 181 38 L 178 52 L 186 52 L 178 62" fill="#FFFFFF" />
+                            <!-- Head -->
+                            <path d="M 126 48 Q 124 85 153 87 Q 179 85 177 52" fill="#FFFFFF" />
+                            <!-- Eyes, nose & smile -->
+                            <circle cx="139" cy="63" r="3.2" fill="#111827" stroke="none" />
+                            <circle cx="163" cy="63" r="3.2" fill="#111827" stroke="none" />
+                            <path d="M 150 67 Q 152 71 154 67" />
+                            <path d="M 141 75 Q 152 83 163 75" />
+                            <!-- Coat & stethoscope -->
+                            <path d="M 131 84 L 122 156 L 182 156 L 175 84" fill="#FFFFFF" />
+                            <path d="M 142 86 L 152 106 L 163 86" />
+                            <path d="M 136 86 Q 134 114 148 118 Q 162 122 160 144" />
+                            <circle cx="160" cy="147" r="5" fill="#FFFFFF" />
+                            <!-- Right arm extending holding bone -->
+                            <path d="M 176 96 L 204 102 L 202 114 L 175 111" fill="#FFFFFF" />
+                            <!-- Dog bone -->
+                            <path d="M 204 102 L 216 102 A 5.5 5.5 0 1 1 216 108 L 216 108 A 5.5 5.5 0 1 1 216 114 L 204 114 Z" fill="#FFFFFF" />
+                            <!-- Orange & white capsule in left hand -->
+                            <g transform="translate(154, 128) rotate(58)">
+                                <rect x="0" y="0" width="22" height="10" rx="5" fill="#FFFFFF" />
+                                <path d="M 11 0 L 17 0 A 5 5 0 0 1 17 10 L 11 10 Z" fill="#F26522" stroke="#F26522" stroke-width="1.5" />
+                            </g>
+                        </g>
+
+                        <!-- Cat with lollipop & orange scarf -->
+                        <g stroke="#111827" stroke-width="3">
+                            <!-- Ears -->
+                            <path d="M 222 65 L 220 42 L 236 55 Z" fill="#FFFFFF" />
+                            <path d="M 256 55 L 272 42 L 270 65 Z" fill="#FFFFFF" />
+                            <!-- Head -->
+                            <ellipse cx="246" cy="75" rx="26" ry="22" fill="#FFFFFF" />
+                            <!-- Whiskers & stripes -->
+                            <line x1="214" y1="73" x2="225" y2="75" />
+                            <line x1="214" y1="81" x2="225" y2="80" />
+                            <line x1="267" y1="75" x2="278" y2="73" />
+                            <line x1="267" y1="80" x2="278" y2="81" />
+                            <!-- Eyes, nose & mouth -->
+                            <circle cx="237" cy="72" r="5" fill="#FFFFFF" />
+                            <circle cx="237" cy="72" r="2" fill="#111827" stroke="none" />
+                            <circle cx="255" cy="72" r="5" fill="#FFFFFF" />
+                            <circle cx="255" cy="72" r="2" fill="#111827" stroke="none" />
+                            <polygon points="246,77 242,81 250,81" fill="#111827" />
+                            <path d="M 241 85 Q 246 89 251 85" />
+                            <!-- Body & orange scarf -->
+                            <path d="M 228 95 L 222 146 L 268 146 L 264 95" fill="#FFFFFF" />
+                            <path d="M 229 94 Q 246 102 263 94 L 265 103 Q 246 110 227 103 Z" fill="#F26522" stroke="#F26522" stroke-width="2" />
+                            <path d="M 254 105 L 262 124 L 254 126 L 248 107 Z" fill="#F26522" stroke="#F26522" stroke-width="2" />
+                            <!-- Lollipop -->
+                            <line x1="224" y1="114" x2="210" y2="148" />
+                            <circle cx="206" cy="106" r="11" fill="#FFFFFF" />
+                            <path d="M 206 106 m -3 0 a 3 3 0 1 0 6 0 a 5.5 5.5 0 1 0 -11 0 a 8 8 0 1 0 16 0" stroke="#111827" stroke-width="2" />
+                        </g>
+
+                        <!-- Bird perched on dog's head -->
+                        <g stroke="#111827" stroke-width="2.8">
+                            <path d="M 275 45 Q 282 32 296 36 L 305 38 L 296 42 Q 294 52 280 51 Z" fill="#FFFFFF" />
+                            <path d="M 275 45 L 265 42" />
+                            <circle cx="292" cy="38" r="1.8" fill="#111827" stroke="none" />
+                            <line x1="284" y1="51" x2="283" y2="56" />
+                            <line x1="290" y1="51" x2="290" y2="56" />
+                        </g>
+
+                        <!-- Dog with orange collar, bone tag & paw -->
+                        <g stroke="#111827" stroke-width="3.2">
+                            <!-- Floppy ears -->
+                            <path d="M 262 66 Q 244 82 248 112 Q 258 114 265 92" fill="#FFFFFF" />
+                            <path d="M 316 66 Q 336 82 332 112 Q 322 114 315 92" fill="#FFFFFF" />
+                            <!-- Head -->
+                            <path d="M 262 66 Q 289 52 316 66 Q 320 98 289 114 Q 258 98 262 66 Z" fill="#FFFFFF" />
+                            <!-- Eye patch -->
+                            <path d="M 294 64 Q 312 63 314 78 Q 304 86 293 78 Z" fill="#111827" />
+                            <circle cx="276" cy="75" r="2.6" fill="#111827" stroke="none" />
+                            <circle cx="304" cy="74" r="2.6" fill="#FFFFFF" stroke="none" />
+                            <!-- Muzzle & big smile -->
+                            <ellipse cx="289" cy="94" rx="22" ry="18" fill="#FFFFFF" />
+                            <ellipse cx="289" cy="84" rx="6" ry="4" fill="#111827" />
+                            <path d="M 271 92 Q 289 106 307 92" />
+                            <line x1="276" y1="95" x2="276" y2="101" />
+                            <line x1="284" y1="98" x2="284" y2="104" />
+                            <line x1="294" y1="98" x2="294" y2="104" />
+                            <line x1="302" y1="95" x2="302" y2="101" />
+                            <!-- Orange collar & bone tag -->
+                            <path d="M 268 112 Q 289 122 310 112 L 312 120 Q 289 129 266 120 Z" fill="#F26522" stroke="#F26522" stroke-width="2" />
+                            <rect x="284" y="124" width="10" height="5" rx="2" fill="#F26522" stroke="#F26522" stroke-width="1.5" />
+                            <!-- Body & front paw -->
+                            <path d="M 266 122 L 254 166 L 320 166 L 314 122" fill="#FFFFFF" />
+                            <path d="M 260 166 L 264 136 Q 274 132 282 140 L 286 166 Z" fill="#FFFFFF" />
+                        </g>
+
+                        <!-- Rabbit with orange bow & carrot -->
+                        <g stroke="#111827" stroke-width="3">
+                            <!-- Long ears -->
+                            <ellipse cx="326" cy="56" rx="7" ry="22" transform="rotate(-8 326 56)" fill="#FFFFFF" />
+                            <ellipse cx="342" cy="56" rx="7" ry="22" transform="rotate(8 342 56)" fill="#FFFFFF" />
+                            <!-- Orange bow -->
+                            <path d="M 326 74 L 334 78 L 326 82 Z M 342 74 L 334 78 L 342 82 Z" fill="#F26522" stroke="#F26522" stroke-width="2" />
+                            <!-- Head -->
+                            <circle cx="334" cy="92" r="18" fill="#FFFFFF" />
+                            <path d="M 323 89 L 329 91 L 323 94" />
+                            <circle cx="341" cy="91" r="2.2" fill="#111827" stroke="none" />
+                            <path d="M 332 96 L 336 96 L 334 99 Z" fill="#111827" />
+                            <rect x="329" y="100" width="10" height="6" rx="1.5" fill="#FFFFFF" />
+                            <line x1="334" y1="100" x2="334" y2="106" />
+                            <!-- Body & carrot -->
+                            <path d="M 318 108 L 314 148 L 352 148 L 348 108" fill="#FFFFFF" />
+                            <path d="M 336 116 L 354 138 L 334 142 Z" fill="#F26522" stroke="#111827" stroke-width="2.6" />
+                            <path d="M 335 116 L 328 110 M 337 116 L 336 108 M 339 116 L 344 110" stroke="#111827" stroke-width="2.4" />
+                        </g>
+                    </g>
+
+                    <!-- Exact Thai Typography below logo: โรงพยาบาลสัตว์พันธพัฒน์ -->
+                    <text x="210" y="212" text-anchor="middle" fill="#F26522" font-family="'Prompt', 'Sarabun', sans-serif" font-weight="700" font-size="37" letter-spacing="0.5">โรงพยาบาลสัตว์พันธพัฒน์</text>
+
+                    <!-- Thin orange horizontal divider rule -->
+                    <line x1="22" y1="227" x2="398" y2="227" stroke="#F26522" stroke-width="2.2" />
+
+                    <!-- Exact uppercase sans-serif subtitle: PHUNDHAPHAT PET HOSPITAL -->
+                    <text x="210" y="256" text-anchor="middle" fill="#F26522" font-family="'Prompt', 'Sarabun', sans-serif" font-weight="600" font-size="25" letter-spacing="2.2">PHUNDHAPHAT PET HOSPITAL</text>
+                </svg>
+            `;
+        }
+
+        function renderHospitalLogos() {
+            const targets = document.querySelectorAll('[data-hospital-logo="true"]');
+            const customSrc = clinicSettings.customLogoImage;
+            targets.forEach(el => {
+                if (customSrc) {
+                    el.innerHTML = `<img src="${customSrc}" alt="โลโก้โรงพยาบาลสัตว์พันธพัฒน์" style="display:block;width:100%;height:auto;max-height:110px;object-fit:contain;">`;
+                } else {
+                    el.innerHTML = getOfficialHospitalLogoMarkup();
+                }
+            });
+
+            const previewWrap = document.getElementById('setting-logo-preview-wrap');
+            const previewImg = document.getElementById('setting-logo-preview');
+            const resetBtn = document.getElementById('btn-reset-default-logo');
+            if (previewWrap && previewImg && resetBtn) {
+                if (customSrc) {
+                    previewImg.src = customSrc;
+                    previewWrap.classList.remove('hidden');
+                    resetBtn.classList.remove('hidden');
+                } else {
+                    previewImg.src = '';
+                    previewWrap.classList.add('hidden');
+                    resetBtn.classList.add('hidden');
+                }
+            }
+        }
+
+        async function handleSettingLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const dataUrl = await compressImageFile(file, 640, 0.85);
+            clinicSettings.customLogoImage = dataUrl;
+            localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(clinicSettings));
+            renderHospitalLogos();
+            showToast('อัปโหลดรูปโลโก้โรงพยาบาลเรียบร้อย');
+        }
+
+        function resetDefaultHospitalLogo() {
+            clinicSettings.customLogoImage = '';
+            const inputEl = document.getElementById('setting-logo-upload');
+            if (inputEl) inputEl.value = '';
+            localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(clinicSettings));
+            renderHospitalLogos();
+            showToast('กลับไปใช้โลโก้ทางการเริ่มต้นแล้ว');
+        }
 
         // =========================================================================
         // INITIALIZATION & ROUTE HANDLING
         // =========================================================================
         document.addEventListener('DOMContentLoaded', async () => {
+            renderHospitalLogos();
             lucide.createIcons();
             
             // Set default booking date to today
             const today = new Date().toISOString().split('T')[0];
             document.getElementById('booking-date').value = today;
+
+            // Bind Red Flag checkboxes
+            document.querySelectorAll('.red-flag-cb').forEach(cb => {
+                cb.addEventListener('change', checkRedFlags);
+            });
 
             // Populate saved owner/pet draft if previously entered on this device (otherwise remains blank)
             document.getElementById('owner-id-badge').textContent = `ID: ${ownerDraft.ownerId}`;
@@ -948,109 +1206,160 @@
             document.getElementById('delivery-full-address').value = ownerDraft.fullAddress || '';
             document.getElementById('delivery-note').value = ownerDraft.deliveryNote || '';
             toggleDeliveryFields(false);
+            updateHospitalLineButtons();
             // Record initial known case IDs
             casesList.forEach(c => { if (c && c.id) knownCaseIds.add(c.id); });
+        function switchOwnerTab(tab) {
+            const btnTriage = document.getElementById('owner-tab-triage');
+            const btnConsult = document.getElementById('owner-tab-consult');
+            const secTriage = document.getElementById('owner-section-triage');
+            const secConsult = document.getElementById('owner-section-consult');
 
-            // Cross-tab realtime listener
-            if (syncChannel) {
-                syncChannel.onmessage = (event) => {
-                    if (event.data && event.data.type === 'CASES_UPDATED') {
-                        handleIncomingCasesData(event.data.cases, true);
-                    }
-                };
-            }
-            window.addEventListener('storage', (e) => {
-                if (e.key === STORAGE_KEY_CASES && e.newValue) {
-                    handleIncomingCasesData(JSON.parse(e.newValue), true);
-                }
-            });
-
-            // Start Cloud Sync if Firebase URL is configured
-            if (clinicSettings.firebaseUrl) {
-                await pullCasesFromCloud(false);
-                cloudPollInterval = setInterval(() => pullCasesFromCloud(true), 4000);
-            }
-
-            window.addEventListener('hashchange', applyRouteFromHash);
-            applyRouteFromHash();
-        });
-
-        function applyRouteFromHash() {
-            const hash = window.location.hash.toLowerCase();
-            isVetRoute = (hash === '#vet' || hash.startsWith('#vet'));
-
-            const viewOwner = document.getElementById('view-owner');
-            const viewVetLogin = document.getElementById('view-vet-login');
-            const viewVet = document.getElementById('view-vet');
-            const shell = document.getElementById('app-shell');
-            const topControls = document.getElementById('top-right-controls');
-
-            if (isVetRoute) {
-                shell.classList.remove('max-w-lg');
-                shell.classList.add('max-w-2xl');
-                viewOwner.classList.add('hidden');
-
-                if (isVetAuthenticated) {
-                    viewVetLogin.classList.add('hidden');
-                    viewVet.classList.remove('hidden');
-                    topControls.innerHTML = `
-                        <span class="bg-medical-600 text-white px-2.5 py-0.5 rounded-full font-semibold flex items-center gap-1">
-                            <i data-lucide="stethoscope" class="w-3 h-3"></i> โหมดสัตวแพทย์
-                        </span>
-                    `;
-                    renderVetQueue();
-                    updateVetBadges();
-                } else {
-                    viewVet.classList.add('hidden');
-                    viewVetLogin.classList.remove('hidden');
-                    topControls.innerHTML = `<span class="text-amber-300 font-medium">ยืนยันตัวตนบุคลากร</span>`;
-                    setTimeout(() => document.getElementById('vet-pin-input').focus(), 100);
-                }
+            if (tab === 'triage') {
+                btnTriage.className = 'py-2.5 px-3 rounded-xl bg-white text-medical-700 shadow-sm font-semibold transition flex items-center justify-center gap-1.5';
+                btnConsult.className = 'py-2.5 px-3 rounded-xl text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5 relative';
+                secTriage.classList.remove('hidden');
+                secConsult.classList.add('hidden');
             } else {
-                // Pet Owner View (100% isolated, no role switcher)
-                shell.classList.remove('max-w-2xl');
-                shell.classList.add('max-w-lg');
-                viewVetLogin.classList.add('hidden');
-                viewVet.classList.add('hidden');
-                viewOwner.classList.remove('hidden');
-                topControls.innerHTML = `
-                    <span class="text-medical-200 font-medium flex items-center gap-1">
-                        <i data-lucide="shield" class="w-3 h-3"></i> ปรึกษาสัตวแพทย์ออนไลน์
-                    </span>
-                `;
-                document.title = 'Phundhaphat Tele-Vet | โรงพยาบาลสัตว์พันธพัฒน์ ปรึกษาออนไลน์';
+                btnConsult.className = 'py-2.5 px-3 rounded-xl bg-white text-medical-700 shadow-sm font-semibold transition flex items-center justify-center gap-1.5 relative';
+                btnTriage.className = 'py-2.5 px-3 rounded-xl text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5';
+                secConsult.classList.remove('hidden');
+                secTriage.classList.add('hidden');
+                document.getElementById('owner-summary-dot').classList.add('hidden');
                 renderOwnerCases();
             }
-
-            updateSyncIndicator();
-            lucide.createIcons();
         }
 
-        function enterVetRoute(e) {
-            if (e) e.preventDefault();
-            window.location.hash = 'vet';
+        function startNewConsultation() {
+            document.getElementById('submit-success-banner').classList.add('hidden');
+            switchOwnerTab('triage');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function exitVetRoute(e) {
-            if (e) e.preventDefault();
-            history.pushState('', document.title, window.location.pathname + window.location.search);
-            applyRouteFromHash();
+        function selectCategory(btn, categoryName) {
+            selectedCategory = categoryName;
+            document.querySelectorAll('.cat-btn').forEach(b => {
+                b.className = 'cat-btn p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-medium flex items-center gap-2 text-left transition';
+            });
+            btn.className = 'cat-btn active p-2.5 rounded-xl border-2 border-medical-600 bg-medical-50 text-medical-800 font-semibold flex items-center gap-2 text-left transition';
         }
 
-        // =========================================================================
-        // VET AUTHENTICATION & CLINIC SETTINGS
-        // =========================================================================
-        function verifyVetPin() {
-            const input = document.getElementById('vet-pin-input').value.trim();
-            if (input === clinicSettings.vetPin) {
-                isVetAuthenticated = true;
-                sessionStorage.setItem(SESSION_KEY_VET_AUTH, 'true');
-                document.getElementById('vet-pin-input').value = '';
-                showToast('เข้าสู่ระบบห้องตรวจสัตวแพทย์สำเร็จ');
-                playNotificationBeep(true);
-                applyRouteFromHash();
+        function checkRedFlags() {
+            const checked = document.querySelectorAll('.red-flag-cb:checked');
+            const banner = document.getElementById('emergency-alert-banner');
+            if (checked.length > 0) {
+                banner.classList.remove('hidden');
             } else {
-                showToast('รหัส PIN ไม่ถูกต้อง กรุณาลองใหม่', true);
+                banner.classList.add('hidden');
+            }
+        }
+
+        function startRrrTimer() {
+            if (rrrInterval) clearInterval(rrrInterval);
+            rrrSecondsLeft = 30;
+            rrrTapCount = 0;
+            document.getElementById('rrr-raw-count').textContent = '0';
+            document.getElementById('rrr-bpm-display').textContent = '--';
+            document.getElementById('rrr-warning-msg').classList.add('hidden');
+            document.getElementById('btn-rrr-tap').disabled = false;
+            document.getElementById('rrr-timer-label').textContent = `กำลังจับเวลา: เหลือ ${rrrSecondsLeft} วินาที`;
+
+            rrrInterval = setInterval(() => {
+                rrrSecondsLeft--;
+                if (rrrSecondsLeft > 0) {
+                    document.getElementById('rrr-timer-label').textContent = `กำลังจับเวลา: เหลือ ${rrrSecondsLeft} วินาที`;
+                } else {
+                    clearInterval(rrrInterval);
+                    rrrInterval = null;
+                    document.getElementById('btn-rrr-tap').disabled = true;
+                    const bpm = rrrTapCount * 2;
+                    document.getElementById('rrr-bpm-display').textContent = bpm;
+                    document.getElementById('obs-rrr').value = bpm;
+                    document.getElementById('rrr-timer-label').textContent = `วัดเสร็จสิ้น (${rrrTapCount} ครั้งใน 30 วิ)`;
+                    if (bpm > 30) {
+                        document.getElementById('rrr-warning-msg').classList.remove('hidden');
+                    }
+                    showToast(`วัดอัตราการหายใจได้ ${bpm} ครั้ง/นาที`);
+                }
+            }, 1000);
+        }
+
+        function tapRrrBreath() {
+            if (!rrrInterval) return;
+            rrrTapCount++;
+            document.getElementById('rrr-raw-count').textContent = rrrTapCount;
+            document.getElementById('rrr-bpm-display').textContent = rrrTapCount * 2;
+        }
+
+        function isMyCase(c) {
+            if (!c) return false;
+            if (c.ownerId && c.ownerId === ownerDraft.ownerId) return true;
+            const myPhone = (ownerDraft.ownerPhone || '').replace(/\D/g, '');
+            const casePhone = (c.ownerPhone || '').replace(/\D/g, '');
+            return myPhone.length >= 9 && myPhone === casePhone;
+        }
+
+        function compressImageFile(file, maxDim = 900, quality = 0.75) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onerror = () => resolve(null);
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onerror = () => resolve(e.target.result);
+                    img.onload = function() {
+                        try {
+                            const canvas = document.createElement('canvas');
+                            let w = img.width;
+                            let h = img.height;
+                            if (w > maxDim || h > maxDim) {
+                                if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                                else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                            }
+                            canvas.width = w;
+                            canvas.height = h;
+                            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                            resolve(canvas.toDataURL('image/jpeg', quality));
+                        } catch (err) {
+                            resolve(e.target.result);
+                        }
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleOwnerMultiPhotoUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+
+            const remainingSlots = 5 - ownerPhotos.length;
+            if (remainingSlots <= 0) {
+                showToast('แนบรูปภาพได้สูงสุด 5 รูปเท่านั้น', true);
+                event.target.value = '';
+                return;
+            }
+
+            const selectedFiles = files.slice(0, remainingSlots);
+            if (files.length > remainingSlots) {
+                showToast(`เลือกเพิ่มได้อีก ${remainingSlots} รูป (สูงสุดไม่เกิน 5 รูป)`, true);
+            }
+
+            let addedCount = 0;
+            for (const file of selectedFiles) {
+                const compressed = await compressImageFile(file, 900, 0.75);
+                if (compressed) {
+                    ownerPhotos.push(compressed);
+                    addedCount++;
+                }
+            }
+
+            event.target.value = '';
+            renderOwnerPhotoGrid();
+            if (addedCount > 0) {
+                showToast(`แนบรูปภาพสำเร็จ (${ownerPhotos.length}/5 รูป)`);
+            } else {
+                showToast('ไม่สามารถอ่านไฟล์รูปภาพนี้ได้ กรุณาลองเลือกรูปใหม่', true);
             }
         }
 
@@ -1074,6 +1383,7 @@
                 document.getElementById('setting-bank-info').value = clinicSettings.bankInfo || '';
                 document.getElementById('setting-default-paylink').value = clinicSettings.defaultPayLink || '';
                 document.getElementById('setting-hospital-line').value = clinicSettings.hospitalLineUrl || '';
+                renderHospitalLogos();
                 if (clinicSettings.defaultQrImage) {
                     document.getElementById('setting-qr-preview').src = clinicSettings.defaultQrImage;
                     document.getElementById('setting-qr-preview-wrap').classList.remove('hidden');
