@@ -70,7 +70,7 @@
         <header class="bg-gradient-to-br from-medical-700 via-medical-600 to-emerald-600 text-white px-4 pt-4 pb-5 rounded-b-3xl shadow-md relative overflow-hidden">
             <div class="absolute -right-6 -top-6 w-28 h-28 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
             <div class="flex items-center gap-3.5 relative z-10">
-                <!-- Generous Hospital Logo Card (Uncramped, Never Squished) -->
+                <!-- Hospital Logo Frame (w-32 h-20 white frame) -->
                 <div class="w-32 h-20 rounded-xl bg-white p-1.5 flex items-center justify-center shadow-lg shrink-0 overflow-hidden border-2 border-white">
                     <div data-hospital-logo="true" class="w-full h-full flex items-center justify-center"></div>
                 </div>
@@ -293,7 +293,7 @@
                     </div>
                 </div>
 
-                <!-- SECTION 3: Current Symptoms & 30s RRR Counter (STRICTLY CLOSED BEFORE SECTION 4) -->
+                <!-- SECTION 3: Current Symptoms & 30s RRR Counter -->
                 <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm space-y-3.5">
                     <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
                         <span class="w-5 h-5 rounded-full bg-medical-600 text-white text-xs flex items-center justify-center shrink-0">3</span>
@@ -366,7 +366,7 @@
                     </div>
                 </div>
 
-                <!-- SECTION 4: Full-Width Standalone Card BELOW Section 3 -->
+                <!-- SECTION 4: Photos (1-5), Medicine Delivery & Appointment -->
                 <div class="w-full bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm space-y-4">
                     <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
                         <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
@@ -375,7 +375,7 @@
                         </h2>
                     </div>
 
-                    <!-- 100% Clickable Multi-Photo Upload Box (1 to 5 Photos) -->
+                    <!-- Multi-Photo Upload Box (1 to 5 Photos) -->
                     <div class="w-full space-y-2.5">
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-xs font-semibold text-slate-700">รูปภาพอาการ / รอยโรค / ลักษณะอึ (สูงสุด 5 รูป)</span>
@@ -387,7 +387,7 @@
                             <!-- Rendered dynamically -->
                         </div>
 
-                        <!-- Dropzone with Direct Transparent File Input Overlay -->
+                        <!-- Dropzone -->
                         <div id="owner-photo-dropzone" class="relative w-full border-2 border-dashed border-slate-300 hover:border-medical-500 active:bg-medical-50/70 rounded-2xl p-4 flex flex-col items-center justify-center bg-slate-50/80 transition select-none">
                             <input type="file" id="symptom-photos-input" accept="image/*" multiple onchange="handleOwnerMultiPhotoUpload(event)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20" aria-label="เลือกรูปภาพอาการสูงสุด 5 รูป">
                             <div class="w-10 h-10 rounded-full bg-medical-100 text-medical-600 flex items-center justify-center mb-2 pointer-events-none">
@@ -553,7 +553,7 @@
                     <a href="#" onclick="exitVetRoute(event)" class="text-slate-400 hover:text-slate-700">กลับหน้าเจ้าของสัตว์เลี้ยง</a>
                 </div>
                 <div id="pin-hint-box" class="hidden bg-amber-50 border border-amber-200 text-amber-800 text-xs p-2.5 rounded-xl">
-                    รหัส PIN เริ่มต้นคือ <strong>1011</strong> (สามารถเปลี่ยนรหัส อัปโหลดโลโก้ ตั้งค่า QR รับโอนเงิน และเชื่อมต่อฐานข้อมูลข้ามเครื่องได้ในหน้าตั้งค่า)
+                    รหัส PIN เริ่มต้นคือ <strong>1011</strong> (สามารถเปลี่ยนรหัส อัปโหลดโลโก้ ตั้งค่า QR รับโอนเงิน และจัดการฐานข้อมูลได้ในหน้าตั้งค่า)
                 </div>
             </div>
         </main>
@@ -728,13 +728,13 @@
                     <input type="text" id="setting-vet-pin" maxlength="8" placeholder="เช่น 1011" class="w-full rounded-xl border border-slate-300 p-2 font-mono outline-none focus:border-medical-500">
                 </div>
 
-                <!-- Data Backup & Cleanup for Long-Term Storage Management -->
+                <!-- Data Backup & Cleanup -->
                 <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
                     <p class="font-bold text-slate-800 flex items-center gap-1.5">
                         <i data-lucide="database" class="w-4 h-4 text-slate-600"></i>
                         <span>สำรองข้อมูล & จัดการพื้นที่จัดเก็บระยะยาว</span>
                     </p>
-                    <p class="text-[11px] text-slate-500">แนะนำให้ดาวน์โหลดไฟล์สำรองข้อมูลเป็นระยะ แล้วลบเคสที่ตรวจเสร็จและปิดจ็อบนานแล้ว เพื่อรักษาพื้นที่ฟรีของฐานข้อมูลให้ใช้งานได้ยาวนาน</p>
+                    <p class="text-[11px] text-slate-500">สามารถลบเฉพาะบางเคสได้ทันทีที่หน้าคิวตรวจ หรือกดล้างเฉพาะเคสที่ตรวจเสร็จแล้วทั้งหมดได้ที่นี่</p>
                     <div class="grid grid-cols-2 gap-2 pt-1">
                         <button type="button" onclick="exportCasesBackupJson()" class="bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 font-semibold py-2 px-2.5 rounded-xl flex items-center justify-center gap-1.5">
                             <i data-lucide="download" class="w-3.5 h-3.5"></i>
@@ -742,7 +742,7 @@
                         </button>
                         <button type="button" onclick="cleanupCompletedCases()" class="bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 font-semibold py-2 px-2.5 rounded-xl flex items-center justify-center gap-1.5">
                             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                            <span>ลบเคสที่ตรวจเสร็จแล้ว</span>
+                            <span>ลบเคสตรวจเสร็จทั้งหมด</span>
                         </button>
                     </div>
                 </div>
@@ -792,14 +792,20 @@
 
             <!-- SOAP Clinical Note Editor Card -->
             <div id="soap-editor-card" class="hidden bg-white border-2 border-medical-600 rounded-2xl p-4 shadow-xl space-y-4">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <div>
                         <span class="text-[10px] font-bold bg-medical-100 text-medical-800 px-2 py-0.5 rounded-full">SOAP CLINICAL RECORD</span>
                         <h3 id="soap-patient-title" class="font-bold text-base text-slate-800 mt-1">บันทึกการตรวจ</h3>
                     </div>
-                    <button type="button" onclick="closeSoapEditor()" class="p-1.5 rounded-lg bg-slate-100 text-slate-500 hover:text-slate-800">
-                        <i data-lucide="x" class="w-4 h-4"></i>
-                    </button>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="promptDeleteActiveSoapCase()" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold flex items-center gap-1 transition" title="ลบเคสนี้ออกจากระบบ">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            <span>ลบเคสนี้</span>
+                        </button>
+                        <button type="button" onclick="closeSoapEditor()" class="p-1.5 rounded-lg bg-slate-100 text-slate-500 hover:text-slate-800" title="ปิดหน้าต่างตรวจ">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Owner Submitted Summary Box & LINE Call Back Panel -->
@@ -923,7 +929,7 @@
                             </label>
                         </div>
 
-                        <!-- Customer Uploaded Payment Slip Viewer (If customer submitted slip) -->
+                        <!-- Customer Uploaded Payment Slip Viewer -->
                         <div id="vet-customer-slip-box" class="hidden bg-purple-50 border-2 border-purple-300 rounded-xl p-3 space-y-2">
                             <div class="flex items-center justify-between">
                                 <span class="font-bold text-purple-950 flex items-center gap-1.5">
@@ -979,7 +985,7 @@
                             </div>
                         </div>
 
-                        <!-- Delivery Tracking Status (For Vet) -->
+                        <!-- Delivery Tracking Status -->
                         <div class="pt-2 border-t border-amber-200/80 grid grid-cols-2 gap-2">
                             <div>
                                 <span class="text-[11px] font-semibold text-slate-600 block mb-0.5">สถานะการจัดส่งยา</span>
@@ -1002,9 +1008,41 @@
                         <i data-lucide="check-circle" class="w-4 h-4"></i>
                         <span>บันทึกและส่งผลตรวจ / ใบแจ้งยอดให้เจ้าของ</span>
                     </button>
+
+                    <!-- Dedicated Single-Case Delete Button Inside Clinical Editor -->
+                    <div class="pt-2 border-t border-slate-100">
+                        <button type="button" onclick="promptDeleteActiveSoapCase()" class="w-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            <span>ลบเคสนี้ออกจากระบบถาวร</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </main>
+
+        <!-- Custom Non-Blocking Single-Case Delete Confirmation Modal -->
+        <div id="delete-case-modal" onclick="if(event.target===this) closeDeleteCaseModal()" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-4 text-xs">
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="trash-2" class="w-5 h-5"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="font-bold text-sm text-slate-900">ยืนยันการลบเคสนี้?</h3>
+                        <p id="delete-case-modal-desc" class="text-slate-600 leading-relaxed">ต้องการลบเคสนี้ออกจากระบบและฐานข้อมูลใช่หรือไม่? การลบจะซิงก์ไปยังทุกเครื่องทันทีและไม่สามารถกู้คืนได้</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button type="button" onclick="closeDeleteCaseModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl transition">
+                        ยกเลิก
+                    </button>
+                    <button type="button" id="btn-confirm-delete-single" onclick="confirmDeleteSingleCase()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        <span>ยืนยันลบเคสนี้</span>
+                    </button>
+                </div>
+            </div>
+        </div>
 
         <!-- Fullscreen Image Lightbox Modal -->
         <div id="image-lightbox" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-slate-950/90 flex flex-col items-center justify-center p-4">
@@ -1066,11 +1104,12 @@
         });
 
         // =========================================================================
-        // STORAGE KEYS & CLEAN INITIAL STATE (NO MOCK PET / NO MOCK CASES)
+        // STORAGE KEYS & EMBEDDED FIREBASE RTDB CONFIGURATION
         // =========================================================================
         const DEFAULT_FIREBASE_RTDB_URL = 'https://phundhaphat-televet-default-rtdb.asia-southeast1.firebasedatabase.app';
         const STORAGE_KEY_OWNER_DRAFT = 'phundhaphat_owner_draft_v6';
         const STORAGE_KEY_CASES = 'phundhaphat_televet_cases_v6';
+        const STORAGE_KEY_DELETED_IDS = 'phundhaphat_deleted_ids_v6';
         const STORAGE_KEY_SETTINGS = 'phundhaphat_clinic_settings_v6';
         const SESSION_KEY_VET_AUTH = 'phundhaphat_vet_authenticated_v6';
 
@@ -1086,6 +1125,7 @@
         let sseSource = null;
         let isSubmittingCase = false;
         let isSyncingNow = false;
+        let pendingDeleteCaseId = null;
 
         let selectedCategory = 'ทางเดินอาหาร';
         let ownerPhotos = []; // Array of compressed dataUrls (max 5)
@@ -1141,7 +1181,7 @@
             }
         }
 
-        // Parse embedded share parameters (?fb=... or legacy ?db=... and ?line=...)
+        // Parse embedded share parameters
         const urlParams = new URLSearchParams(window.location.search);
         const paramFbUrl = decodeFirebaseParam(urlParams.get('fb') || urlParams.get('db') || '');
         const paramLine = (urlParams.get('line') || '').trim();
@@ -1156,7 +1196,6 @@
             hospitalLineUrl: paramLine
         });
 
-        // Always embed default Firebase RTDB URL unless explicitly overridden via ?fb= or saved settings
         if (!clinicSettings.firebaseUrl) {
             clinicSettings.firebaseUrl = DEFAULT_FIREBASE_RTDB_URL;
         }
@@ -1189,9 +1228,18 @@
             deliveryNote: ''
         });
 
+        // Deleted Case IDs Registry (Prevents zombie resurrection across devices)
+        let deletedCaseIds = new Set(safeGetStorage(STORAGE_KEY_DELETED_IDS, []));
+        function persistDeletedIds() {
+            const arr = Array.from(deletedCaseIds).slice(-300);
+            deletedCaseIds = new Set(arr);
+            safeSetStorage(STORAGE_KEY_DELETED_IDS, arr);
+        }
+
         // Cases List (Starts completely empty - 0 mock cases)
         let casesList = safeGetStorage(STORAGE_KEY_CASES, []);
         if (!Array.isArray(casesList)) casesList = [];
+        casesList = casesList.filter(c => c && c.id && !deletedCaseIds.has(c.id));
 
         // =========================================================================
         // HOSPITAL LOGO RENDERING, UPLOAD & FIREBASE SYNC
@@ -1413,7 +1461,13 @@
                 syncChannel.onmessage = (event) => {
                     if (!event.data) return;
                     if (event.data.type === 'CASES_UPDATED') {
-                        mergeAndHandleIncomingCases(event.data.cases, true);
+                        if (Array.isArray(event.data.deletedIds)) {
+                            event.data.deletedIds.forEach(id => deletedCaseIds.add(id));
+                            persistDeletedIds();
+                        }
+                        mergeAndHandleIncomingCases(event.data.cases, true, event.data.deletedIds || []);
+                    } else if (event.data.type === 'CASE_DELETED' && event.data.caseId) {
+                        applyLocalSingleCaseRemoval(event.data.caseId);
                     } else if (event.data.type === 'META_UPDATED') {
                         clinicSettings.hospitalLogoDataUrl = event.data.hospitalLogoDataUrl || '';
                         clinicSettings.hospitalLineUrl = event.data.hospitalLineUrl || '';
@@ -1427,7 +1481,16 @@
                 };
             }
             window.addEventListener('storage', (e) => {
-                if (e.key === STORAGE_KEY_CASES && e.newValue) {
+                if (e.key === STORAGE_KEY_DELETED_IDS && e.newValue) {
+                    try {
+                        const arr = JSON.parse(e.newValue);
+                        if (Array.isArray(arr)) {
+                            arr.forEach(id => deletedCaseIds.add(id));
+                            casesList = casesList.filter(c => !deletedCaseIds.has(c.id));
+                            refreshActiveViewsAfterCaseMutation();
+                        }
+                    } catch (err) {}
+                } else if (e.key === STORAGE_KEY_CASES && e.newValue) {
                     try {
                         mergeAndHandleIncomingCases(JSON.parse(e.newValue), true);
                     } catch (err) {}
@@ -1487,7 +1550,6 @@
                         pullCasesFromCloud(true);
                     });
                     sseSource.addEventListener('error', () => {
-                        // Fallback gracefully to active polling if SSE stream closes/blocks
                         pullCasesFromCloud(true);
                     });
                 }
@@ -1495,11 +1557,11 @@
                 console.warn('SSE stream fallback to polling:', e);
             }
 
-            // Continuous sync loop every 3 seconds for reliable cross-device updates
+            // Continuous sync loop every 4 seconds for reliable cross-device updates
             cloudPollInterval = setInterval(() => {
                 pullCasesFromCloud(true);
                 pullClinicSharedMetaFromCloud();
-            }, 3000);
+            }, 4000);
         }
 
         function handleRouteChange() {
@@ -1717,31 +1779,140 @@
             }
         }
 
+        // =========================================================================
+        // SINGLE-CASE & BULK DELETION WITH AUTHORITATIVE CLOUD SYNC
+        // =========================================================================
+        function toSafeFirebaseCaseKey(caseId) {
+            return String(caseId || '').replace(/[^a-zA-Z0-9_-]/g, '');
+        }
+
+        function promptDeleteSingleCase(caseId, event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            const target = casesList.find(c => c.id === caseId);
+            if (!target) return;
+            pendingDeleteCaseId = caseId;
+            const desc = document.getElementById('delete-case-modal-desc');
+            desc.innerHTML = `ต้องการลบเคส <strong>${target.id}</strong> (<strong>${target.pet.name}</strong> • เจ้าของ: ${target.ownerName}) ออกจากระบบถาวรใช่หรือไม่?<br><span class="text-[11px] text-rose-600 font-medium">เคสนี้จะถูกลบออกจากฐานข้อมูลและซิงก์หายไปจากทุกเครื่องทันที</span>`;
+            document.getElementById('delete-case-modal').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function promptDeleteActiveSoapCase() {
+            if (!activeSoapCaseId) return;
+            promptDeleteSingleCase(activeSoapCaseId);
+        }
+
+        function closeDeleteCaseModal() {
+            pendingDeleteCaseId = null;
+            document.getElementById('delete-case-modal').classList.add('hidden');
+        }
+
+        function applyLocalSingleCaseRemoval(caseId) {
+            if (!caseId) return;
+            deletedCaseIds.add(caseId);
+            persistDeletedIds();
+            knownCaseSignatures.delete(caseId);
+            casesList = casesList.filter(c => c.id !== caseId);
+            safeSetStorage(STORAGE_KEY_CASES, casesList);
+            if (activeSoapCaseId === caseId) {
+                closeSoapEditor();
+            }
+            refreshActiveViewsAfterCaseMutation();
+        }
+
+        async function deleteSingleCaseFromCloud(caseId) {
+            const fb = normalizeFirebaseUrl(clinicSettings.firebaseUrl);
+            if (!fb || !caseId) return;
+            const safeKey = toSafeFirebaseCaseKey(caseId);
+            if (!safeKey) return;
+            updateSyncIndicator('syncing');
+            try {
+                await Promise.all([
+                    fetch(`${fb}/phundhaphat_cases_map/${safeKey}.json`, { method: 'DELETE' }),
+                    fetch(`${fb}/phundhaphat_deleted_ids/${safeKey}.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(true)
+                    })
+                ]);
+                updateSyncIndicator('connected');
+            } catch (err) {
+                console.warn('Single case cloud delete handled safely:', err);
+                updateSyncIndicator('offline');
+            }
+        }
+
+        async function confirmDeleteSingleCase() {
+            const caseId = pendingDeleteCaseId;
+            closeDeleteCaseModal();
+            if (!caseId) return;
+
+            applyLocalSingleCaseRemoval(caseId);
+            if (syncChannel) {
+                syncChannel.postMessage({ type: 'CASE_DELETED', caseId });
+            }
+            await deleteSingleCaseFromCloud(caseId);
+            showToast(`ลบเคส ${caseId} ออกจากระบบเรียบร้อยแล้ว`, 'success');
+        }
+
         async function cleanupCompletedCases() {
             const completedCases = casesList.filter(c => c.status === 'completed');
             if (completedCases.length === 0) {
                 showToast('ไม่มีเคสที่ตรวจเสร็จแล้วให้ลบ', 'info');
                 return;
             }
-            const remainingCases = casesList.filter(c => c.status !== 'completed');
+            const completedIds = completedCases.map(c => c.id);
+            completedIds.forEach(id => {
+                deletedCaseIds.add(id);
+                knownCaseSignatures.delete(id);
+            });
+            persistDeletedIds();
+
+            casesList = casesList.filter(c => c.status !== 'completed');
+            safeSetStorage(STORAGE_KEY_CASES, casesList);
+            if (activeSoapCaseId && completedIds.includes(activeSoapCaseId)) {
+                closeSoapEditor();
+            }
+
+            if (syncChannel) {
+                syncChannel.postMessage({ type: 'CASES_UPDATED', cases: casesList, deletedIds: completedIds });
+            }
+
             const fb = normalizeFirebaseUrl(clinicSettings.firebaseUrl);
             if (fb) {
-                for (const c of completedCases) {
+                updateSyncIndicator('syncing');
+                for (const id of completedIds) {
+                    const safeKey = toSafeFirebaseCaseKey(id);
                     try {
-                        const safeKey = c.id.replace(/[^a-zA-Z0-9_-]/g, '');
-                        await fetch(`${fb}/phundhaphat_cases_map/${safeKey}.json`, { method: 'DELETE' });
+                        await Promise.all([
+                            fetch(`${fb}/phundhaphat_cases_map/${safeKey}.json`, { method: 'DELETE' }),
+                            fetch(`${fb}/phundhaphat_deleted_ids/${safeKey}.json`, {
+                                method: 'PUT',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify(true)
+                            })
+                        ]);
                     } catch (err) {
                         console.warn('Delete remote completed case handled safely:', err);
                     }
                 }
+                updateSyncIndicator('connected');
             }
-            casesList = remainingCases;
-            knownCaseSignatures.clear();
-            casesList.forEach(c => knownCaseSignatures.set(c.id, getCaseAlertSignature(c)));
-            await pushCasesToCloud();
-            updateVetBadges();
-            renderVetQueue();
+
+            refreshActiveViewsAfterCaseMutation();
             showToast(`ลบเคสที่ตรวจเสร็จแล้ว ${completedCases.length} เคสเรียบร้อย`, 'success');
+        }
+
+        function refreshActiveViewsAfterCaseMutation() {
+            if (isVetRoute && isVetAuthenticated) {
+                updateVetBadges();
+                renderVetQueue();
+            } else if (!isVetRoute) {
+                renderOwnerCases();
+            }
         }
 
         function buildHospitalLineUrl(rawLine) {
@@ -1999,7 +2170,7 @@
         }
 
         function isMyCase(c) {
-            if (!c) return false;
+            if (!c || deletedCaseIds.has(c.id)) return false;
             if (c.ownerId && c.ownerId === ownerDraft.ownerId) return true;
             const myPhone = (ownerDraft.ownerPhone || '').replace(/\D/g, '');
             const casePhone = (c.ownerPhone || '').replace(/\D/g, '');
@@ -2146,7 +2317,6 @@
                 return;
             }
 
-            // Lock button & show spinner (Anti-Double Submit)
             isSubmittingCase = true;
             const submitBtn = document.getElementById('btn-submit-triage');
             const submitIcon = document.getElementById('btn-submit-icon');
@@ -2232,7 +2402,6 @@
                 document.getElementById('rrr-timer-label').textContent = 'จับเวลา 30 วิ (นับอกขยับขึ้น-ลง)';
                 document.getElementById('btn-rrr-tap').disabled = true;
 
-                // Show green confirmation banner, switch tab & scroll smoothly to top
                 document.getElementById('latest-case-code').textContent = caseCode;
                 document.getElementById('submit-success-banner').classList.remove('hidden');
                 switchOwnerTab('consult');
@@ -2333,8 +2502,10 @@
             container.innerHTML = myCases.map(c => {
                 const isDone = c.status === 'completed' && c.soap;
                 const statusBadge = isDone
-                    ? `<span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1"><i data-lucide="check-circle" class="w-3 h-3"></i> ตรวจแล้ว</span>`
-                    : `<span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> รอสัตวแพทย์ตรวจ</span>`;
+                    ? `<span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1"><i data-lucide="check-circle" class="w-3 h-3"></i> ตรวจเสร็จแล้ว</span>`
+                    : (c.lineCallLoggedAt
+                        ? `<span class="bg-sky-100 text-sky-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1"><i data-lucide="phone-forwarded" class="w-3 h-3"></i> กำลังตรวจ / โทรแจ้งผลแล้ว</span>`
+                        : `<span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> รอตรวจ</span>`);
 
                 const cPhotos = Array.isArray(c.photos) ? c.photos : (c.photo ? [c.photo] : []);
                 const ownerPhotosHtml = cPhotos.length > 0 ? `
@@ -2626,18 +2797,33 @@
         }
 
         function normalizeCasesCollection(raw) {
-            if (Array.isArray(raw)) return raw.filter(item => item && item.id);
+            if (Array.isArray(raw)) return raw.filter(item => item && item.id && !deletedCaseIds.has(item.id));
             if (raw && typeof raw === 'object') {
-                return Object.values(raw).filter(item => item && item.id);
+                return Object.values(raw).filter(item => item && item.id && !deletedCaseIds.has(item.id));
             }
             return [];
         }
 
-        function mergeCasesByUpdatedAt(localArr, remoteArr) {
+        function mergeCasesByUpdatedAt(localArr, remoteArr, remoteMapRaw = null) {
             const mergedMap = new Map();
-            localArr.forEach(c => { if (c && c.id) mergedMap.set(c.id, c); });
+            localArr.forEach(c => {
+                if (!c || !c.id || deletedCaseIds.has(c.id)) return;
+                // If remote authoritative map exists and this case was deleted on another device
+                if (remoteMapRaw !== null) {
+                    const safeKey = toSafeFirebaseCaseKey(c.id);
+                    const existsRemotely = Boolean(remoteMapRaw && remoteMapRaw[safeKey]);
+                    const isVeryRecentLocal = (Date.now() - Number(c.updatedAt || 0)) < 12000;
+                    if (!existsRemotely && !isVeryRecentLocal) {
+                        deletedCaseIds.add(c.id);
+                        persistDeletedIds();
+                        return;
+                    }
+                }
+                mergedMap.set(c.id, c);
+            });
+
             remoteArr.forEach(rc => {
-                if (!rc || !rc.id) return;
+                if (!rc || !rc.id || deletedCaseIds.has(rc.id)) return;
                 const existing = mergedMap.get(rc.id);
                 if (!existing) {
                     mergedMap.set(rc.id, rc);
@@ -2653,17 +2839,22 @@
         }
 
         async function pushCasesToCloud(changedSingleCase = null) {
+            casesList = casesList.filter(c => c && c.id && !deletedCaseIds.has(c.id));
             safeSetStorage(STORAGE_KEY_CASES, casesList);
             if (syncChannel) {
-                syncChannel.postMessage({ type: 'CASES_UPDATED', cases: casesList });
+                syncChannel.postMessage({
+                    type: 'CASES_UPDATED',
+                    cases: casesList,
+                    deletedIds: Array.from(deletedCaseIds)
+                });
             }
             const fb = normalizeFirebaseUrl(clinicSettings.firebaseUrl);
             if (!fb) return;
 
             updateSyncIndicator('syncing');
             try {
-                if (changedSingleCase && changedSingleCase.id) {
-                    const safeKey = changedSingleCase.id.replace(/[^a-zA-Z0-9_-]/g, '');
+                if (changedSingleCase && changedSingleCase.id && !deletedCaseIds.has(changedSingleCase.id)) {
+                    const safeKey = toSafeFirebaseCaseKey(changedSingleCase.id);
                     const res = await fetch(`${fb}/phundhaphat_cases_map/${safeKey}.json`, {
                         method: 'PUT',
                         headers: { 'Content-Type': 'application/json' },
@@ -2676,8 +2867,8 @@
                 }
                 const mapPayload = {};
                 casesList.forEach(c => {
-                    if (c && c.id) {
-                        const safeKey = c.id.replace(/[^a-zA-Z0-9_-]/g, '');
+                    if (c && c.id && !deletedCaseIds.has(c.id)) {
+                        const safeKey = toSafeFirebaseCaseKey(c.id);
                         mapPayload[safeKey] = c;
                     }
                 });
@@ -2698,15 +2889,45 @@
             if (!fb || isSyncingNow) return;
             isSyncingNow = true;
             try {
-                const res = await fetch(`${fb}/phundhaphat_cases_map.json`, { cache: 'no-store' });
-                if (!res.ok) {
+                const [casesRes, deletedRes] = await Promise.all([
+                    fetch(`${fb}/phundhaphat_cases_map.json`, { cache: 'no-store' }),
+                    fetch(`${fb}/phundhaphat_deleted_ids.json`, { cache: 'no-store' }).catch(() => null)
+                ]);
+
+                if (!casesRes.ok) {
                     updateSyncIndicator('offline');
                     return;
                 }
-                const data = await res.json();
+
+                // Reconcile remote deleted IDs so deleted cases vanish across all devices
+                if (deletedRes && deletedRes.ok) {
+                    const delMap = await deletedRes.json();
+                    if (delMap && typeof delMap === 'object') {
+                        let addedDeleted = false;
+                        Object.keys(delMap).forEach(safeKey => {
+                            if (delMap[safeKey]) {
+                                const restoredId = safeKey.startsWith('PP-') ? `#${safeKey}` : safeKey;
+                                if (!deletedCaseIds.has(restoredId)) {
+                                    deletedCaseIds.add(restoredId);
+                                    addedDeleted = true;
+                                }
+                                if (!deletedCaseIds.has(safeKey)) {
+                                    deletedCaseIds.add(safeKey);
+                                    addedDeleted = true;
+                                }
+                            }
+                        });
+                        if (addedDeleted) {
+                            persistDeletedIds();
+                        }
+                    }
+                }
+
+                const rawData = await casesRes.json();
                 updateSyncIndicator('connected');
-                const remoteList = normalizeCasesCollection(data);
-                mergeAndHandleIncomingCases(remoteList, notifyOnNew);
+                const remoteMapObj = (rawData && typeof rawData === 'object' && !Array.isArray(rawData)) ? rawData : {};
+                const remoteList = normalizeCasesCollection(rawData);
+                mergeAndHandleIncomingCases(remoteList, notifyOnNew, [], remoteMapObj);
             } catch (err) {
                 console.warn('Cloud pull handled safely:', err);
                 updateSyncIndicator('offline');
@@ -2715,9 +2936,18 @@
             }
         }
 
-        function mergeAndHandleIncomingCases(incomingRawList, notifyOnNew) {
+        function mergeAndHandleIncomingCases(incomingRawList, notifyOnNew, extraDeletedIds = [], remoteMapObj = null) {
+            if (Array.isArray(extraDeletedIds) && extraDeletedIds.length > 0) {
+                extraDeletedIds.forEach(id => deletedCaseIds.add(id));
+                persistDeletedIds();
+            }
+
             const incomingList = normalizeCasesCollection(incomingRawList);
-            const merged = mergeCasesByUpdatedAt(casesList, incomingList);
+            const merged = mergeCasesByUpdatedAt(casesList, incomingList, remoteMapObj);
+
+            if (activeSoapCaseId && deletedCaseIds.has(activeSoapCaseId)) {
+                closeSoapEditor();
+            }
 
             if (notifyOnNew) {
                 merged.forEach(c => {
@@ -2751,12 +2981,7 @@
             casesList = merged;
             safeSetStorage(STORAGE_KEY_CASES, casesList);
             
-            if (isVetRoute && isVetAuthenticated) {
-                renderVetQueue();
-                updateVetBadges();
-            } else if (!isVetRoute) {
-                renderOwnerCases();
-            }
+            refreshActiveViewsAfterCaseMutation();
         }
 
         function showToast(msg, type = 'success') {
@@ -2951,7 +3176,13 @@
                                 ${urgencyTag}
                                 <span class="text-xs font-bold text-slate-500 font-mono">${c.id} • ${c.createdAt}</span>
                             </div>
-                            ${lineCalledTag}
+                            <div class="flex items-center gap-1.5">
+                                ${lineCalledTag}
+                                <button type="button" onclick="promptDeleteSingleCase('${c.id}', event)" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[10px] font-semibold flex items-center gap-1 transition" title="ลบเคสนี้">
+                                    <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                    <span>ลบเคส</span>
+                                </button>
+                            </div>
                         </div>
                         <div>
                             <div class="flex items-center justify-between gap-2">
