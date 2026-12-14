@@ -728,6 +728,25 @@
                     <input type="text" id="setting-vet-pin" maxlength="8" placeholder="เช่น 1011" class="w-full rounded-xl border border-slate-300 p-2 font-mono outline-none focus:border-medical-500">
                 </div>
 
+                <!-- Data Backup & Cleanup for Long-Term Storage Management -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+                    <p class="font-bold text-slate-800 flex items-center gap-1.5">
+                        <i data-lucide="database" class="w-4 h-4 text-slate-600"></i>
+                        <span>สำรองข้อมูล & จัดการพื้นที่จัดเก็บระยะยาว</span>
+                    </p>
+                    <p class="text-[11px] text-slate-500">แนะนำให้ดาวน์โหลดไฟล์สำรองข้อมูลเป็นระยะ แล้วลบเคสที่ตรวจเสร็จและปิดจ็อบนานแล้ว เพื่อรักษาพื้นที่ฟรีของฐานข้อมูลให้ใช้งานได้ยาวนาน</p>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <button type="button" onclick="exportCasesBackupJson()" class="bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 font-semibold py-2 px-2.5 rounded-xl flex items-center justify-center gap-1.5">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            <span>สำรองข้อมูล (JSON)</span>
+                        </button>
+                        <button type="button" onclick="cleanupCompletedCases()" class="bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 font-semibold py-2 px-2.5 rounded-xl flex items-center justify-center gap-1.5">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            <span>ลบเคสที่ตรวจเสร็จแล้ว</span>
+                        </button>
+                    </div>
+                </div>
+
                 <div class="flex gap-2 pt-1">
                     <button type="button" onclick="saveClinicSettings()" class="w-full bg-medical-600 hover:bg-medical-700 text-white font-bold py-2.5 rounded-xl">บันทึกการตั้งค่าทั้งหมด</button>
                 </div>
@@ -1121,13 +1140,14 @@
         }
 
         // Parse embedded share parameters (?fb=... or legacy ?db=... and ?line=...)
+        const DEFAULT_FIREBASE_RTDB_URL = 'https://phundhaphat-televet-default-rtdb.asia-southeast1.firebasedatabase.app';
         const urlParams = new URLSearchParams(window.location.search);
         const paramFbUrl = decodeFirebaseParam(urlParams.get('fb') || urlParams.get('db') || '');
         const paramLine = (urlParams.get('line') || '').trim();
 
         let clinicSettings = safeGetStorage(STORAGE_KEY_SETTINGS, {
             vetPin: '1011',
-            firebaseUrl: paramFbUrl,
+            firebaseUrl: paramFbUrl || DEFAULT_FIREBASE_RTDB_URL,
             bankInfo: '',
             defaultPayLink: '',
             defaultQrImage: '',
@@ -1135,9 +1155,18 @@
             hospitalLineUrl: paramLine
         });
 
+        if (!clinicSettings.firebaseUrl) {
+            clinicSettings.firebaseUrl = DEFAULT_FIREBASE_RTDB_URL;
+        }
         if (paramFbUrl && clinicSettings.firebaseUrl !== paramFbUrl) {
             clinicSettings.firebaseUrl = paramFbUrl;
             safeSetStorage(STORAGE_KEY_SETTINGS, clinicSettings);
+        }
+        if (paramLine && clinicSettings.hospitalLineUrl !== paramLine) {
+            clinicSettings.hospitalLineUrl = paramLine;
+            safeSetStorage(STORAGE_KEY_SETTINGS, clinicSettings);
+        }
+        safeSetStorage(STORAGE_KEY_SETTINGS, clinicSettings);
         }
         if (paramLine && clinicSettings.hospitalLineUrl !== paramLine) {
             clinicSettings.hospitalLineUrl = paramLine;
@@ -1622,6 +1651,57 @@
 
             toggleCloudSettings();
             showToast('บันทึกการตั้งค่าระบบเรียบร้อย', 'success');
+        }
+
+        function exportCasesBackupJson() {
+            try {
+                const payload = {
+                    exportedAt: new Date().toISOString(),
+                    clinic: 'Phundhaphat Pet Hospital',
+                    totalCases: casesList.length,
+                    cases: casesList
+                };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                const dateStamp = new Date().toISOString().slice(0, 10);
+                a.href = url;
+                a.download = `phundhaphat-televet-backup-${dateStamp}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast(`สำรองข้อมูลเรียบร้อย (${casesList.length} เคส)`, 'success');
+            } catch (err) {
+                showToast('ไม่สามารถส่งออกไฟล์สำรองข้อมูลได้ในขณะนี้', 'error');
+            }
+        }
+
+        async function cleanupCompletedCases() {
+            const completedCases = casesList.filter(c => c.status === 'completed');
+            if (completedCases.length === 0) {
+                showToast('ไม่มีเคสที่ตรวจเสร็จแล้วให้ลบ', 'info');
+                return;
+            }
+            const remainingCases = casesList.filter(c => c.status !== 'completed');
+            const fb = normalizeFirebaseUrl(clinicSettings.firebaseUrl);
+            if (fb) {
+                for (const c of completedCases) {
+                    try {
+                        const safeKey = c.id.replace(/[^a-zA-Z0-9_-]/g, '');
+                        await fetch(`${fb}/phundhaphat_cases_map/${safeKey}.json`, { method: 'DELETE' });
+                    } catch (err) {
+                        console.warn('Delete remote completed case handled safely:', err);
+                    }
+                }
+            }
+            casesList = remainingCases;
+            knownCaseSignatures.clear();
+            casesList.forEach(c => knownCaseSignatures.set(c.id, getCaseAlertSignature(c)));
+            await pushCasesToCloud();
+            updateVetBadges();
+            renderVetQueue();
+            showToast(`ลบเคสที่ตรวจเสร็จแล้ว ${completedCases.length} เคสเรียบร้อย`, 'success');
         }
 
         function buildHospitalLineUrl(rawLine) {
